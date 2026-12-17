@@ -1,5 +1,428 @@
-<!DOCTYPE html><html lang="de"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S4Chain Tender Dashboard</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#163541;background:#f4f8f8}.shell{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:100vh}aside{background:#103641;color:#fff;padding:24px 14px}.brand{font-size:22px;font-weight:800;margin:0 10px 8px}.sub{font-size:11px;color:#b4d0d0;margin:0 10px 32px}.nav{display:block;width:100%;text-align:left;border:0;background:transparent;color:#d4e6e7;padding:13px;border-radius:7px;margin:3px 0;cursor:pointer}.nav.active{background:#227e7c;color:white;font-weight:bold}main{padding:28px;min-width:0;max-width:1500px;width:100%;margin:auto}h1{font-size:26px;margin:0 0 6px}.muted{color:#60747b;font-size:13px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:26px 0}.card,.panel{background:white;border:1px solid #dce8e8;border-radius:10px;padding:18px}.number{font-size:28px;font-weight:800;margin-top:10px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}input,select{border:1px solid #cbd9d9;border-radius:6px;padding:10px;background:white;color:#163541;min-width:0}input{flex:1;min-width:170px}table{width:100%;border-collapse:collapse;font-size:13px;min-width:570px}th{text-align:left;color:#61767d;background:#f5f9f9}td,th{padding:14px 9px;border-bottom:1px solid #e5eded}.badge{display:inline-block;padding:5px 9px;border-radius:12px;font-weight:bold;background:#dcf3e9;color:#136b4b}.mid{background:#fff1d5;color:#98600c}.low{background:#fce5e5;color:#a33232}button.action{border:0;background:#207e7b;color:white;border-radius:6px;padding:9px 12px;cursor:pointer}.detail{margin-top:16px;background:#eef8f7;padding:18px;border-radius:8px}.detail button{margin:5px 5px 0 0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ef9b2d;outline-offset:2px}.tablewrap{overflow-x:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.panelhead{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}@media(max-width:700px){.shell{grid-template-columns:1fr}aside{padding:14px}.brand{display:inline-block;margin-right:14px}.sub{display:none}.nav{display:inline-block;width:auto;padding:9px;font-size:12px}main{padding:16px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></head><body><div class="shell"><aside><div class="brand">◈ S4Chain</div><div class="sub">TENDER INTELLIGENCE</div><button class="nav active" data-page="Dashboard">▦ Dashboard</button><button class="nav" data-page="Ausschreibungen">▤ Ausschreibungen</button><button class="nav" data-page="Favoriten">☆ Favoriten</button><button class="nav" data-page="Entscheidungen">✓ Entscheidungen</button></aside><main><div class="top"><div><h1 id="pageTitle">Dashboard</h1><div class="muted">SAP-Ausschreibungen finden, bewerten und entscheiden</div></div><span class="badge">● Demo-Modus</span></div><div class="cards"><div class="card"><div class="muted">Ausschreibungen</div><div class="number" id="total">0</div></div><div class="card"><div class="muted">Hohe Relevanz</div><div class="number" style="color:#15846a" id="high">0</div></div><div class="card"><div class="muted">In Prüfung</div><div class="number" style="color:#cc8b20" id="review">0</div></div><div class="card"><div class="muted">Entschieden</div><div class="number" id="decided">0</div></div></div><section class="panel"><div class="panelhead"><strong id="listTitle">Aktuelle Ausschreibungen</strong><button type="button" class="action" id="reset">Filter zurücksetzen</button></div><div class="toolbar"><input id="search" aria-label="Ausschreibungen suchen" placeholder="Ausschreibungen suchen ..."><select id="module" aria-label="SAP-Modul"><option value="">Alle SAP-Module</option><option>EWM</option><option>S/4HANA</option><option>TM</option><option>FI/CO</option></select><select id="score" aria-label="Relevanz"><option value="0">Alle Bewertungen</option><option value="80">Ab 80 Punkten</option><option value="50">Ab 50 Punkten</option></select></div><div class="tablewrap"><table><thead><tr><th>Ausschreibung</th><th>Modul</th><th>Score</th><th>Status</th><th>Aktion</th></tr></thead><tbody id="rows"></tbody></table></div><div id="detail" aria-live="polite"></div></section><p class="muted" style="margin-top:16px">Beispieldaten zur Demonstration. Keine Verbindung zur TED-API oder Datenbank. Änderungen bleiben nur bis zum Neuladen erhalten.</p></main></div><script>
-(()=>{const data=[{id:1,name:'SAP EWM Einführung im Logistikzentrum',mod:'EWM',score:94,status:'Neu'},{id:2,name:'S/4HANA Transformation',mod:'S/4HANA',score:87,status:'In Prüfung'},{id:3,name:'SAP TM Transportmanagement',mod:'TM',score:72,status:'Neu'},{id:4,name:'SAP FI/CO Support und Betrieb',mod:'FI/CO',score:43,status:'Abgelehnt'},{id:5,name:'EWM Lagerautomatisierung',mod:'EWM',score:91,status:'In Prüfung'}];let page='Dashboard',selected=null;const q=s=>document.querySelector(s);function render(){q('#total').textContent=data.length;q('#high').textContent=data.filter(x=>x.score>=80).length;q('#review').textContent=data.filter(x=>x.status==='In Prüfung').length;q('#decided').textContent=data.filter(x=>['Interessant','Abgelehnt'].includes(x.status)).length;const rows=data.filter(x=>(page!=='Favoriten'||x.fav)&&(page!=='Entscheidungen'||['Interessant','Abgelehnt'].includes(x.status))&&x.name.toLowerCase().includes(q('#search').value.toLowerCase())&&(!q('#module').value||x.mod===q('#module').value)&&x.score>=Number(q('#score').value));q('#rows').innerHTML=rows.length?rows.map(x=>`<tr><td><strong>${x.name}</strong></td><td>${x.mod}</td><td><span class="badge ${x.score<50?'low':x.score<80?'mid':''}">${x.score}/100</span></td><td>${x.status}</td><td><button type="button" class="action" data-id="${x.id}">Details</button></td></tr>`).join(''):'<tr><td colspan="5">Keine passenden Ausschreibungen.</td></tr>';const x=data.find(d=>d.id===selected);q('#detail').innerHTML=x?`<div class="detail"><strong>${x.name}</strong><p class="muted">SAP-Modul: ${x.mod} · Relevanz: ${x.score}/100 · Status: ${x.status}</p><button type="button" class="action" data-act="fav">${x.fav?'★ Favorit entfernen':'☆ Als Favorit speichern'}</button><button type="button" class="action" data-act="yes">Interessant</button><button type="button" class="action" data-act="no">Ablehnen</button><button type="button" class="action" data-act="close">Schließen</button></div>`:''}document.addEventListener('click',e=>{const nav=e.target.closest('[data-page]');if(nav){page=nav.dataset.page;q('#pageTitle').textContent=page;q('#listTitle').textContent=page==='Dashboard'?'Aktuelle Ausschreibungen':page;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b===nav));selected=null;render()}const row=e.target.closest('[data-id]');if(row){selected=Number(row.dataset.id);render()}const act=e.target.closest('[data-act]');if(act){const x=data.find(d=>d.id===selected);if(x){if(act.dataset.act==='fav')x.fav=!x.fav;if(act.dataset.act==='yes')x.status='Interessant';if(act.dataset.act==='no')x.status='Abgelehnt'}if(act.dataset.act==='close')selected=null;render()}});q('#search').addEventListener('input',render);q('#module').addEventListener('change',render);q('#score').addEventListener('change',render);q('#reset').addEventListener('click',()=>{q('#search').value='';q('#module').value='';q('#score').value='0';render()});render()})();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>S4Chain Tender Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #163541;
+      background: #f4f8f8;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      background: #103641;
+      color: #fff;
+      padding: 24px 14px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 10px 8px;
+    }
+
+    .sub {
+      font-size: 11px;
+      color: #b4d0d0;
+      margin: 0 10px 32px;
+    }
+
+    .nav {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: #d4e6e7;
+      padding: 13px;
+      border-radius: 7px;
+      margin: 3px 0;
+      cursor: pointer;
+    }
+
+    .nav.active {
+      background: #227e7c;
+      color: white;
+      font-weight: bold;
+    }
+
+    main {
+      padding: 28px;
+      min-width: 0;
+      max-width: 1500px;
+      width: 100%;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin: 0 0 6px;
+    }
+
+    .muted {
+      color: #60747b;
+      font-size: 13px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 13px;
+      margin: 26px 0;
+    }
+
+    .card,
+    .panel {
+      background: white;
+      border: 1px solid #dce8e8;
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .number {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 10px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+
+    input,
+    select {
+      border: 1px solid #cbd9d9;
+      border-radius: 6px;
+      padding: 10px;
+      background: white;
+      color: #163541;
+      min-width: 0;
+    }
+
+    input {
+      flex: 1;
+      min-width: 170px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 570px;
+    }
+
+    th {
+      text-align: left;
+      color: #61767d;
+      background: #f5f9f9;
+    }
+
+    td,
+    th {
+      padding: 14px 9px;
+      border-bottom: 1px solid #e5eded;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 12px;
+      font-weight: bold;
+      background: #dcf3e9;
+      color: #136b4b;
+    }
+
+    .mid {
+      background: #fff1d5;
+      color: #98600c;
+    }
+
+    .low {
+      background: #fce5e5;
+      color: #a33232;
+    }
+
+    button.action {
+      border: 0;
+      background: #207e7b;
+      color: white;
+      border-radius: 6px;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+
+    .detail {
+      margin-top: 16px;
+      background: #eef8f7;
+      padding: 18px;
+      border-radius: 8px;
+    }
+
+    .detail button {
+      margin: 5px 5px 0 0;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #ef9b2d;
+      outline-offset: 2px;
+    }
+
+    .tablewrap {
+      overflow-x: auto;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panelhead {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 700px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        padding: 14px;
+      }
+
+      .brand {
+        display: inline-block;
+        margin-right: 14px;
+      }
+
+      .sub {
+        display: none;
+      }
+
+      .nav {
+        display: inline-block;
+        width: auto;
+        padding: 9px;
+        font-size: 12px;
+      }
+
+      main {
+        padding: 16px;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand">◈ S4Chain</div>
+      <div class="sub">TENDER INTELLIGENCE</div>
+      <button class="nav active" data-page="Dashboard">▦ Dashboard</button>
+      <button class="nav" data-page="Ausschreibungen">▤ Ausschreibungen</button>
+      <button class="nav" data-page="Favoriten">☆ Favoriten</button>
+      <button class="nav" data-page="Entscheidungen">✓ Entscheidungen</button>
+    </aside>
+
+    <main>
+      <div class="top">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <div class="muted">SAP-Ausschreibungen finden, bewerten und entscheiden</div>
+        </div>
+        <span class="badge">● Demo-Modus</span>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="muted">Ausschreibungen</div>
+          <div class="number" id="total">0</div>
+        </div>
+        <div class="card">
+          <div class="muted">Hohe Relevanz</div>
+          <div class="number" style="color:#15846a" id="high">0</div>
+        </div>
+        <div class="card">
+          <div class="muted">In Prüfung</div>
+          <div class="number" style="color:#cc8b20" id="review">0</div>
+        </div>
+        <div class="card">
+          <div class="muted">Entschieden</div>
+          <div class="number" id="decided">0</div>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panelhead">
+          <strong id="listTitle">Aktuelle Ausschreibungen</strong>
+          <button type="button" class="action" id="reset">Filter zurücksetzen</button>
+        </div>
+
+        <div class="toolbar">
+          <input id="search" aria-label="Ausschreibungen suchen" placeholder="Ausschreibungen suchen ...">
+          <select id="module" aria-label="SAP-Modul">
+            <option value="">Alle SAP-Module</option>
+            <option>EWM</option>
+            <option>S/4HANA</option>
+            <option>TM</option>
+            <option>FI/CO</option>
+          </select>
+          <select id="score" aria-label="Relevanz">
+            <option value="0">Alle Bewertungen</option>
+            <option value="80">Ab 80 Punkten</option>
+            <option value="50">Ab 50 Punkten</option>
+          </select>
+        </div>
+
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ausschreibung</th>
+                <th>Modul</th>
+                <th>Score</th>
+                <th>Status</th>
+                <th>Aktion</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+
+        <div id="detail" aria-live="polite"></div>
+      </section>
+
+      <p class="muted" style="margin-top:16px">
+        Beispieldaten zur Demonstration. Keine Verbindung zur TED-API oder Datenbank. Änderungen bleiben nur bis zum Neuladen erhalten.
+      </p>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const data = [
+        { id: 1, name: 'SAP EWM Einführung im Logistikzentrum', mod: 'EWM', score: 94, status: 'Neu' },
+        { id: 2, name: 'S/4HANA Transformation', mod: 'S/4HANA', score: 87, status: 'In Prüfung' },
+        { id: 3, name: 'SAP TM Transportmanagement', mod: 'TM', score: 72, status: 'Neu' },
+        { id: 4, name: 'SAP FI/CO Support und Betrieb', mod: 'FI/CO', score: 43, status: 'Abgelehnt' },
+        { id: 5, name: 'EWM Lagerautomatisierung', mod: 'EWM', score: 91, status: 'In Prüfung' }
+      ];
+
+      let page = 'Dashboard';
+      let selected = null;
+      const q = s => document.querySelector(s);
+
+      function render() {
+        q('#total').textContent = data.length;
+        q('#high').textContent = data.filter(x => x.score >= 80).length;
+        q('#review').textContent = data.filter(x => x.status === 'In Prüfung').length;
+        q('#decided').textContent = data.filter(x => ['Interessant', 'Abgelehnt'].includes(x.status)).length;
+
+        const rows = data.filter(x =>
+          (page !== 'Favoriten' || x.fav) &&
+          (page !== 'Entscheidungen' || ['Interessant', 'Abgelehnt'].includes(x.status)) &&
+          x.name.toLowerCase().includes(q('#search').value.toLowerCase()) &&
+          (!q('#module').value || x.mod === q('#module').value) &&
+          x.score >= Number(q('#score').value)
+        );
+
+        q('#rows').innerHTML = rows.length
+          ? rows.map(x => `
+              <tr>
+                <td><strong>${x.name}</strong></td>
+                <td>${x.mod}</td>
+                <td><span class="badge ${x.score < 50 ? 'low' : x.score < 80 ? 'mid' : ''}">${x.score}/100</span></td>
+                <td>${x.status}</td>
+                <td><button type="button" class="action" data-id="${x.id}">Details</button></td>
+              </tr>
+            `).join('')
+          : '<tr><td colspan="5">Keine passenden Ausschreibungen.</td></tr>';
+
+        const x = data.find(d => d.id === selected);
+        q('#detail').innerHTML = x
+          ? `
+              <div class="detail">
+                <strong>${x.name}</strong>
+                <p class="muted">SAP-Modul: ${x.mod} · Relevanz: ${x.score}/100 · Status: ${x.status}</p>
+                <button type="button" class="action" data-act="fav">${x.fav ? '★ Favorit entfernen' : '☆ Als Favorit speichern'}</button>
+                <button type="button" class="action" data-act="yes">Interessant</button>
+                <button type="button" class="action" data-act="no">Ablehnen</button>
+                <button type="button" class="action" data-act="close">Schließen</button>
+              </div>
+            `
+          : '';
+      }
+
+      document.addEventListener('click', e => {
+        const nav = e.target.closest('[data-page]');
+        if (nav) {
+          page = nav.dataset.page;
+          q('#pageTitle').textContent = page;
+          q('#listTitle').textContent = page === 'Dashboard' ? 'Aktuelle Ausschreibungen' : page;
+          document.querySelectorAll('.nav').forEach(b => b.classList.toggle('active', b === nav));
+          selected = null;
+          render();
+        }
+
+        const row = e.target.closest('[data-id]');
+        if (row) {
+          selected = Number(row.dataset.id);
+          render();
+        }
+
+        const act = e.target.closest('[data-act]');
+        if (act) {
+          const x = data.find(d => d.id === selected);
+          if (x) {
+            if (act.dataset.act === 'fav') x.fav = !x.fav;
+            if (act.dataset.act === 'yes') x.status = 'Interessant';
+            if (act.dataset.act === 'no') x.status = 'Abgelehnt';
+          }
+          if (act.dataset.act === 'close') selected = null;
+          render();
+        }
+      });
+
+      q('#search').addEventListener('input', render);
+      q('#module').addEventListener('change', render);
+      q('#score').addEventListener('change', render);
+      q('#reset').addEventListener('click', () => {
+        q('#search').value = '';
+        q('#module').value = '';
+        q('#score').value = '0';
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
