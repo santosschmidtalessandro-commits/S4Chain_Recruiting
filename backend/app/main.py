@@ -1,0 +1,47 @@
+"""FastAPI application. Start with: python -m uvicorn app.main:app"""
+
+from fastapi import FastAPI, Request, status
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError
+
+from app import __version__
+from app.core.config import get_settings
+from app.core.deps import DB
+from app.tenders.router import router as tenders_router
+
+API_PREFIX = "/api/v1"
+
+
+def create_app() -> FastAPI:
+    settings = get_settings()
+    app = FastAPI(
+        title="SAP Business Platform API",
+        version=__version__,
+        description="Tenders, freelancer sourcing and recruiting.",
+    )
+    if settings.cors_origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=settings.cors_origins,
+            allow_methods=["GET", "POST", "PATCH", "DELETE"],
+            allow_headers=["Authorization", "Content-Type"],
+        )
+
+    app.include_router(tenders_router, prefix=API_PREFIX)
+
+    @app.exception_handler(IntegrityError)
+    async def _conflict(_request: Request, _exc: IntegrityError) -> JSONResponse:
+        return JSONResponse({"detail": "The change conflicts with existing data"}, status.HTTP_409_CONFLICT)
+
+    @app.get("/health", tags=["Overview"])
+    def health(db: DB) -> dict[str, str]:
+        """Checks that the API and the database answer."""
+        db.execute(text("SELECT 1"))
+        return {"status": "ok", "version": __version__}
+
+    return app
+
+
+app = create_app()

@@ -1,0 +1,116 @@
+from datetime import datetime
+from typing import Any
+
+from sqlalchemy import or_, select
+from sqlalchemy.orm import Session
+
+from app.core import clock
+from app.core.crud import apply_changes, get_or_404, paginate
+from app.tenders.models import Tender, TenderAssessment
+from app.tenders.schemas import AssessmentFields, AssessmentOut, ImportResult, TenderIn, TenderOut
+from app.tenders.scoring import evaluate
+
+_TENDER_FIELDS = tuple(TenderIn.model_fields)
+_ASSESSMENT_FIELDS = tuple(AssessmentFields.model_fields)
+
+
+def parse_deadline(raw: str) -> datetime | None:
+    """Deadlines are German local time. A date without a time is open until the end of that day."""
+    if not raw:
+        return None
+    return datetime.fromisoformat(raw if "T" in raw else f"{raw}T23:59")
+
+
+def to_out(tender: Tender, now: datetime) -> TenderOut:
+    data = {name: getattr(tender, name) for name in _TENDER_FIELDS}
+    assessment = AssessmentOut.model_validate(tender.assessment) if tender.assessment else AssessmentOut()
+    return TenderOut(**data, assessment=assessment, score=evaluate(tender, tender.assessment, now))
+
+
+def list_tenders(
+    db: Session,
+    *,
+    limit: int,
+    offset: int,
+    q: str | None = None,
+    status: str | None = None,
+    kind: str | None = None,
+    open_only: bool = False,
+) -> tuple[list[TenderOut], int]:
+    now = clock.now()
+    stmt = select(Tender).outerjoin(TenderAssessment)
+    if q:
+        pattern = f"%{q.strip()}%"
+        stmt = stmt.where(
+            or_(Tender.title.ilike(pattern), Tender.buyer.ilike(pattern), Tender.description.ilike(pattern))
+        )
+    if status == "Identified":
+        stmt = stmt.where(or_(TenderAssessment.status == status, TenderAssessment.tender_id.is_(None)))
+    elif status:
+        stmt = stmt.where(TenderAssessment.status == status)
+    if kind:
+        stmt = stmt.where(Tender.kind == kind)
+    if open_only:
+        stmt = stmt.where(or_(Tender.deadline_at.is_(None), Tender.deadline_at >= now))
+    stmt = stmt.order_by(Tender.deadline_at.is_(None), Tender.deadline_at, Tender.id)
+    items, total = paginate(db, stmt, limit, offset)
+    return [to_out(t, now) for t in items], total
+
+
+def get_tender(db: Session, tender_id: str) -> TenderOut:
+    return to_out(get_or_404(db, Tender, tender_id, "Tender"), clock.now())
+
+
+def update_assessment(db: Session, tender_id: str, data: dict[str, Any]) -> TenderOut:
+    tender = get_or_404(db, Tender, tender_id, "Tender")
+    if tender.assessment is None:
+        tender.assessment = TenderAssessment(tender_id=tender.id, scores={})
+    apply_changes(tender.assessment, data)
+    db.commit()
+    db.refresh(tender)
+    return to_out(tender, clock.now())
+
+
+def _copy_assessment(source: TenderAssessment, target_id: str) -> TenderAssessment:
+    return TenderAssessment(tender_id=target_id, **{f: getattr(source, f) for f in _ASSESSMENT_FIELDS})
+
+
+def import_tenders(db: Session, notices: list[TenderIn]) -> ImportResult:
+    """Adds or updates notices. Safe to repeat.
+
+    TED gives an amended notice a new number and lists the older numbers under `versions`. The older entry is
+    removed and its assessment moves to the newest number. A later import of an older version is ignored.
+    """
+    stored_versions = db.execute(select(Tender.id, Tender.versions)).all()
+    outdated = {v["id"] for tid, versions in stored_versions for v in versions if v["id"] != tid} | {
+        v.id for n in notices for v in n.versions if v.id != n.id
+    }
+
+    created = updated = replaced = ignored = 0
+    for notice in notices:
+        if notice.id in outdated:
+            ignored += 1
+            continue
+        values = notice.model_dump()
+        values["deadline_at"] = parse_deadline(notice.deadline)
+        tender = db.get(Tender, notice.id)
+        if tender is None:
+            tender = Tender(**values)
+            db.add(tender)
+            created += 1
+        elif apply_changes(tender, values, merge=frozenset()):
+            updated += 1
+        db.flush()
+
+        for old_id in {v.id for v in notice.versions} - {notice.id}:
+            old = db.get(Tender, old_id)
+            if old is None:
+                continue
+            if old.assessment and tender.assessment is None:
+                tender.assessment = _copy_assessment(old.assessment, tender.id)
+            db.delete(old)
+            replaced += 1
+            db.flush()
+
+    db.commit()
+    return ImportResult(created=created, updated=updated, replaced=replaced, ignored=ignored)

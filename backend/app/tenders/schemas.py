@@ -1,0 +1,78 @@
+from datetime import date, datetime
+from typing import Annotated, Literal
+
+from pydantic import Field, StringConstraints
+
+from app.core.schemas import LongText, Money, Schema, ScoreOut, ShortText, Tags, Url, partial
+
+NoticeId = Annotated[str, StringConstraints(pattern=r"^\d{1,10}-\d{4}$")]
+Deadline = Annotated[str, StringConstraints(pattern=r"^(\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?)?$")]
+Rating = Annotated[int, Field(strict=True, ge=0, le=5)]
+TenderStatus = Literal["Identified", "Qualified", "Bid/no-bid", "Submitted", "Negotiation", "Won", "Lost"]
+NoticeKind = Literal["planning", "competition", "result", "change"]
+
+
+class Version(Schema):
+    id: NoticeId
+    published: str
+    deadline: Deadline
+
+
+class TenderIn(Schema):
+    """A notice as delivered by the TED import."""
+
+    id: NoticeId
+    short_name: ShortText = ""
+    kind: NoticeKind
+    title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
+    buyer: ShortText = ""
+    description: LongText = ""
+    published: date | None = None
+    deadline: Deadline = ""
+    deadline_moved_from: Deadline = ""
+    value_eur: Money | None = None
+    sme_suitable: bool | None = None
+    platform: ShortText = ""
+    note: LongText = ""
+    url: Url
+    fit: Annotated[int, Field(ge=0, le=5)] = 0
+    fit_reasons: Tags = []
+    versions: Annotated[list[Version], Field(max_length=50)] = []
+
+
+class TenderScores(Schema):
+    technical_fit: Rating | None = None
+    references: Rating | None = None
+    capacity: Rating | None = None
+    commercial: Rating | None = None
+    strategic: Rating | None = None
+
+
+class AssessmentFields(Schema):
+    scores: TenderScores = TenderScores()
+    status: TenderStatus = "Identified"
+    blocker: LongText = ""
+    owner: ShortText = ""
+    next_action: LongText = ""
+
+
+class AssessmentUpdate(partial(AssessmentFields, "AssessmentPatch")):  # type: ignore[misc]
+    """Only the fields that are sent change. Ratings are merged one by one; null clears a rating."""
+
+    scores: TenderScores = None  # type: ignore[assignment]
+
+
+class AssessmentOut(AssessmentFields):
+    updated_at: datetime | None = None
+
+
+class TenderOut(TenderIn):
+    assessment: AssessmentOut
+    score: ScoreOut
+
+
+class ImportResult(Schema):
+    created: int
+    updated: int
+    replaced: int = Field(description="Older notice versions replaced by a newer one; their assessment was moved")
+    ignored: int = Field(description="Notices skipped because a newer version is already stored")
