@@ -1,0 +1,6 @@
+[server]
+# Only this computer can open the page, because there is no login yet.
+address = "localhost"
+
+[browser]
+gatherUsageStats = false
