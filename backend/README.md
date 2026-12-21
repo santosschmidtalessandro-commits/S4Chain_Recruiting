@@ -91,7 +91,7 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | GET | `/api/v1/tenders/{id}` | One tender with assessment and suggested decision |
 | PATCH | `/api/v1/tenders/{id}/assessment` | Changes only the fields that are sent; ratings merge one by one |
 | POST | `/api/v1/tenders/import` | Adds or updates TED notices; existing assessments are kept |
-| GET | `/api/v1/freelancers` | Freelancer pool by name; filters `q`, `profileType`, `poolStatus`, `sapModule`, `availableBy` |
+| GET | `/api/v1/freelancers` | Freelancer pool by name; filters `q`, `profileType`, `poolStatus`, `sapModule`, `availableBy`, `availabilityStale` |
 | POST | `/api/v1/freelancers` | Adds a freelancer |
 | GET | `/api/v1/freelancers/{id}` | One freelancer |
 | PATCH | `/api/v1/freelancers/{id}` | Changes only the fields that are sent |
@@ -150,6 +150,7 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | `availableFrom`, `availabilityCheckedOn` | Dates |
 | `legalBasis` | `Consent`, `Legitimate interest`, `Pre-contractual measures`, `Contract` |
 | `privacyNoticeSentOn`, `retentionUntil` | Dates; `retentionUntil` is the deletion date |
+| `availabilityStale` | Read only: true when availability was never checked or not in the last 60 days (`APP_AVAILABILITY_CHECK_DAYS`) |
 
 ## Job and candidate fields
 
@@ -180,10 +181,14 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 |---|---|
 | `scores` | `technicalExpertise`, `projectReferences`, `availability`, `commercialFit`, `communication`, `certifications`: 1 to 5, or `null` |
 | `status` | `Identified`, `Contacted`, `Qualified`, `Submitted`, `Approved`, `Contracted`, `Completed`, `Rejected`, `On hold` |
-| `mandatoryCriteriaMet`, `complianceCleared` | true or false |
-| `contractorDayRateEur`, `expensesPerDayEur` | Numbers, 0 or more |
+| `mandatoryCriteriaMet` | true or false |
+| `compliance` | `statusReview`, `agencyWorkReview`, `contractReview`, `clientApproval`, `privacyReview`, `evidenceReview`: true, false or `null`; merged one by one like ratings |
+| `contractorDayRateEur`, `expensesPerDayEur`, `intermediaryFeePerDayEur` | EUR per day, 0 or more |
+| `billingModel` | `Daily rate`, `Hourly rate`, `Fixed price` |
+| `hoursPerDay`, `paymentTermsDays` | Numbers |
 
-Responses add `score`, `commercials` (contribution per day and margin) and `readyForApproval`.
+Responses add `score`, `commercials` (contribution per day and margin), `complianceCleared`, `openChecks` and
+`readyForApproval`.
 
 ## Scoring
 
@@ -217,9 +222,11 @@ Ratings run from 1 to 5.
 | Communication / language | 10% |
 | Certifications / methods | 5% |
 
-80 or more: priority. Unmet mandatory criteria: not suitable. A proposal is ready for approval when mandatory
-criteria are met and the status and contract review is cleared. Contribution per day = client rate − contractor
-rate − expenses; margin = contribution ÷ client rate, before overheads.
+80 or more: priority. Unmet mandatory criteria: not suitable. A proposal is ready for approval when the mandatory
+criteria are met and all six compliance checks are cleared: independent status (status determination under
+§ 7a SGB IV), no temporary agency work under the AÜG, contract, client approval, privacy and evidence.
+Contribution per day = client rate − contractor rate − expenses − intermediary fee; margin = contribution ÷ client
+rate, before overheads. All rates are per day.
 
 ### Candidates
 

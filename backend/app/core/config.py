@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     token_minutes: int = 480
     cors_origins: list[str] = []
     retention_days: int = 180
+    availability_check_days: int = 60
     timezone: str = "Europe/Berlin"
 
     def model_post_init(self, _context: object) -> None:

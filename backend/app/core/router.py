@@ -15,6 +15,7 @@ from app.core.schemas import Page, Schema
 from app.core.scoring import Scorecard
 from app.freelancers import scoring as freelancer_scoring
 from app.freelancers.models import Freelancer, Proposal, StaffingRequest
+from app.freelancers.service import stale_availability
 from app.recruiting import scoring as recruiting_scoring
 from app.recruiting.models import Application, Candidate, Job
 from app.recruiting.schemas import ACTIVE_STAGES
@@ -45,7 +46,11 @@ def overview(db: DB, _user: CurrentUser) -> dict[str, dict[str, Any]]:
             "deletionOverdue": db.scalar(select(func.count()).where(Freelancer.retention_until < today)) or 0,
             "openRequests": db.scalar(select(func.count()).where(StaffingRequest.status == "Open")) or 0,
             "priorityProposals": sum(1 for p in proposals if freelancer_scoring.evaluate(p).label == "Priority"),
-            "readyForApproval": sum(1 for p in proposals if p.mandatory_criteria_met and p.compliance_cleared),
+            "readyForApproval": sum(1 for p in proposals if freelancer_scoring.ready_for_approval(p)),
+            "availabilityStale": db.scalar(
+                select(func.count()).where(Freelancer.pool_status == "Active", stale_availability())
+            )
+            or 0,
         },
         "recruiting": {
             "openJobs": db.scalar(select(func.count()).where(Job.status == "Open")) or 0,

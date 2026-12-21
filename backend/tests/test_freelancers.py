@@ -131,10 +131,64 @@ def test_proposal_scoring_and_commercials(api: TestClient, freelancer: dict, req
     assert api.patch(url, json={"scores": {"technicalExpertise": 0}}).status_code == 422
 
 
+CHECKS = ["statusReview", "agencyWorkReview", "contractReview", "clientApproval", "privacyReview", "evidenceReview"]
+
+
 def test_approval_gates(api: TestClient, freelancer: dict, request_id: int) -> None:
     p = propose(api, request_id, freelancer["id"], mandatoryCriteriaMet=True)
-    assert p["readyForApproval"] is False
-    assert api.patch(f"/api/v1/proposals/{p['id']}", json={"complianceCleared": True}).json()["readyForApproval"]
+    assert p["readyForApproval"] is False and p["complianceCleared"] is False
+    assert p["openChecks"] == [
+        "status_review",
+        "agency_work_review",
+        "contract_review",
+        "client_approval",
+        "privacy_review",
+        "evidence_review",
+    ]
+    url = f"/api/v1/proposals/{p['id']}"
+    first = api.patch(url, json={"compliance": {"statusReview": True, "contractReview": True}}).json()
+    assert first["compliance"]["statusReview"] is True and len(first["openChecks"]) == 4
+    rest = api.patch(url, json={"compliance": dict.fromkeys(CHECKS[1:], True)}).json()
+    assert rest["compliance"]["statusReview"] is True, "checks merge one by one"
+    assert rest["complianceCleared"] and rest["readyForApproval"]
+    failed = api.patch(url, json={"compliance": {"agencyWorkReview": False}}).json()
+    assert failed["openChecks"] == ["agency_work_review"] and failed["readyForApproval"] is False
+    assert api.patch(url, json={"complianceCleared": True}).status_code == 422
+
+
+def test_intermediary_fee_and_terms(api: TestClient, freelancer: dict, request_id: int) -> None:
+    p = propose(
+        api,
+        request_id,
+        freelancer["id"],
+        contractorDayRateEur=900,
+        expensesPerDayEur=50,
+        intermediaryFeePerDayEur=90,
+        billingModel="Daily rate",
+        hoursPerDay=8,
+        paymentTermsDays=30,
+    )
+    assert p["commercials"]["contributionPerDayEur"] == 160 and p["commercials"]["marginPercent"] == 13.3
+    assert (p["billingModel"], p["hoursPerDay"], p["paymentTermsDays"]) == ("Daily rate", 8, 30)
+    url = f"/api/v1/proposals/{p['id']}"
+    for bad in ({"billingModel": "Per mood"}, {"hoursPerDay": 0}, {"intermediaryFeePerDayEur": -1}):
+        assert api.patch(url, json=bad).status_code == 422
+
+
+def test_availability_freshness(api: TestClient, freelancer: dict) -> None:
+    assert freelancer["availabilityStale"] is True  # never checked
+    fid = freelancer["id"]
+    fresh = api.patch(f"/api/v1/freelancers/{fid}", json={"availabilityCheckedOn": "2026-11-01"}).json()
+    assert fresh["availabilityStale"] is False  # 45 days before the frozen today, limit 60
+    old = api.post("/api/v1/freelancers", json={**FREELANCER, "availabilityCheckedOn": "2026-10-01"}).json()
+    assert old["availabilityStale"] is True
+
+    def ids(**params: object) -> list[int]:
+        return [f["id"] for f in api.get("/api/v1/freelancers", params=params).json()["items"]]
+
+    assert ids(availabilityStale=True) == [old["id"]] and ids(availabilityStale=False) == [fid]
+    assert api.get("/api/v1/overview").json()["freelancers"]["availabilityStale"] == 1
+    assert api.post("/api/v1/freelancers", json={**FREELANCER, "availabilityStale": False}).status_code == 422
 
 
 def test_duplicate_proposal_and_ranking(api: TestClient, freelancer: dict, request_id: int) -> None:
@@ -170,7 +224,7 @@ def test_deleting_a_request_removes_its_proposals(api: TestClient, freelancer: d
 
 def test_overview_counts_staffing(api: TestClient, freelancer: dict, request_id: int) -> None:
     p = propose(api, request_id, freelancer["id"], scores=every(5), mandatoryCriteriaMet=True)
-    api.patch(f"/api/v1/proposals/{p['id']}", json={"complianceCleared": True})
+    api.patch(f"/api/v1/proposals/{p['id']}", json={"compliance": dict.fromkeys(CHECKS, True)})
     data = api.get("/api/v1/overview").json()["freelancers"]
     assert (data["openRequests"], data["priorityProposals"], data["readyForApproval"]) == (1, 1, 1)
     card = api.get("/api/v1/scorecards").json()["freelancers"]

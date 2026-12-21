@@ -18,7 +18,9 @@ def get_or_404(db: Session, model: type[M], key: object, what: str) -> M:
     return obj
 
 
-def apply_changes(obj: Base, data: dict[str, Any], merge: frozenset[str] = frozenset({"scores"})) -> dict[str, Any]:
+def apply_changes(
+    obj: Base, data: dict[str, Any], merge: frozenset[str] = frozenset({"scores", "compliance"})
+) -> dict[str, Any]:
     """Sets the given fields and returns what actually changed. Dict fields in `merge` are merged key by key."""
     changed: dict[str, Any] = {}
     for key, value in data.items():

@@ -38,6 +38,9 @@ def list_freelancers(
     pool_status: Annotated[PoolStatus | None, Query(alias="poolStatus")] = None,
     sap_module: Annotated[str | None, Query(alias="sapModule", max_length=80)] = None,
     available_by: Annotated[date | None, Query(alias="availableBy")] = None,
+    availability_stale: Annotated[
+        bool | None, Query(alias="availabilityStale", description="Availability not checked recently")
+    ] = None,
 ) -> Page[FreelancerOut]:
     items, total = service.list_freelancers(
         db,
@@ -48,6 +51,7 @@ def list_freelancers(
         pool_status=pool_status,
         sap_module=sap_module,
         available_by=available_by,
+        availability_stale=availability_stale,
     )
     return Page[FreelancerOut](items=items, total=total, limit=paging.limit, offset=paging.offset)
 

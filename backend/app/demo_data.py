@@ -14,6 +14,7 @@ from app.core import clock
 from app.core.schemas import Schema
 from app.freelancers import service as freelancers
 from app.freelancers.models import Freelancer, StaffingRequest
+from app.freelancers.scoring import COMPLIANCE_CHECKS
 from app.recruiting import service as recruiting
 from app.recruiting.models import Candidate, Job
 from app.tenders.models import Tender
@@ -172,7 +173,7 @@ def load(db: Session) -> DemoResult:
                 "scores": _rating(4, FREELANCER_KEYS),
                 "status": "Qualified",
                 "mandatory_criteria_met": True,
-                "compliance_cleared": True,
+                "compliance": dict.fromkeys(COMPLIANCE_CHECKS, True),
                 "contractor_day_rate_eur": 950,
                 "expenses_per_day_eur": 50,
             },
@@ -184,6 +185,8 @@ def load(db: Session) -> DemoResult:
                 "scores": {"technical_expertise": 3, "availability": 5},
                 "status": "Contacted",
                 "contractor_day_rate_eur": 900,
+                "intermediary_fee_per_day_eur": 90,
+                "compliance": {"status_review": True},
             },
         ),
         (

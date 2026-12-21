@@ -3,7 +3,15 @@ from typing import get_args
 import streamlit as st
 
 from app.core.personal import LegalBasis
-from app.freelancers.schemas import ContractModel, PoolStatus, ProfileType, ProposalStatus, RequestStatus, WorkMode
+from app.freelancers.schemas import (
+    BillingModel,
+    ContractModel,
+    PoolStatus,
+    ProfileType,
+    ProposalStatus,
+    RequestStatus,
+    WorkMode,
+)
 from app.freelancers.scoring import SCORECARD
 from demo import api
 from demo.ui import (
@@ -24,6 +32,15 @@ from demo.ui import (
 PROFILES, POOL, WORK = list(get_args(ProfileType)), list(get_args(PoolStatus)), list(get_args(WorkMode))
 CONTRACTS, REQUEST_STATES = list(get_args(ContractModel)), list(get_args(RequestStatus))
 PROPOSAL_STATES, BASES = list(get_args(ProposalStatus)), list(get_args(LegalBasis))
+BILLING = list(get_args(BillingModel))
+CHECKS = {
+    "statusReview": "Independent status (§ 7a SGB IV)",
+    "agencyWorkReview": "No temporary agency work (AÜG)",
+    "contractReview": "Contract reviewed",
+    "clientApproval": "Client approved",
+    "privacyReview": "Privacy cleared",
+    "evidenceReview": "Evidence complete",
+}
 CARD = {
     "criteria": [{"key": c.key, "label": c.label, "weight": c.weight} for c in SCORECARD.criteria],
     "minimum": SCORECARD.minimum,
@@ -105,13 +122,22 @@ def pool_tab() -> None:
                     {"name": "Name", "profileType": "Profile", "legalBasis": "Legal basis"},
                 )
 
-    c = st.columns([3, 2, 2, 2])
+    c = st.columns([3, 2, 2, 2, 2])
     q = c[0].text_input("Search", placeholder="Name, location or skill", key="fl-q")
     profile = c[1].selectbox("Profile", [None, *PROFILES], format_func=lambda v: v or "All", key="fl-profile")
     module = c[2].text_input("SAP module", key="fl-module")
     status = c[3].selectbox("Pool status", [None, *POOL], format_func=lambda v: v or "All", key="fl-status")
+    stale = c[4].toggle("Check availability", key="fl-stale", help="Availability not checked in the last 60 days")
     data = run(
-        lambda: api.get("/freelancers", limit=200, q=q, profileType=profile, sapModule=module, poolStatus=status)
+        lambda: api.get(
+            "/freelancers",
+            limit=200,
+            q=q,
+            profileType=profile,
+            sapModule=module,
+            poolStatus=status,
+            availabilityStale=True if stale else None,
+        )
     )
     if not data:
         return
@@ -124,6 +150,7 @@ def pool_tab() -> None:
                 "SAP modules": ", ".join(f["sapModules"]),
                 "Day rate (EUR)": f["dayRateEur"],
                 "Available from": f["availableFrom"],
+                "Availability": "Check again" if f["availabilityStale"] else "Recent",
                 "Status": f["poolStatus"],
                 "Delete by": f["retentionUntil"],
             }
@@ -318,22 +345,39 @@ def proposal_form(p: dict) -> None:
         left, right = st.columns(2)
         with left:
             after = {"scores": ratings(CARD, p["scores"], key)}
+            st.markdown("**Compliance checks before approval**")
+            after["compliance"] = {
+                camel: pick(label, [True, False], p["compliance"].get(camel), f"{key}-{camel}", optional=True)
+                for camel, label in CHECKS.items()
+            }
         with right:
             after["status"] = pick("Status", PROPOSAL_STATES, p["status"], f"{key}-status")
             after["mandatoryCriteriaMet"] = pick(
                 "Mandatory criteria met", [True, False], p["mandatoryCriteriaMet"], f"{key}-mand", optional=True
             )
-            after["complianceCleared"] = pick(
-                "Status and contract review cleared",
-                [True, False],
-                p["complianceCleared"],
-                f"{key}-comp",
-                optional=True,
-            )
             after["contractorDayRateEur"] = number(
                 "Contractor day rate (EUR)", p["contractorDayRateEur"], f"{key}-rate"
             )
-            after["expensesPerDayEur"] = number("Expenses per day (EUR)", p["expensesPerDayEur"], f"{key}-exp", 10.0)
+            c = st.columns(2)
+            with c[0]:
+                after["expensesPerDayEur"] = number(
+                    "Expenses per day (EUR)", p["expensesPerDayEur"], f"{key}-exp", 10.0
+                )
+            with c[1]:
+                after["intermediaryFeePerDayEur"] = number(
+                    "Intermediary fee per day (EUR)", p["intermediaryFeePerDayEur"], f"{key}-fee", 10.0
+                )
+            c = st.columns(3)
+            with c[0]:
+                after["billingModel"] = pick("Billing", BILLING, p["billingModel"], f"{key}-bill", optional=True)
+            with c[1]:
+                after["hoursPerDay"] = st.number_input(
+                    "Hours per day", 0.5, 24.0, p["hoursPerDay"], 0.5, key=f"{key}-hours", placeholder="–"
+                )
+            with c[2]:
+                after["paymentTermsDays"] = st.number_input(
+                    "Payment terms (days)", 0, 365, p["paymentTermsDays"], key=f"{key}-terms", placeholder="–"
+                )
             after["owner"] = st.text_input("Owner", p["owner"], key=f"{key}-owner")
             after["nextAction"] = st.text_input("Next action", p["nextAction"], key=f"{key}-next")
             after["notes"] = st.text_area("Notes", p["notes"], key=f"{key}-notes")
@@ -343,6 +387,10 @@ def proposal_form(p: dict) -> None:
     if m["contributionPerDayEur"] is not None:
         st.caption(
             f"Contribution {m['contributionPerDayEur']:,.0f} EUR per day ({m['marginPercent']:g} % of the "
-            "client rate), before overheads."
+            "client rate) after contractor rate, expenses and intermediary fee, before overheads."
         )
+    if p["readyForApproval"]:
+        st.success("Ready for approval: mandatory criteria met and all compliance checks cleared.")
+    elif p["openChecks"]:
+        st.caption(f"Open compliance checks: {len(p['openChecks'])} of {len(CHECKS)}.")
     delete_button(f"/proposals/{pid}", "proposal", f"del-prop-{pid}")

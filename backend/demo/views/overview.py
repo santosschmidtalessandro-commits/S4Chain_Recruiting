@@ -24,6 +24,8 @@ def page() -> None:
     c[1].metric("Open staffing requests", f["openRequests"])
     c[2].metric("Priority proposals (80+)", f["priorityProposals"])
     c[3].metric("Ready for approval", f["readyForApproval"])
+    if f["availabilityStale"]:
+        st.caption(f"{f['availabilityStale']} active freelancers need their availability checked again.")
 
     st.subheader("Recruiting")
     c = st.columns(4)

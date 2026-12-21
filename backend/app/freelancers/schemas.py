@@ -1,8 +1,10 @@
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import Annotated, Literal
 
-from pydantic import Field
+from pydantic import Field, computed_field
 
+from app.core import clock
+from app.core.config import get_settings
 from app.core.personal import PersonalDataFields
 from app.core.schemas import Email, LongText, Money, Name, Schema, ScoreOut, ShortText, Tags, Url, partial
 from app.tenders.schemas import NoticeId
@@ -15,9 +17,14 @@ WorkMode = Literal["Remote", "On-site", "Hybrid"]
 ContractModel = Literal["Direct contract", "Via intermediary", "Subcontractor"]
 PoolStatus = Literal["Active", "On hold", "Do not contact"]
 RequestStatus = Literal["Open", "On hold", "Filled", "Cancelled"]
+BillingModel = Literal["Daily rate", "Hourly rate", "Fixed price"]
 ProposalStatus = Literal[
     "Identified", "Contacted", "Qualified", "Submitted", "Approved", "Contracted", "Completed", "Rejected", "On hold"
 ]
+
+
+def availability_cutoff() -> date:
+    return clock.today() - timedelta(days=get_settings().availability_check_days)
 
 
 class FreelancerFields(PersonalDataFields):
@@ -53,6 +60,12 @@ class FreelancerOut(FreelancerFields):
     retention_until: date
     created_at: datetime
     updated_at: datetime
+
+    @computed_field(description="Availability never checked, or checked longer ago than APP_AVAILABILITY_CHECK_DAYS")
+    @property
+    def availability_stale(self) -> bool:
+        checked = self.availability_checked_on
+        return checked is None or checked < availability_cutoff()
 
 
 class FreelancerRef(Schema):
@@ -106,13 +119,28 @@ class FreelancerScores(Schema):
     certifications: Rating | None = None
 
 
+class ComplianceChecks(Schema):
+    """Approval gates before a contractor starts. Each is true (cleared), false (failed) or null (open)."""
+
+    status_review: bool | None = Field(None, description="Independent status, incl. status determination § 7a SGB IV")
+    agency_work_review: bool | None = Field(None, description="No temporary agency work under the German AÜG")
+    contract_review: bool | None = Field(None, description="Scope, fees, liability, IP, NDA, termination")
+    client_approval: bool | None = Field(None, description="Client approved the subcontractor and the profile")
+    privacy_review: bool | None = Field(None, description="Lawful basis to share the profile, GDPR obligations")
+    evidence_review: bool | None = Field(None, description="Business and tax details, insurance, work permits")
+
+
 class ProposalFields(Schema):
     scores: FreelancerScores = FreelancerScores()
     status: ProposalStatus = "Identified"
     mandatory_criteria_met: bool | None = None
-    compliance_cleared: bool | None = None
+    compliance: ComplianceChecks = ComplianceChecks()
     contractor_day_rate_eur: Money | None = None
     expenses_per_day_eur: Money | None = None
+    intermediary_fee_per_day_eur: Money | None = None
+    billing_model: BillingModel | None = None
+    hours_per_day: Annotated[float, Field(gt=0, le=24)] | None = None
+    payment_terms_days: Annotated[int, Field(ge=0, le=365)] | None = None
     owner: ShortText = ""
     next_action: LongText = ""
     notes: LongText = ""
@@ -124,13 +152,17 @@ class ProposalCreate(ProposalFields):
 
 class ProposalUpdate(partial(ProposalFields, "ProposalPatch")):  # type: ignore[misc]
     scores: FreelancerScores = None  # type: ignore[assignment]
+    compliance: ComplianceChecks = None  # type: ignore[assignment]
 
 
 class Commercials(Schema):
     client_day_rate_eur: float | None
     contractor_day_rate_eur: float | None
     expenses_per_day_eur: float | None
-    contribution_per_day_eur: float | None = Field(description="Client rate minus contractor rate and expenses")
+    intermediary_fee_per_day_eur: float | None
+    contribution_per_day_eur: float | None = Field(
+        description="Client rate minus contractor rate, expenses and intermediary fee, per day"
+    )
     margin_percent: float | None = Field(description="Contribution as a share of the client rate, before overheads")
 
 
@@ -140,6 +172,8 @@ class ProposalOut(ProposalFields):
     request: RequestRef
     score: ScoreOut
     commercials: Commercials
+    compliance_cleared: bool = Field(description="All six compliance checks are true")
+    open_checks: list[str] = Field(description="Compliance checks that are not yet true")
     ready_for_approval: bool = Field(description="Mandatory criteria met and compliance cleared")
     created_at: datetime
     updated_at: datetime

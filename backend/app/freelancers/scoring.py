@@ -3,7 +3,7 @@
 from app.core.schemas import ScoreOut
 from app.core.scoring import Criterion, Scorecard
 from app.freelancers.models import Proposal
-from app.freelancers.schemas import Commercials
+from app.freelancers.schemas import Commercials, ComplianceChecks
 
 SCORECARD = Scorecard(
     criteria=(
@@ -35,18 +35,32 @@ def evaluate(proposal: Proposal) -> ScoreOut:
     )
 
 
+COMPLIANCE_CHECKS = tuple(ComplianceChecks.model_fields)
+
+
+def open_checks(proposal: Proposal) -> list[str]:
+    done = proposal.compliance or {}
+    return [c for c in COMPLIANCE_CHECKS if done.get(c) is not True]
+
+
+def ready_for_approval(proposal: Proposal) -> bool:
+    return proposal.mandatory_criteria_met is True and not open_checks(proposal)
+
+
 def commercials(proposal: Proposal) -> Commercials:
     client = proposal.request.client_day_rate_eur
     contractor = proposal.contractor_day_rate_eur
     expenses = proposal.expenses_per_day_eur
+    fee = proposal.intermediary_fee_per_day_eur
     contribution = margin = None
     if client and contractor is not None:
-        contribution = round(client - contractor - (expenses or 0), 2)
+        contribution = round(client - contractor - (expenses or 0) - (fee or 0), 2)
         margin = round(contribution / client * 100, 1)
     return Commercials(
         client_day_rate_eur=client,
         contractor_day_rate_eur=contractor,
         expenses_per_day_eur=expenses,
+        intermediary_fee_per_day_eur=fee,
         contribution_per_day_eur=contribution,
         margin_percent=margin,
     )

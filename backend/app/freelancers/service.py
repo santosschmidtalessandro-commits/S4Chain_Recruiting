@@ -15,8 +15,9 @@ from app.freelancers.schemas import (
     RequestDetail,
     RequestOut,
     RequestRef,
+    availability_cutoff,
 )
-from app.freelancers.scoring import commercials, evaluate
+from app.freelancers.scoring import commercials, evaluate, open_checks, ready_for_approval
 from app.tenders.models import Tender
 
 FREELANCER, REQUEST, PROPOSAL = "freelancer", "staffing_request", "proposal"
@@ -30,6 +31,12 @@ def _check_tender(db: Session, tender_id: str | None) -> None:
 # Freelancers
 
 
+def stale_availability() -> Any:
+    """Filter for freelancers whose availability was never checked or not checked recently."""
+    cutoff = availability_cutoff()
+    return or_(Freelancer.availability_checked_on.is_(None), Freelancer.availability_checked_on < cutoff)
+
+
 def list_freelancers(
     db: Session,
     *,
@@ -40,6 +47,7 @@ def list_freelancers(
     pool_status: str | None = None,
     sap_module: str | None = None,
     available_by: date | None = None,
+    availability_stale: bool | None = None,
 ) -> tuple[list[FreelancerOut], int]:
     stmt = select(Freelancer)
     if q:
@@ -59,6 +67,8 @@ def list_freelancers(
         stmt = stmt.where(tag_filter(Freelancer.sap_modules, sap_module))
     if available_by:
         stmt = stmt.where(or_(Freelancer.available_from.is_(None), Freelancer.available_from <= available_by))
+    if availability_stale is not None:
+        stmt = stmt.where(stale_availability() if availability_stale else ~stale_availability())
     items, total = paginate(db, stmt.order_by(Freelancer.name, Freelancer.id), limit, offset)
     return [FreelancerOut.model_validate(f) for f in items], total
 
@@ -108,9 +118,13 @@ def proposal_out(p: Proposal) -> ProposalOut:
                 "scores",
                 "status",
                 "mandatory_criteria_met",
-                "compliance_cleared",
+                "compliance",
                 "contractor_day_rate_eur",
                 "expenses_per_day_eur",
+                "intermediary_fee_per_day_eur",
+                "billing_model",
+                "hours_per_day",
+                "payment_terms_days",
                 "owner",
                 "next_action",
                 "notes",
@@ -122,7 +136,9 @@ def proposal_out(p: Proposal) -> ProposalOut:
         request=RequestRef.model_validate(p.request),
         score=score,
         commercials=commercials(p),
-        ready_for_approval=p.mandatory_criteria_met is True and p.compliance_cleared is True,
+        compliance_cleared=not open_checks(p),
+        open_checks=open_checks(p),
+        ready_for_approval=ready_for_approval(p),
     )
 
 
