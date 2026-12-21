@@ -13,7 +13,8 @@ from app.core.audit import AuditEntry
 from app.core.deps import DB, CurrentUser, PageParams
 from app.core.schemas import Page, Schema
 from app.core.scoring import Scorecard
-from app.freelancers.models import Freelancer
+from app.freelancers import scoring as freelancer_scoring
+from app.freelancers.models import Freelancer, Proposal, StaffingRequest
 from app.tenders import scoring as tender_scoring
 from app.tenders.models import Tender
 
@@ -27,6 +28,7 @@ def overview(db: DB, _user: CurrentUser) -> dict[str, dict[str, Any]]:
     now = clock.now()
     tenders = list(db.scalars(select(Tender)))
     open_tenders = [t for t in tenders if t.deadline_at is None or t.deadline_at >= now]
+    proposals = list(db.scalars(select(Proposal).join(StaffingRequest).where(StaffingRequest.status == "Open")))
     decisions = Counter(tender_scoring.evaluate(t, t.assessment, now).label for t in open_tenders)
     return {
         "tenders": {
@@ -38,6 +40,9 @@ def overview(db: DB, _user: CurrentUser) -> dict[str, dict[str, Any]]:
         "freelancers": {
             "pool": db.scalar(select(func.count()).where(Freelancer.pool_status == "Active")) or 0,
             "deletionOverdue": db.scalar(select(func.count()).where(Freelancer.retention_until < today)) or 0,
+            "openRequests": db.scalar(select(func.count()).where(StaffingRequest.status == "Open")) or 0,
+            "priorityProposals": sum(1 for p in proposals if freelancer_scoring.evaluate(p).label == "Priority"),
+            "readyForApproval": sum(1 for p in proposals if p.mandatory_criteria_met and p.compliance_cleared),
         },
     }
 
@@ -58,6 +63,7 @@ def scorecards(_user: CurrentUser) -> dict[str, dict[str, Any]]:
         "tenders": _describe(
             tender_scoring.SCORECARD, {"bid": tender_scoring.BID, "escalate": tender_scoring.ESCALATE}
         ),
+        "freelancers": _describe(freelancer_scoring.SCORECARD, {"priority": freelancer_scoring.PRIORITY}),
     }
 
 

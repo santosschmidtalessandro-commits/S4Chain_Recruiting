@@ -4,7 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.core import clock
-from tests.conftest import SAMPLE
+from tests.conftest import REQUEST, SAMPLE
 
 ID = SAMPLE[0]["id"]
 URL = f"/api/v1/tenders/{ID}/assessment"
@@ -70,8 +70,9 @@ def test_unknown_tender(tenders: TestClient) -> None:
     assert tenders.get("/api/v1/tenders/not-an-id").status_code == 422
 
 
-def test_new_version_takes_over_assessment_and_history(tenders: TestClient) -> None:
+def test_new_version_takes_over_assessment_request_and_history(tenders: TestClient) -> None:
     tenders.patch(URL, json={"owner": "Sales"})
+    request_id = tenders.post("/api/v1/staffing-requests", json={**REQUEST, "tenderId": ID}).json()["id"]
     newer = {
         **SAMPLE[0],
         "id": "900000-2026",
@@ -87,6 +88,7 @@ def test_new_version_takes_over_assessment_and_history(tenders: TestClient) -> N
     ids = [t["id"] for t in all_tenders(tenders)]
     assert len(ids) == 20 and "900000-2026" in ids and ID not in ids
     assert tenders.get("/api/v1/tenders/900000-2026").json()["assessment"]["owner"] == "Sales"
+    assert tenders.get(f"/api/v1/staffing-requests/{request_id}").json()["tenderId"] == "900000-2026"
     history = tenders.get("/api/v1/audit", params={"entity": "tender", "entityId": "900000-2026"}).json()
     assert [e["action"] for e in history["items"]] == ["assess"]
 

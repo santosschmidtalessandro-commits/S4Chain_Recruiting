@@ -1,11 +1,12 @@
 # SAP Business Platform: Backend
 
-Backend for identifying and evaluating public SAP tenders and for managing a pool of SAP freelancers. It stores
-TED notices, bid/no-bid assessments and freelancer profiles and provides them through a REST API. A Streamlit demo shows the functions until the frontend is connected.
+Backend for identifying and evaluating public SAP tenders and for staffing project roles with SAP freelancers. It
+stores TED notices, bid/no-bid assessments, freelancer profiles, staffing requests and proposals and provides them
+through a REST API. A Streamlit demo shows the functions until the frontend is connected.
 
-The platform is built in steps. This version contains the tender area and the freelancer pool, with a
-database layer, migrations, sign-in and a change log. Staffing requests, recruiting and data protection tools
-follow in later steps.
+The platform is built in steps. This version contains the tender area and the freelancer area (pool,
+staffing requests, proposals), with a database layer, migrations, sign-in and a change log. Recruiting and data
+protection tools follow in later steps.
 
 **Status:** prototype for local use. The tender data is a saved set of 20 TED notices from 16 December 2026.
 
@@ -50,7 +51,7 @@ sample tenders and asks for a first user name and password. Then it starts both 
 | `app/core/` | Settings, database, security, change log, shared scoring engine, paging and helpers |
 | `app/auth/` | Users and sign-in |
 | `app/tenders/` | Tenders, assessments, import with amended notices |
-| `app/freelancers/` | Freelancer pool |
+| `app/freelancers/` | Freelancer pool, staffing requests, proposals with scoring and margin |
 | `app/cli.py` | Administration commands |
 | `migrations/` | Database versions (Alembic) |
 | `demo/` | Streamlit demo |
@@ -73,7 +74,7 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | POST | `/api/v1/auth/token` | Signs in; returns an access token |
 | GET | `/api/v1/auth/me` | The signed-in user |
 | GET | `/api/v1/audit` | Change log, newest first; filters `entity`, `entityId` |
-| GET | `/api/v1/overview` | Key figures: open tenders, suggested decisions, favourites, active freelancers |
+| GET | `/api/v1/overview` | Key figures for tenders and freelancers |
 | GET | `/api/v1/scorecards` | Criteria, weights and thresholds, for building rating forms |
 | GET | `/api/v1/tenders` | Tenders by deadline; filters `q`, `status`, `kind`, `favourite`, `openOnly` |
 | GET | `/api/v1/tenders/{id}` | One tender with assessment and suggested decision |
@@ -83,12 +84,20 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | POST | `/api/v1/freelancers` | Adds a freelancer |
 | GET | `/api/v1/freelancers/{id}` | One freelancer |
 | PATCH | `/api/v1/freelancers/{id}` | Changes only the fields that are sent |
-| DELETE | `/api/v1/freelancers/{id}` | Erases the freelancer |
+| DELETE | `/api/v1/freelancers/{id}` | Erases the freelancer and their proposals |
+| GET | `/api/v1/freelancers/{id}/proposals` | Requests the freelancer is proposed for |
+| GET | `/api/v1/staffing-requests` | Staffing requests by start date; filters `status`, `tenderId` |
+| POST | `/api/v1/staffing-requests` | Creates a request, optionally linked to a tender |
+| GET | `/api/v1/staffing-requests/{id}` | The request with its proposals, best score first |
+| PATCH, DELETE | `/api/v1/staffing-requests/{id}` | Changes or deletes a request; deleting removes its proposals |
+| POST | `/api/v1/staffing-requests/{id}/proposals` | Proposes a freelancer (`freelancerId`) |
+| PATCH, DELETE | `/api/v1/proposals/{id}` | Rates, updates or removes a proposal |
 
 | Status | Meaning |
 |---|---|
 | 401 | Not signed in or session expired |
-| 404 | Unknown tender or freelancer |
+| 404 | Unknown tender, freelancer, request or proposal |
+| 409 | The same freelancer proposed twice for one request |
 | 422 | Invalid field or value; nothing is saved |
 
 ## Assessment fields
@@ -118,9 +127,24 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | `legalBasis` | `Consent`, `Legitimate interest`, `Pre-contractual measures`, `Contract` |
 | `privacyNoticeSentOn`, `retentionUntil` | Dates; `retentionUntil` is the deletion date |
 
+## Proposal fields
+
+| Field | Values |
+|---|---|
+| `scores` | `technicalExpertise`, `projectReferences`, `availability`, `commercialFit`, `communication`, `certifications`: 1 to 5, or `null` |
+| `status` | `Identified`, `Contacted`, `Qualified`, `Submitted`, `Approved`, `Contracted`, `Completed`, `Rejected`, `On hold` |
+| `mandatoryCriteriaMet`, `complianceCleared` | true or false |
+| `contractorDayRateEur`, `expensesPerDayEur` | Numbers, 0 or more |
+
+Responses add `score`, `commercials` (contribution per day and margin) and `readyForApproval`.
+
 ## Scoring
 
-Points = sum of weight × rating ÷ 5, up to 100. Ratings run from 0 to 5.
+Points = sum of weight × rating ÷ maximum rating, up to 100. While criteria are open, the result is a range.
+
+### Tenders
+
+Ratings run from 0 to 5.
 
 | Criterion | Weight |
 |---|---|
@@ -131,7 +155,25 @@ Points = sum of weight × rating ÷ 5, up to 100. Ratings run from 0 to 5.
 | Strategic value | 10% |
 
 75 or more: consider bid. 60 to 74: escalate. Below 60: no bid. A blocker, unmet mandatory criteria, a passed
-deadline or a technical fit of 0 always mean no bid. While criteria are open, the result is shown as a range.
+deadline or a technical fit of 0 always mean no bid.
+
+### Freelancer proposals
+
+Ratings run from 1 to 5.
+
+| Criterion | Weight |
+|---|---|
+| Technical expertise | 30% |
+| Project references | 25% |
+| Availability / capacity | 15% |
+| Daily rate / commercial fit | 15% |
+| Communication / language | 10% |
+| Certifications / methods | 5% |
+
+80 or more: priority. Unmet mandatory criteria: not suitable. A proposal is ready for approval when mandatory
+criteria are met and the status and contract review is cleared. Contribution per day = client rate − contractor
+rate − expenses; margin = contribution ÷ client rate, before overheads.
+
 The tool suggests; people decide.
 
 ## Security

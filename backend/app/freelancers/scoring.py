@@ -1,0 +1,52 @@
+"""Freelancer assessment: six weighted criteria rated 1 to 5. Profiles from 80 points are prioritised."""
+
+from app.core.schemas import ScoreOut
+from app.core.scoring import Criterion, Scorecard
+from app.freelancers.models import Proposal
+from app.freelancers.schemas import Commercials
+
+SCORECARD = Scorecard(
+    criteria=(
+        Criterion("technical_expertise", "Technical expertise", 30),
+        Criterion("project_references", "Project references", 25),
+        Criterion("availability", "Availability / capacity", 15),
+        Criterion("commercial_fit", "Daily rate / commercial fit", 15),
+        Criterion("communication", "Communication / language", 10),
+        Criterion("certifications", "Certifications / methods", 5),
+    ),
+    minimum=1,
+    maximum=5,
+)
+PRIORITY = 80
+
+
+def evaluate(proposal: Proposal) -> ScoreOut:
+    points = SCORECARD.points(proposal.scores or {})
+    if proposal.mandatory_criteria_met is False:
+        label, reason = "Not suitable", "Mandatory criteria not met"
+    elif points.low >= PRIORITY:
+        label, reason = "Priority", f"At least {points.low:g} points"
+    elif not points.complete and points.high >= PRIORITY:
+        label, reason = "Needs input", f"{len(points.open_criteria)} of {len(SCORECARD.criteria)} criteria open"
+    else:
+        label, reason = "Standard", f"{points.text()} points, below {PRIORITY}"
+    return ScoreOut(
+        low=points.low, high=points.high, open_criteria=list(points.open_criteria), label=label, reason=reason
+    )
+
+
+def commercials(proposal: Proposal) -> Commercials:
+    client = proposal.request.client_day_rate_eur
+    contractor = proposal.contractor_day_rate_eur
+    expenses = proposal.expenses_per_day_eur
+    contribution = margin = None
+    if client and contractor is not None:
+        contribution = round(client - contractor - (expenses or 0), 2)
+        margin = round(contribution / client * 100, 1)
+    return Commercials(
+        client_day_rate_eur=client,
+        contractor_day_rate_eur=contractor,
+        expenses_per_day_eur=expenses,
+        contribution_per_day_eur=contribution,
+        margin_percent=margin,
+    )

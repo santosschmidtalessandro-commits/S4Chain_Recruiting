@@ -8,6 +8,7 @@ from app.auth.models import User
 from app.core import audit, clock
 from app.core.audit import AuditEntry
 from app.core.crud import apply_changes, get_or_404, paginate
+from app.freelancers.models import StaffingRequest
 from app.tenders.models import Tender, TenderAssessment
 from app.tenders.schemas import AssessmentFields, AssessmentOut, ImportResult, TenderIn, TenderOut
 from app.tenders.scoring import evaluate
@@ -91,7 +92,8 @@ def import_tenders(db: Session, notices: list[TenderIn], user: User | None) -> I
     """Adds or updates notices. Safe to repeat.
 
     TED gives an amended notice a new number and lists the older numbers under `versions`. The older entry is
-    removed; its assessment and change history move to the newest number. A later import of an older version is ignored.
+    removed; its assessment, staffing requests and change history move to the newest number. A later import of an older
+    version is ignored.
     """
     stored_versions = db.execute(select(Tender.id, Tender.versions)).all()
     outdated = {v["id"] for tid, versions in stored_versions for v in versions if v["id"] != tid} | {
@@ -120,6 +122,7 @@ def import_tenders(db: Session, notices: list[TenderIn], user: User | None) -> I
                 continue
             if old.assessment and tender.assessment is None:
                 tender.assessment = _copy_assessment(old.assessment, tender.id)
+            db.execute(update(StaffingRequest).where(StaffingRequest.tender_id == old_id).values(tender_id=tender.id))
             db.execute(
                 update(AuditEntry)
                 .where(AuditEntry.entity == ENTITY, AuditEntry.entity_id == old_id)

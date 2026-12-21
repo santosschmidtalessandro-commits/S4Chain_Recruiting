@@ -119,3 +119,14 @@ def detail(t: dict) -> None:
                 )
         if st.form_submit_button("Save", type="primary"):
             save_changes(f"/tenders/{tid}/assessment", before, after, "Assessment saved", f"v-{tid}")
+
+    requests = run(lambda: api.get("/staffing-requests", tenderId=tid))
+    if requests and requests["items"]:
+        st.markdown("**Staffing requests for this tender**")
+        st.dataframe(
+            [
+                {"Request": r["title"], "Status": r["status"], "Proposals": r["proposalCount"]}
+                for r in requests["items"]
+            ],
+            hide_index=True,
+        )

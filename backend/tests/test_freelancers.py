@@ -1,7 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from tests.conftest import FREELANCER
+from tests.conftest import FREELANCER, REQUEST, SAMPLE
 
 
 @pytest.fixture
@@ -9,6 +9,31 @@ def freelancer(api: TestClient) -> dict:
     response = api.post("/api/v1/freelancers", json=FREELANCER)
     assert response.status_code == 201, response.text
     return response.json()
+
+
+@pytest.fixture
+def request_id(api: TestClient) -> int:
+    return api.post("/api/v1/staffing-requests", json=REQUEST).json()["id"]
+
+
+def propose(api: TestClient, request_id: int, freelancer_id: int, **fields: object) -> dict:
+    response = api.post(
+        f"/api/v1/staffing-requests/{request_id}/proposals", json={"freelancerId": freelancer_id, **fields}
+    )
+    assert response.status_code == 201, response.text
+    return response.json()
+
+
+def every(value: int) -> dict[str, int]:
+    keys = [
+        "technicalExpertise",
+        "projectReferences",
+        "availability",
+        "commercialFit",
+        "communication",
+        "certifications",
+    ]
+    return dict.fromkeys(keys, value)
 
 
 def test_deletion_date_defaults_to_retention_period(freelancer: dict) -> None:
@@ -75,8 +100,78 @@ def test_erasure_keeps_no_personal_values(api: TestClient, freelancer: dict) -> 
 def test_overview_counts_pool(api: TestClient, freelancer: dict) -> None:
     api.post("/api/v1/freelancers", json={**FREELANCER, "name": "Paused Sample", "poolStatus": "On hold"})
     api.post("/api/v1/freelancers", json={**FREELANCER, "name": "Old Sample", "retentionUntil": "2026-12-01"})
-    assert api.get("/api/v1/overview").json()["freelancers"] == {"pool": 2, "deletionOverdue": 1}
+    data = api.get("/api/v1/overview").json()["freelancers"]
+    assert (data["pool"], data["deletionOverdue"]) == (2, 1)
 
 
 def test_freelancers_need_sign_in(anonymous: TestClient) -> None:
     assert anonymous.get("/api/v1/freelancers").status_code == 401
+
+
+def test_request_must_point_to_a_known_tender(api: TestClient) -> None:
+    assert api.post("/api/v1/staffing-requests", json={**REQUEST, "tenderId": "1-2026"}).status_code == 422
+
+
+def test_request_linked_to_tender(tenders: TestClient) -> None:
+    tid = SAMPLE[0]["id"]
+    created = tenders.post("/api/v1/staffing-requests", json={**REQUEST, "tenderId": tid}).json()
+    listed = tenders.get("/api/v1/staffing-requests", params={"tenderId": tid}).json()
+    assert [r["id"] for r in listed["items"]] == [created["id"]]
+
+
+def test_proposal_scoring_and_commercials(api: TestClient, freelancer: dict, request_id: int) -> None:
+    p = propose(api, request_id, freelancer["id"], contractorDayRateEur=950, expensesPerDayEur=50)
+    assert p["score"]["label"] == "Needs input" and (p["score"]["low"], p["score"]["high"]) == (20, 100)
+    assert p["commercials"]["contributionPerDayEur"] == 200 and p["commercials"]["marginPercent"] == 16.7
+
+    url = f"/api/v1/proposals/{p['id']}"
+    assert api.patch(url, json={"scores": every(4)}).json()["score"]["label"] == "Priority"  # exactly 80
+    assert api.patch(url, json={"scores": {"technicalExpertise": 3}}).json()["score"]["label"] == "Standard"
+    assert api.patch(url, json={"mandatoryCriteriaMet": False}).json()["score"]["label"] == "Not suitable"
+    assert api.patch(url, json={"scores": {"technicalExpertise": 0}}).status_code == 422
+
+
+def test_approval_gates(api: TestClient, freelancer: dict, request_id: int) -> None:
+    p = propose(api, request_id, freelancer["id"], mandatoryCriteriaMet=True)
+    assert p["readyForApproval"] is False
+    assert api.patch(f"/api/v1/proposals/{p['id']}", json={"complianceCleared": True}).json()["readyForApproval"]
+
+
+def test_duplicate_proposal_and_ranking(api: TestClient, freelancer: dict, request_id: int) -> None:
+    second = api.post("/api/v1/freelancers", json={**FREELANCER, "name": "Second Sample"}).json()
+    propose(api, request_id, freelancer["id"], scores=every(3))
+    propose(api, request_id, second["id"], scores=every(5))
+    duplicate = api.post(f"/api/v1/staffing-requests/{request_id}/proposals", json={"freelancerId": second["id"]})
+    assert duplicate.status_code == 409
+    detail = api.get(f"/api/v1/staffing-requests/{request_id}").json()
+    assert [p["freelancer"]["id"] for p in detail["proposals"]] == [second["id"], freelancer["id"]]
+    assert detail["proposalCount"] == 2
+
+
+def test_erasure_removes_proposals(api: TestClient, freelancer: dict, request_id: int) -> None:
+    propose(api, request_id, freelancer["id"])
+    assert api.delete(f"/api/v1/freelancers/{freelancer['id']}").status_code == 204
+    detail = api.get(f"/api/v1/staffing-requests/{request_id}").json()
+    assert detail["proposals"] == [] and detail["proposalCount"] == 0
+
+
+def test_freelancer_shows_where_proposed(api: TestClient, freelancer: dict, request_id: int) -> None:
+    propose(api, request_id, freelancer["id"])
+    listed = api.get(f"/api/v1/freelancers/{freelancer['id']}/proposals").json()
+    assert [p["request"]["id"] for p in listed] == [request_id]
+
+
+def test_deleting_a_request_removes_its_proposals(api: TestClient, freelancer: dict, request_id: int) -> None:
+    propose(api, request_id, freelancer["id"])
+    assert api.delete(f"/api/v1/staffing-requests/{request_id}").status_code == 204
+    assert api.get(f"/api/v1/freelancers/{freelancer['id']}/proposals").json() == []
+    assert api.get(f"/api/v1/freelancers/{freelancer['id']}").status_code == 200
+
+
+def test_overview_counts_staffing(api: TestClient, freelancer: dict, request_id: int) -> None:
+    p = propose(api, request_id, freelancer["id"], scores=every(5), mandatoryCriteriaMet=True)
+    api.patch(f"/api/v1/proposals/{p['id']}", json={"complianceCleared": True})
+    data = api.get("/api/v1/overview").json()["freelancers"]
+    assert (data["openRequests"], data["priorityProposals"], data["readyForApproval"]) == (1, 1, 1)
+    card = api.get("/api/v1/scorecards").json()["freelancers"]
+    assert sum(c["weight"] for c in card["criteria"]) == 100 and card["thresholds"] == {"priority": 80}

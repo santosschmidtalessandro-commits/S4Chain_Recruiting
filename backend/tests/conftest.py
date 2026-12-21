@@ -80,3 +80,4 @@ FREELANCER = {
     "legalBasis": "Legitimate interest",
     "dayRateEur": 950,
 }
+REQUEST = {"title": "EWM consultant for rollout", "profileType": "SAP functional", "clientDayRateEur": 1200}
