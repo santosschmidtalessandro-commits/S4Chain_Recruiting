@@ -66,6 +66,12 @@ def api(db: Session) -> TestClient:
 
 
 @pytest.fixture
+def member_api(db: Session) -> TestClient:
+    create_user(db, "member.user", PASSWORD, role="member")
+    return sign_in(TestClient(app), "member.user")
+
+
+@pytest.fixture
 def tenders(api: TestClient) -> TestClient:
     assert api.post("/api/v1/tenders/import", json=SAMPLE).status_code == 200
     return api

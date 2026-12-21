@@ -5,7 +5,7 @@ freelancers and supports recruiting permanent staff. All data is available throu
 
 The platform is built in steps. This version contains all three areas: tenders, freelancers (pool,
 staffing requests, proposals) and recruiting (jobs, candidates, applications), with a database layer, migrations,
-sign-in and a change log. Data protection tools follow in the last step.
+sign-in, a change log and data protection tools (deletion list and deletion of overdue records).
 
 **Status:** prototype for local use. The tender data is a saved set of 20 TED notices from 16 December 2026.
 
@@ -27,6 +27,13 @@ sample tenders and asks for a first user name and password. Then it starts both 
 | Demo | http://localhost:8501 |
 | API documentation | http://127.0.0.1:8000/docs |
 
+### Demo data
+
+A new database contains only the sample tenders. Freelancers, jobs and candidates are a company's own data and are
+entered by its staff. For demonstrations, `load-demo-data` adds clearly fictional records ("Sample Consultant A",
+addresses at example.com), including people whose deletion date is near or has passed. It only runs on a database
+without freelancers, requests, jobs or candidates.
+
 ### Administration commands
 
 ```powershell
@@ -34,6 +41,8 @@ sample tenders and asks for a first user name and password. Then it starts both 
 .venv\Scripts\python -m app.cli set-password <name>         # change a password
 .venv\Scripts\python -m app.cli import-tenders [file]       # import TED notices from JSON
 .venv\Scripts\python -m app.cli migrate                     # update the database tables
+.venv\Scripts\python -m app.cli purge-expired               # delete people past their deletion date
+.venv\Scripts\python -m app.cli load-demo-data              # add fictional sample data to an empty database
 ```
 
 ### Tests and code checks
@@ -52,6 +61,8 @@ sample tenders and asks for a first user name and password. Then it starts both 
 | `app/tenders/` | Tenders, assessments, import with amended notices |
 | `app/freelancers/` | Freelancer pool, staffing requests, proposals with scoring and margin |
 | `app/recruiting/` | Jobs, candidates, applications with interview stages and scoring |
+| `app/privacy/` | Deletion list and deletion of overdue records |
+| `app/demo_data.py` | Fictional sample records for demonstrations |
 | `app/cli.py` | Administration commands |
 | `migrations/` | Database versions (Alembic) |
 | `demo/` | Streamlit demo |
@@ -102,10 +113,13 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | GET, PATCH, DELETE | `/api/v1/candidates/{id}` | Reads, changes or erases a candidate and their applications |
 | GET | `/api/v1/candidates/{id}/applications` | Jobs the candidate is in the pipeline for |
 | PATCH, DELETE | `/api/v1/applications/{id}` | Rates, moves or removes an application |
+| GET | `/api/v1/privacy/due` | People whose deletion date has passed or falls within `withinDays` (default 30) |
+| POST | `/api/v1/privacy/purge` | Deletes everyone past their deletion date; administrators only |
 
 | Status | Meaning |
 |---|---|
 | 401 | Not signed in or session expired |
+| 403 | Administrator rights required |
 | 404 | Unknown record |
 | 409 | The same freelancer proposed twice for one request, or the same candidate twice for one job |
 | 422 | Invalid field or value; nothing is saved |
@@ -228,6 +242,7 @@ The tool suggests; people decide.
 
 ## Security
 
+- Two roles: `admin` (default) and `member`. Only administrators can run deletions.
 - Passwords are stored as scrypt hashes, at least 12 characters.
 - Sign-in tokens are signed with `APP_SECRET_KEY` and expire after 8 hours (`APP_TOKEN_MINUTES`).
 - Every change is logged with the user and the time. For freelancers, candidates, proposals and applications the
@@ -239,5 +254,6 @@ The tool suggests; people decide.
 
 - Local use only: no HTTPS and no login rate limiting yet. Do not expose the services to a network.
 - No live TED import; tenders come from a JSON file.
-- Deletion dates are stored and counted in the overview, but not yet enforced. Automatic deletion follows in a
-  later step.
+- Deletion is triggered by an administrator or by running `purge-expired`, for example as a daily scheduled task.
+  It does not run on its own yet.
+- Both roles have full access to all three areas, except deletion runs. Finer roles can be added later.

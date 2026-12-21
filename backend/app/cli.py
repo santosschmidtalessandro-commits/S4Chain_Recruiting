@@ -10,9 +10,11 @@ from alembic import command
 from alembic.config import Config
 from pydantic import TypeAdapter, ValidationError
 
+from app import demo_data
 from app.auth import service as auth
 from app.core.config import BASE_DIR
 from app.core.database import get_session_factory
+from app.privacy import service as privacy
 from app.tenders import service as tenders
 from app.tenders.schemas import TenderIn
 
@@ -76,6 +78,19 @@ def import_tenders(args: argparse.Namespace) -> None:
     print(json.dumps(result.model_dump(), indent=2))
 
 
+def purge_expired(_args: argparse.Namespace) -> None:
+    """Deletes freelancers and candidates whose deletion date has passed. Suited to a daily scheduled task."""
+    with get_session_factory()() as db:
+        result = privacy.purge(db, user_id=None)
+    print(f"Deleted {result.freelancers} freelancers and {result.candidates} candidates past their deletion date.")
+
+
+def load_demo_data(_args: argparse.Namespace) -> None:
+    with get_session_factory()() as db:
+        result = demo_data.load(db)
+    print("Loaded fictional demo data:", json.dumps(result.model_dump(by_alias=True)))
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="python -m app.cli", description=__doc__)
     commands = parser.add_subparsers(required=True, metavar="command")
@@ -94,6 +109,11 @@ def main(argv: list[str] | None = None) -> None:
     p = commands.add_parser("import-tenders", help="import TED notices from a JSON file")
     p.add_argument("file", nargs="?", default=str(BASE_DIR / "data" / "tenders.json"))
     p.set_defaults(run=import_tenders)
+
+    commands.add_parser("purge-expired", help="delete people past their deletion date").set_defaults(run=purge_expired)
+    commands.add_parser("load-demo-data", help="add fictional sample records to an empty database").set_defaults(
+        run=load_demo_data
+    )
 
     args = parser.parse_args(argv)
     try:

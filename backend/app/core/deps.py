@@ -28,6 +28,15 @@ def get_current_user(db: DB, token: Annotated[str, Depends(_bearer)]) -> User:
 CurrentUser = Annotated[User, Depends(get_current_user)]
 
 
+def require_admin(user: CurrentUser) -> User:
+    if user.role != "admin":
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Administrator rights required")
+    return user
+
+
+AdminUser = Annotated[User, Depends(require_admin)]
+
+
 class Paging:
     def __init__(
         self,

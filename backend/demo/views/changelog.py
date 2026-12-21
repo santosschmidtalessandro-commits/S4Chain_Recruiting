@@ -3,7 +3,17 @@ import streamlit as st
 from demo import api
 from demo.ui import run
 
-AREAS = {None: "All", "tender": "Tenders"}
+AREAS = {
+    None: "All",
+    "tender": "Tenders",
+    "freelancer": "Freelancers",
+    "staffing_request": "Staffing requests",
+    "proposal": "Proposals",
+    "job": "Jobs",
+    "candidate": "Candidates",
+    "application": "Applications",
+    "privacy": "Deletion runs",
+}
 
 
 def page() -> None:

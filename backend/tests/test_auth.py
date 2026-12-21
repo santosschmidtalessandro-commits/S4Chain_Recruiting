@@ -12,7 +12,9 @@ def test_health_needs_no_sign_in(anonymous: TestClient) -> None:
     assert anonymous.get("/health").json()["status"] == "ok"
 
 
-@pytest.mark.parametrize("path", ["/api/v1/tenders", "/api/v1/audit"])
+@pytest.mark.parametrize(
+    "path", ["/api/v1/tenders", "/api/v1/audit", "/api/v1/freelancers", "/api/v1/candidates", "/api/v1/privacy/due"]
+)
 def test_data_needs_sign_in(anonymous: TestClient, path: str) -> None:
     assert anonymous.get(path).status_code == 401
 
@@ -58,3 +60,8 @@ def test_password_hashing() -> None:
 def test_create_user_rules(api: TestClient, db: Session, username: str, password: str) -> None:
     with pytest.raises(ValueError):
         create_user(db, username, password)
+
+
+def test_only_admins_can_purge(member_api: TestClient) -> None:
+    assert member_api.get("/api/v1/privacy/due").status_code == 200
+    assert member_api.post("/api/v1/privacy/purge").status_code == 403
