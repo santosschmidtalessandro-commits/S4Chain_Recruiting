@@ -69,3 +69,14 @@ def api(db: Session) -> TestClient:
 def tenders(api: TestClient) -> TestClient:
     assert api.post("/api/v1/tenders/import", json=SAMPLE).status_code == 200
     return api
+
+
+FREELANCER = {
+    "name": "Sample Freelancer",
+    "email": "freelancer@example.com",
+    "profileType": "SAP functional",
+    "sapModules": ["EWM", "TM"],
+    "skills": ["Cutover"],
+    "legalBasis": "Legitimate interest",
+    "dayRateEur": 950,
+}

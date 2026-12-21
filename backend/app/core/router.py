@@ -13,6 +13,7 @@ from app.core.audit import AuditEntry
 from app.core.deps import DB, CurrentUser, PageParams
 from app.core.schemas import Page, Schema
 from app.core.scoring import Scorecard
+from app.freelancers.models import Freelancer
 from app.tenders import scoring as tender_scoring
 from app.tenders.models import Tender
 
@@ -22,6 +23,7 @@ router = APIRouter(tags=["Overview"])
 @router.get("/overview")
 def overview(db: DB, _user: CurrentUser) -> dict[str, dict[str, Any]]:
     """Key figures for dashboards."""
+    today = clock.today()
     now = clock.now()
     tenders = list(db.scalars(select(Tender)))
     open_tenders = [t for t in tenders if t.deadline_at is None or t.deadline_at >= now]
@@ -32,6 +34,10 @@ def overview(db: DB, _user: CurrentUser) -> dict[str, dict[str, Any]]:
             "open": len(open_tenders),
             "decisions": dict(decisions),
             "favourites": sum(1 for t in tenders if t.assessment and t.assessment.favourite),
+        },
+        "freelancers": {
+            "pool": db.scalar(select(func.count()).where(Freelancer.pool_status == "Active")) or 0,
+            "deletionOverdue": db.scalar(select(func.count()).where(Freelancer.retention_until < today)) or 0,
         },
     }
 

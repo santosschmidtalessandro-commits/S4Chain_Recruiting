@@ -11,6 +11,7 @@ from app.auth.router import router as auth_router
 from app.core.config import get_settings
 from app.core.deps import DB
 from app.core.router import router as overview_router
+from app.freelancers.router import router as freelancers_router
 from app.tenders.router import router as tenders_router
 
 API_PREFIX = "/api/v1"
@@ -31,7 +32,7 @@ def create_app() -> FastAPI:
             allow_headers=["Authorization", "Content-Type"],
         )
 
-    for router in (auth_router, overview_router, tenders_router):
+    for router in (auth_router, overview_router, tenders_router, freelancers_router):
         app.include_router(router, prefix=API_PREFIX)
 
     @app.exception_handler(IntegrityError)

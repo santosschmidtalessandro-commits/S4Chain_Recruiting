@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     secret_key: str = ""
     token_minutes: int = 480
     cors_origins: list[str] = []
+    retention_days: int = 180
     timezone: str = "Europe/Berlin"
 
     def model_post_init(self, _context: object) -> None:

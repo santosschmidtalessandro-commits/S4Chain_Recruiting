@@ -45,7 +45,7 @@ def ask_username() -> str:
     with get_session_factory()() as db:
         while True:
             try:
-                return auth.check_new_username(db, input("User name (lower-case, no spaces, e.g. anish): "))
+                return auth.check_new_username(db, input("User name (lower-case, no spaces, e.g. first.last): "))
             except ValueError as error:
                 print(error)
 

@@ -1,10 +1,11 @@
 # SAP Business Platform: Backend
 
-Backend for identifying and evaluating public SAP tenders. It stores TED notices and bid/no-bid assessments and
-provides them through a REST API. A Streamlit demo shows the functions until the frontend is connected.
+Backend for identifying and evaluating public SAP tenders and for managing a pool of SAP freelancers. It stores
+TED notices, bid/no-bid assessments and freelancer profiles and provides them through a REST API. A Streamlit demo shows the functions until the frontend is connected.
 
-The platform is built in steps. This version contains the tender area with a database layer, migrations,
-sign-in and a change log; freelancer sourcing, recruiting and data protection follow in later steps.
+The platform is built in steps. This version contains the tender area and the freelancer pool, with a
+database layer, migrations, sign-in and a change log. Staffing requests, recruiting and data protection tools
+follow in later steps.
 
 **Status:** prototype for local use. The tender data is a saved set of 20 TED notices from 16 December 2026.
 
@@ -49,6 +50,7 @@ sample tenders and asks for a first user name and password. Then it starts both 
 | `app/core/` | Settings, database, security, change log, shared scoring engine, paging and helpers |
 | `app/auth/` | Users and sign-in |
 | `app/tenders/` | Tenders, assessments, import with amended notices |
+| `app/freelancers/` | Freelancer pool |
 | `app/cli.py` | Administration commands |
 | `migrations/` | Database versions (Alembic) |
 | `demo/` | Streamlit demo |
@@ -71,17 +73,22 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | POST | `/api/v1/auth/token` | Signs in; returns an access token |
 | GET | `/api/v1/auth/me` | The signed-in user |
 | GET | `/api/v1/audit` | Change log, newest first; filters `entity`, `entityId` |
-| GET | `/api/v1/overview` | Key figures: open tenders, suggested decisions, favourites |
+| GET | `/api/v1/overview` | Key figures: open tenders, suggested decisions, favourites, active freelancers |
 | GET | `/api/v1/scorecards` | Criteria, weights and thresholds, for building rating forms |
 | GET | `/api/v1/tenders` | Tenders by deadline; filters `q`, `status`, `kind`, `favourite`, `openOnly` |
 | GET | `/api/v1/tenders/{id}` | One tender with assessment and suggested decision |
 | PATCH | `/api/v1/tenders/{id}/assessment` | Changes only the fields that are sent; ratings merge one by one |
 | POST | `/api/v1/tenders/import` | Adds or updates TED notices; existing assessments are kept |
+| GET | `/api/v1/freelancers` | Freelancer pool by name; filters `q`, `profileType`, `poolStatus`, `sapModule`, `availableBy` |
+| POST | `/api/v1/freelancers` | Adds a freelancer |
+| GET | `/api/v1/freelancers/{id}` | One freelancer |
+| PATCH | `/api/v1/freelancers/{id}` | Changes only the fields that are sent |
+| DELETE | `/api/v1/freelancers/{id}` | Erases the freelancer |
 
 | Status | Meaning |
 |---|---|
 | 401 | Not signed in or session expired |
-| 404 | Unknown tender |
+| 404 | Unknown tender or freelancer |
 | 422 | Invalid field or value; nothing is saved |
 
 ## Assessment fields
@@ -95,6 +102,21 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | `followUpOn` | Date |
 | `sapModules` | List of text |
 | `availableConsultants`, `revenuePotentialEur`, `marginPercent` | Numbers; margin from -100 to 100 |
+
+## Freelancer fields
+
+| Field | Values |
+|---|---|
+| `name`, `profileType`, `legalBasis` | Required |
+| `profileType` | `SAP functional`, `SAP technical`, `Transformation / cutover`, `Data migration`, `Project and process consulting` |
+| `sapModules`, `skills`, `languages`, `certifications` | Lists of text |
+| `workMode` | `Remote`, `On-site`, `Hybrid` |
+| `contractModel` | `Direct contract`, `Via intermediary`, `Subcontractor` |
+| `poolStatus` | `Active`, `On hold`, `Do not contact` |
+| `dayRateEur` | Number, 0 or more |
+| `availableFrom`, `availabilityCheckedOn` | Dates |
+| `legalBasis` | `Consent`, `Legitimate interest`, `Pre-contractual measures`, `Contract` |
+| `privacyNoticeSentOn`, `retentionUntil` | Dates; `retentionUntil` is the deletion date |
 
 ## Scoring
 
@@ -116,9 +138,14 @@ The tool suggests; people decide.
 
 - Passwords are stored as scrypt hashes, at least 12 characters.
 - Sign-in tokens are signed with `APP_SECRET_KEY` and expire after 8 hours (`APP_TOKEN_MINUTES`).
-- Every change to an assessment is logged with the user and the time.
+- Every change is logged with the user and the time. For freelancers the log stores only which fields changed,
+  never the values, so deleting a freelancer leaves no personal data behind.
+- Every freelancer needs a legal basis and gets a deletion date, by default 180 days after creation
+  (`APP_RETENTION_DAYS`). The period is to be confirmed by the data protection officer.
 
 ## Known limitations
 
 - Local use only: no HTTPS and no login rate limiting yet. Do not expose the services to a network.
 - No live TED import; tenders come from a JSON file.
+- Deletion dates are stored and counted in the overview, but not yet enforced. Automatic deletion follows in a
+  later step.

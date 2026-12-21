@@ -120,3 +120,37 @@ def save_changes(path: str, before: dict, after: dict, success: str, counter: st
 def selected_row(event: Any, rows: list[dict]) -> dict | None:
     picked = event.selection.rows if event and event.selection else []
     return rows[picked[0]] if picked else None
+
+
+def privacy_fields(before: dict, key: str, legal_bases: list[str]) -> dict:
+    """Legal basis, privacy notice and deletion date, required for every person."""
+    st.markdown("**Data protection**")
+    c = st.columns(3)
+    with c[0]:
+        basis = pick("Legal basis", legal_bases, before.get("legalBasis"), f"{key}-basis", optional=True)
+    with c[1]:
+        notice = day("Privacy notice sent on", before.get("privacyNoticeSentOn"), f"{key}-notice")
+    with c[2]:
+        until = day("Delete by", before.get("retentionUntil"), f"{key}-until")
+    out = {"legalBasis": basis, "privacyNoticeSentOn": notice}
+    if until or before.get("retentionUntil"):
+        out["retentionUntil"] = until
+    return out
+
+
+def save_new(path: str, body: dict, success: str, counter: str, required: dict[str, str] | None = None) -> None:
+    """Creates a record. `required` maps field names to labels that must be filled in first."""
+    body = {k: v for k, v in body.items() if v not in (None, "", [])}
+    missing = [label for field, label in (required or {}).items() if field not in body]
+    if missing:
+        st.error("Please fill in: " + ", ".join(missing))
+    elif run(lambda: api.post(path, body), success):
+        bump(counter)
+        st.rerun()
+
+
+def delete_button(path: str, what: str, key: str) -> None:
+    with st.popover(f"Delete {what}"):
+        st.write(f"This permanently deletes the {what} and everything linked to it.")
+        if st.button("Delete permanently", type="primary", key=key) and run(lambda: api.delete(path), "Deleted"):
+            st.rerun()
