@@ -1,12 +1,11 @@
 # SAP Business Platform: Backend
 
-Backend for identifying and evaluating public SAP tenders and for staffing project roles with SAP freelancers. It
-stores TED notices, bid/no-bid assessments, freelancer profiles, staffing requests and proposals and provides them
-through a REST API. A Streamlit demo shows the functions until the frontend is connected.
+Backend for a small SAP consultancy: it finds and evaluates public SAP tenders, staffs project roles with
+freelancers and supports recruiting permanent staff. All data is available through a REST API. A Streamlit demo shows the functions until the frontend is connected.
 
-The platform is built in steps. This version contains the tender area and the freelancer area (pool,
-staffing requests, proposals), with a database layer, migrations, sign-in and a change log. Recruiting and data
-protection tools follow in later steps.
+The platform is built in steps. This version contains the tender area, the freelancer area (pool,
+staffing requests, proposals) and the first part of recruiting (jobs, candidates), with a database layer,
+migrations, sign-in and a change log. Applications and data protection tools follow in later steps.
 
 **Status:** prototype for local use. The tender data is a saved set of 20 TED notices from 16 December 2026.
 
@@ -52,6 +51,7 @@ sample tenders and asks for a first user name and password. Then it starts both 
 | `app/auth/` | Users and sign-in |
 | `app/tenders/` | Tenders, assessments, import with amended notices |
 | `app/freelancers/` | Freelancer pool, staffing requests, proposals with scoring and margin |
+| `app/recruiting/` | Jobs and candidates |
 | `app/cli.py` | Administration commands |
 | `migrations/` | Database versions (Alembic) |
 | `demo/` | Streamlit demo |
@@ -74,7 +74,7 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | POST | `/api/v1/auth/token` | Signs in; returns an access token |
 | GET | `/api/v1/auth/me` | The signed-in user |
 | GET | `/api/v1/audit` | Change log, newest first; filters `entity`, `entityId` |
-| GET | `/api/v1/overview` | Key figures for tenders and freelancers |
+| GET | `/api/v1/overview` | Key figures for tenders, freelancers and recruiting |
 | GET | `/api/v1/scorecards` | Criteria, weights and thresholds, for building rating forms |
 | GET | `/api/v1/tenders` | Tenders by deadline; filters `q`, `status`, `kind`, `favourite`, `openOnly` |
 | GET | `/api/v1/tenders/{id}` | One tender with assessment and suggested decision |
@@ -92,11 +92,17 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | PATCH, DELETE | `/api/v1/staffing-requests/{id}` | Changes or deletes a request; deleting removes its proposals |
 | POST | `/api/v1/staffing-requests/{id}/proposals` | Proposes a freelancer (`freelancerId`) |
 | PATCH, DELETE | `/api/v1/proposals/{id}` | Rates, updates or removes a proposal |
+| GET | `/api/v1/jobs` | Jobs, newest first; filter `status` |
+| POST | `/api/v1/jobs` | Creates a job |
+| GET, PATCH, DELETE | `/api/v1/jobs/{id}` | Reads, changes or deletes a job |
+| GET | `/api/v1/candidates` | Candidates by name; filters `q`, `talentPool`, `roleInterest`, `expertise` |
+| POST | `/api/v1/candidates` | Adds a candidate |
+| GET, PATCH, DELETE | `/api/v1/candidates/{id}` | Reads, changes or erases a candidate |
 
 | Status | Meaning |
 |---|---|
 | 401 | Not signed in or session expired |
-| 404 | Unknown tender, freelancer, request or proposal |
+| 404 | Unknown record |
 | 409 | The same freelancer proposed twice for one request |
 | 422 | Invalid field or value; nothing is saved |
 
@@ -126,6 +132,21 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | `availableFrom`, `availabilityCheckedOn` | Dates |
 | `legalBasis` | `Consent`, `Legitimate interest`, `Pre-contractual measures`, `Contract` |
 | `privacyNoticeSentOn`, `retentionUntil` | Dates; `retentionUntil` is the deletion date |
+
+## Job and candidate fields
+
+| Field | Values |
+|---|---|
+| Job: `title`, `roleLevel` | Required |
+| `roleLevel`, `roleInterest` | `Junior Consultant`, `Consultant`, `Senior Consultant`, `Manager / Director`, `Solution Architect / Developer`, `Data Migration Expert`, `Cutover Manager`, `Process Consultant` |
+| Job: `status` | `Open`, `On hold`, `Filled`, `Closed` |
+| Job: `headcount` | 1 to 100 |
+| Candidate: `name`, `legalBasis` | Required |
+| `seniority` | `Junior`, `Professional`, `Senior`, `Lead` |
+| `interest` | `Unknown`, `Low`, `Medium`, `High` |
+| `talentPool` | true or false: keep in touch for later roles |
+| `salaryExpectationEur` | Only if the candidate volunteers it |
+| `legalBasis`, `privacyNoticeSentOn`, `retentionUntil` | As for freelancers |
 
 ## Proposal fields
 
@@ -180,9 +201,9 @@ The tool suggests; people decide.
 
 - Passwords are stored as scrypt hashes, at least 12 characters.
 - Sign-in tokens are signed with `APP_SECRET_KEY` and expire after 8 hours (`APP_TOKEN_MINUTES`).
-- Every change is logged with the user and the time. For freelancers the log stores only which fields changed,
-  never the values, so deleting a freelancer leaves no personal data behind.
-- Every freelancer needs a legal basis and gets a deletion date, by default 180 days after creation
+- Every change is logged with the user and the time. For freelancers and candidates the log stores only which
+  fields changed, never the values, so deleting a person leaves no personal data behind.
+- Every freelancer and candidate needs a legal basis and gets a deletion date, by default 180 days after creation
   (`APP_RETENTION_DAYS`). The period is to be confirmed by the data protection officer.
 
 ## Known limitations

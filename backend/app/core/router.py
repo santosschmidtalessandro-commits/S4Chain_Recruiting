@@ -15,6 +15,7 @@ from app.core.schemas import Page, Schema
 from app.core.scoring import Scorecard
 from app.freelancers import scoring as freelancer_scoring
 from app.freelancers.models import Freelancer, Proposal, StaffingRequest
+from app.recruiting.models import Candidate, Job
 from app.tenders import scoring as tender_scoring
 from app.tenders.models import Tender
 
@@ -43,6 +44,11 @@ def overview(db: DB, _user: CurrentUser) -> dict[str, dict[str, Any]]:
             "openRequests": db.scalar(select(func.count()).where(StaffingRequest.status == "Open")) or 0,
             "priorityProposals": sum(1 for p in proposals if freelancer_scoring.evaluate(p).label == "Priority"),
             "readyForApproval": sum(1 for p in proposals if p.mandatory_criteria_met and p.compliance_cleared),
+        },
+        "recruiting": {
+            "openJobs": db.scalar(select(func.count()).where(Job.status == "Open")) or 0,
+            "talentPool": db.scalar(select(func.count()).where(Candidate.talent_pool.is_(True))) or 0,
+            "deletionOverdue": db.scalar(select(func.count()).where(Candidate.retention_until < today)) or 0,
         },
     }
 

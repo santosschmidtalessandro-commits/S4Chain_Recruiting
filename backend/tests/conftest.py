@@ -81,3 +81,12 @@ FREELANCER = {
     "dayRateEur": 950,
 }
 REQUEST = {"title": "EWM consultant for rollout", "profileType": "SAP functional", "clientDayRateEur": 1200}
+CANDIDATE = {
+    "name": "Sample Candidate",
+    "email": "candidate@example.com",
+    "roleInterest": "Senior Consultant",
+    "seniority": "Senior",
+    "expertise": ["EWM", "S/4HANA"],
+    "legalBasis": "Pre-contractual measures",
+}
+JOB = {"title": "Senior SAP EWM Consultant", "roleLevel": "Senior Consultant", "focusAreas": ["EWM"]}
