@@ -1,5 +1,7 @@
 """Application settings, read from environment variables or a .env file."""
 
+import secrets
+import warnings
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -16,8 +18,21 @@ class Settings(BaseSettings):
 
     environment: Literal["development", "production"] = "development"
     database_url: str = f"sqlite:///{(BASE_DIR / 'app.db').as_posix()}"
+    secret_key: str = ""
+    token_minutes: int = 480
     cors_origins: list[str] = []
     timezone: str = "Europe/Berlin"
+
+    def model_post_init(self, _context: object) -> None:
+        if len(self.secret_key) >= 32:
+            return
+        if self.environment == "production":
+            raise ValueError("APP_SECRET_KEY must be set to at least 32 characters in production.")
+        warnings.warn(
+            "APP_SECRET_KEY is not set. A temporary key is used, so sign-ins end when the server restarts.",
+            stacklevel=2,
+        )
+        self.secret_key = secrets.token_urlsafe(48)
 
 
 @lru_cache

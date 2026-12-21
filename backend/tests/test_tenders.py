@@ -67,7 +67,7 @@ def test_unknown_tender(tenders: TestClient) -> None:
     assert tenders.get("/api/v1/tenders/not-an-id").status_code == 422
 
 
-def test_new_version_takes_over_the_assessment(tenders: TestClient) -> None:
+def test_new_version_takes_over_assessment_and_history(tenders: TestClient) -> None:
     tenders.patch(URL, json={"owner": "Sales"})
     newer = {
         **SAMPLE[0],
@@ -84,6 +84,17 @@ def test_new_version_takes_over_the_assessment(tenders: TestClient) -> None:
     ids = [t["id"] for t in all_tenders(tenders)]
     assert len(ids) == 20 and "900000-2026" in ids and ID not in ids
     assert tenders.get("/api/v1/tenders/900000-2026").json()["assessment"]["owner"] == "Sales"
+    history = tenders.get("/api/v1/audit", params={"entity": "tender", "entityId": "900000-2026"}).json()
+    assert [e["action"] for e in history["items"]] == ["assess"]
+
+
+def test_changes_are_logged_with_user(tenders: TestClient) -> None:
+    tenders.patch(URL, json={"status": "Qualified"})
+    tenders.patch(URL, json={"status": "Won"})
+    tenders.patch(URL, json={"status": "Won"})  # no change, no entry
+    log = tenders.get("/api/v1/audit", params={"entity": "tender", "entityId": ID}).json()["items"]
+    assert [e["changes"]["status"] for e in log] == ["Won", "Qualified"]
+    assert {e["username"] for e in log} == {"admin.user"}
 
 
 def test_filters_and_paging(tenders: TestClient) -> None:

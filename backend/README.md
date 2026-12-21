@@ -3,8 +3,8 @@
 Backend for identifying and evaluating public SAP tenders. It stores TED notices and bid/no-bid assessments and
 provides them through a REST API. A Streamlit demo shows the functions until the frontend is connected.
 
-The platform is built in steps. This version contains the tender area with a database layer and migrations;
-freelancer sourcing, recruiting, sign-in and data protection follow in later steps.
+The platform is built in steps. This version contains the tender area with a database layer, migrations,
+sign-in and a change log; freelancer sourcing, recruiting and data protection follow in later steps.
 
 **Status:** prototype for local use. The tender data is a saved set of 20 TED notices from 16 December 2026.
 
@@ -18,8 +18,8 @@ python -m venv .venv
 .venv\Scripts\python run.py
 ```
 
-On the first start `run.py` creates the database and imports the sample tenders. Then it starts both services.
-`Ctrl+C` stops both.
+On the first start `run.py` creates a `.env` file with a random secret key, creates the database, imports the
+sample tenders and asks for a first user name and password. Then it starts both services. `Ctrl+C` stops both.
 
 | Service | Address |
 |---|---|
@@ -29,6 +29,8 @@ On the first start `run.py` creates the database and imports the sample tenders.
 ### Administration commands
 
 ```powershell
+.venv\Scripts\python -m app.cli create-user <name>          # add a user (role admin by default)
+.venv\Scripts\python -m app.cli set-password <name>         # change a password
 .venv\Scripts\python -m app.cli import-tenders [file]       # import TED notices from JSON
 .venv\Scripts\python -m app.cli migrate                     # update the database tables
 ```
@@ -44,7 +46,8 @@ On the first start `run.py` creates the database and imports the sample tenders.
 
 | Path | Purpose |
 |---|---|
-| `app/core/` | Settings, database, shared scoring engine, paging and helpers |
+| `app/core/` | Settings, database, security, change log, shared scoring engine, paging and helpers |
+| `app/auth/` | Users and sign-in |
 | `app/tenders/` | Tenders, assessments, import with amended notices |
 | `app/cli.py` | Administration commands |
 | `migrations/` | Database versions (Alembic) |
@@ -57,11 +60,17 @@ Each area follows the same layout: `models.py` (tables), `schemas.py` (API forma
 
 ## API
 
+Every endpoint except `/health` and the sign-in needs a token: `POST /api/v1/auth/token` with user name and
+password, then send `Authorization: Bearer <token>`. In the API documentation, use **Authorize**.
+
 JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `items` and `total`.
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/health` | Checks API and database |
+| POST | `/api/v1/auth/token` | Signs in; returns an access token |
+| GET | `/api/v1/auth/me` | The signed-in user |
+| GET | `/api/v1/audit` | Change log, newest first; filters `entity`, `entityId` |
 | GET | `/api/v1/tenders` | Tenders by deadline; filters `q`, `status`, `kind`, `openOnly` |
 | GET | `/api/v1/tenders/{id}` | One tender with assessment and suggested decision |
 | PATCH | `/api/v1/tenders/{id}/assessment` | Changes only the fields that are sent; ratings merge one by one |
@@ -69,6 +78,7 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 
 | Status | Meaning |
 |---|---|
+| 401 | Not signed in or session expired |
 | 404 | Unknown tender |
 | 422 | Invalid field or value; nothing is saved |
 
@@ -87,7 +97,13 @@ Points = sum of weight × rating ÷ 5, up to 100. Ratings run from 0 to 5.
 75 or more: consider bid. 60 to 74: escalate. Below 60: no bid. A blocker, a passed deadline or a technical fit
 of 0 always mean no bid. While criteria are open, the result is shown as a range. The tool suggests; people decide.
 
+## Security
+
+- Passwords are stored as scrypt hashes, at least 12 characters.
+- Sign-in tokens are signed with `APP_SECRET_KEY` and expire after 8 hours (`APP_TOKEN_MINUTES`).
+- Every change to an assessment is logged with the user and the time.
+
 ## Known limitations
 
-- No sign-in yet. Run it only on your own computer.
+- Local use only: no HTTPS and no login rate limiting yet. Do not expose the services to a network.
 - No live TED import; tenders come from a JSON file.

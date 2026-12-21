@@ -4,6 +4,7 @@ from collections.abc import Iterator
 from datetime import datetime
 from pathlib import Path
 
+os.environ.setdefault("APP_SECRET_KEY", "test-secret-key-with-at-least-32-characters")
 os.environ.setdefault("APP_DATABASE_URL", "sqlite://")
 
 import pytest
@@ -11,6 +12,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from app.auth.service import create_user
 from app.core import clock
 from app.core.database import get_db, make_engine
 from app.main import app
@@ -19,6 +21,7 @@ from app.models import Base
 DATA = Path(__file__).parents[1] / "data" / "tenders.json"
 SAMPLE = json.loads(DATA.read_text(encoding="utf-8"))
 NOW = datetime(2026, 12, 16, 8, 30)
+PASSWORD = "correct-horse-battery"
 
 
 @pytest.fixture
@@ -45,8 +48,21 @@ def frozen_time(monkeypatch: pytest.MonkeyPatch) -> datetime:
 
 
 @pytest.fixture
-def api(db: Session) -> TestClient:
+def anonymous(db: Session) -> TestClient:
     return TestClient(app)
+
+
+def sign_in(client: TestClient, username: str, password: str = PASSWORD) -> TestClient:
+    response = client.post("/api/v1/auth/token", data={"username": username, "password": password})
+    assert response.status_code == 200, response.text
+    client.headers["Authorization"] = f"Bearer {response.json()['accessToken']}"
+    return client
+
+
+@pytest.fixture
+def api(db: Session) -> TestClient:
+    create_user(db, "admin.user", PASSWORD, role="admin")
+    return sign_in(TestClient(app), "admin.user")
 
 
 @pytest.fixture

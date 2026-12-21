@@ -1,6 +1,8 @@
 """Imports every model so the metadata is complete for migrations and tests."""
 
+from app.auth.models import User
+from app.core.audit import AuditEntry
 from app.core.database import Base
 from app.tenders.models import Tender, TenderAssessment
 
-__all__ = ["Base", "Tender", "TenderAssessment"]
+__all__ = ["AuditEntry", "Base", "Tender", "TenderAssessment", "User"]

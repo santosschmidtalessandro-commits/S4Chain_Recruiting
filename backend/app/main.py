@@ -7,8 +7,10 @@ from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 
 from app import __version__
+from app.auth.router import router as auth_router
 from app.core.config import get_settings
 from app.core.deps import DB
+from app.core.router import router as overview_router
 from app.tenders.router import router as tenders_router
 
 API_PREFIX = "/api/v1"
@@ -19,7 +21,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title="SAP Business Platform API",
         version=__version__,
-        description="Tenders, freelancer sourcing and recruiting.",
+        description="Tenders, freelancer sourcing and recruiting. Sign in under Sign-in, then use Authorize.",
     )
     if settings.cors_origins:
         app.add_middleware(
@@ -29,7 +31,8 @@ def create_app() -> FastAPI:
             allow_headers=["Authorization", "Content-Type"],
         )
 
-    app.include_router(tenders_router, prefix=API_PREFIX)
+    for router in (auth_router, overview_router, tenders_router):
+        app.include_router(router, prefix=API_PREFIX)
 
     @app.exception_handler(IntegrityError)
     async def _conflict(_request: Request, _exc: IntegrityError) -> JSONResponse:
@@ -37,7 +40,7 @@ def create_app() -> FastAPI:
 
     @app.get("/health", tags=["Overview"])
     def health(db: DB) -> dict[str, str]:
-        """Checks that the API and the database answer."""
+        """Checks that the API and the database answer. No sign-in needed."""
         db.execute(text("SELECT 1"))
         return {"status": "ok", "version": __version__}
 

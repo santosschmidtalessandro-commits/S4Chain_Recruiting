@@ -1,15 +1,18 @@
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import or_, select
+from sqlalchemy import or_, select, update
 from sqlalchemy.orm import Session
 
-from app.core import clock
+from app.auth.models import User
+from app.core import audit, clock
+from app.core.audit import AuditEntry
 from app.core.crud import apply_changes, get_or_404, paginate
 from app.tenders.models import Tender, TenderAssessment
 from app.tenders.schemas import AssessmentFields, AssessmentOut, ImportResult, TenderIn, TenderOut
 from app.tenders.scoring import evaluate
 
+ENTITY = "tender"
 _TENDER_FIELDS = tuple(TenderIn.model_fields)
 _ASSESSMENT_FIELDS = tuple(AssessmentFields.model_fields)
 
@@ -61,11 +64,13 @@ def get_tender(db: Session, tender_id: str) -> TenderOut:
     return to_out(get_or_404(db, Tender, tender_id, "Tender"), clock.now())
 
 
-def update_assessment(db: Session, tender_id: str, data: dict[str, Any]) -> TenderOut:
+def update_assessment(db: Session, tender_id: str, data: dict[str, Any], user: User) -> TenderOut:
     tender = get_or_404(db, Tender, tender_id, "Tender")
     if tender.assessment is None:
         tender.assessment = TenderAssessment(tender_id=tender.id, scores={})
-    apply_changes(tender.assessment, data)
+    changed = apply_changes(tender.assessment, data)
+    if changed:
+        audit.record(db, user_id=user.id, entity=ENTITY, entity_id=tender.id, action="assess", changes=changed)
     db.commit()
     db.refresh(tender)
     return to_out(tender, clock.now())
@@ -75,11 +80,11 @@ def _copy_assessment(source: TenderAssessment, target_id: str) -> TenderAssessme
     return TenderAssessment(tender_id=target_id, **{f: getattr(source, f) for f in _ASSESSMENT_FIELDS})
 
 
-def import_tenders(db: Session, notices: list[TenderIn]) -> ImportResult:
+def import_tenders(db: Session, notices: list[TenderIn], user: User | None) -> ImportResult:
     """Adds or updates notices. Safe to repeat.
 
     TED gives an amended notice a new number and lists the older numbers under `versions`. The older entry is
-    removed and its assessment moves to the newest number. A later import of an older version is ignored.
+    removed; its assessment and change history move to the newest number. A later import of an older version is ignored.
     """
     stored_versions = db.execute(select(Tender.id, Tender.versions)).all()
     outdated = {v["id"] for tid, versions in stored_versions for v in versions if v["id"] != tid} | {
@@ -108,9 +113,23 @@ def import_tenders(db: Session, notices: list[TenderIn]) -> ImportResult:
                 continue
             if old.assessment and tender.assessment is None:
                 tender.assessment = _copy_assessment(old.assessment, tender.id)
+            db.execute(
+                update(AuditEntry)
+                .where(AuditEntry.entity == ENTITY, AuditEntry.entity_id == old_id)
+                .values(entity_id=tender.id)
+            )
             db.delete(old)
             replaced += 1
             db.flush()
 
+    result = ImportResult(created=created, updated=updated, replaced=replaced, ignored=ignored)
+    audit.record(
+        db,
+        user_id=user.id if user else None,
+        entity=ENTITY,
+        entity_id="import",
+        action="import",
+        changes=result.model_dump(),
+    )
     db.commit()
-    return ImportResult(created=created, updated=updated, replaced=replaced, ignored=ignored)
+    return result

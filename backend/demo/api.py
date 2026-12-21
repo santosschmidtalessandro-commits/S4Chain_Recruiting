@@ -13,6 +13,10 @@ class ApiError(Exception):
     pass
 
 
+class SessionExpiredError(ApiError):
+    pass
+
+
 @st.cache_resource
 def _client() -> httpx.Client:
     return httpx.Client(base_url=BASE_URL, timeout=15)
@@ -29,10 +33,14 @@ def _message(response: httpx.Response) -> str:
 
 
 def call(method: str, path: str, **kwargs: Any) -> Any:
+    token = st.session_state.get("token")
+    headers = {"Authorization": f"Bearer {token}"} if token else {}
     try:
-        response = _client().request(method, f"/api/v1{path}", **kwargs)
+        response = _client().request(method, f"/api/v1{path}", headers=headers, **kwargs)
     except httpx.TransportError as error:
         raise ApiError(f"The API does not answer at {BASE_URL}. Start it with: python run.py") from error
+    if response.status_code == 401 and token:
+        raise SessionExpiredError("Your session has expired. Please sign in again.")
     if response.is_error:
         raise ApiError(_message(response))
     return response.json() if response.content else None
@@ -52,3 +60,7 @@ def patch(path: str, body: dict) -> Any:
 
 def delete(path: str) -> None:
     call("DELETE", path)
+
+
+def sign_in(username: str, password: str) -> str:
+    return call("POST", "/auth/token", data={"username": username, "password": password})["accessToken"]

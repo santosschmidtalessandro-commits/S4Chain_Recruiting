@@ -60,6 +60,10 @@ def run(action: Callable[[], Any], success: str | None = None) -> Any:
     """Runs an API call and shows errors in the page instead of a stack trace."""
     try:
         result = action()
+    except api.SessionExpiredError as error:
+        st.session_state.pop("token", None)
+        st.warning(str(error))
+        st.stop()
     except api.ApiError as error:
         st.error(str(error))
         return None

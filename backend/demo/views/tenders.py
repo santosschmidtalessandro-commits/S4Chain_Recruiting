@@ -62,7 +62,9 @@ def detail(t: dict) -> None:
     deadline = t["deadline"].replace("T", " ") or "not set"
     st.caption(f"{t['buyer']} · deadline {deadline} · {t['kind']} · [{tid}]({t['url']})")
     left, right = st.columns([1, 2])
-    left.metric("Suggested decision", score["label"], f"{score_text(score)} points", delta_color="off")
+    left.metric(
+        "Suggested decision", score["label"], f"{score_text(score)} points", delta_color="off", delta_arrow="off"
+    )
     right.info(score["reason"])
     with st.expander("Notice details"):
         st.write(t["description"] or "No description.")
