@@ -44,7 +44,7 @@ def prepare_database() -> None:
         cli.main(["import-tenders"])
     if not has_users:
         print("\nNo user exists yet. Create the first one.")
-        cli.main(["create-user", input("User name: ").strip()])
+        cli.main(["create-user", cli.ask_username()])
 
 
 def main() -> None:

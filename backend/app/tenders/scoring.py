@@ -32,6 +32,8 @@ def evaluate(tender: Tender, assessment: TenderAssessment | None, now: datetime)
     blockers = []
     if assessment and assessment.blocker.strip():
         blockers.append(assessment.blocker.strip())
+    if assessment and assessment.mandatory_criteria_met is False:
+        blockers.append("Mandatory criteria not met")
     if tender.deadline_at and tender.deadline_at < now:
         blockers.append("Deadline has passed")
     if given.get("technical_fit") == 0:

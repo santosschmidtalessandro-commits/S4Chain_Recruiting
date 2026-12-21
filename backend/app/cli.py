@@ -24,16 +24,38 @@ def migrate(_args: argparse.Namespace | None = None) -> None:
     command.upgrade(config, "head")
 
 
-def _new_password() -> str:
-    first = getpass.getpass("Password (at least 12 characters): ")
-    if first != getpass.getpass("Repeat password: "):
-        sys.exit("The passwords do not match.")
-    return first
+def _new_password(attempts: int = 3) -> str:
+    """Asks twice for a new password. The typing stays hidden, so the length is reported on a mistake."""
+    print(f"The password stays invisible while you type. Use at least {auth.MIN_PASSWORD_LENGTH} characters.")
+    for _ in range(attempts):
+        first = getpass.getpass("Password: ")
+        try:
+            auth.check_password(first)
+        except ValueError as error:
+            print(f"{error} You typed {len(first)}. Try again.")
+            continue
+        if first == getpass.getpass("Repeat password: "):
+            return first
+        print("The passwords do not match. Try again.")
+    sys.exit("No password set.")
+
+
+def ask_username() -> str:
+    """Asks for a new user name until it is valid and free."""
+    with get_session_factory()() as db:
+        while True:
+            try:
+                return auth.check_new_username(db, input("User name (lower-case, no spaces, e.g. anish): "))
+            except ValueError as error:
+                print(error)
 
 
 def create_user(args: argparse.Namespace) -> None:
     with get_session_factory()() as db:
-        user = auth.create_user(db, args.username, _new_password(), role=args.role)
+        username = auth.check_new_username(db, args.username)
+    password = _new_password()
+    with get_session_factory()() as db:
+        user = auth.create_user(db, username, password, role=args.role)
     print(f"User {user.username} created with role {user.role}.")
 
 

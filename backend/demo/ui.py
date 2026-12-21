@@ -1,6 +1,7 @@
 """Shared widgets and helpers for the demo pages."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
+from datetime import date
 from typing import Any
 
 import streamlit as st
@@ -45,10 +46,33 @@ def changes(before: dict, after: dict) -> dict:
     return out
 
 
+def _label(value: Any) -> str:
+    if value is None:
+        return "–"
+    if isinstance(value, bool):
+        return "Yes" if value else "No"
+    return str(value)
+
+
 def pick(label: str, options: list, current: Any, key: str, optional: bool = False) -> Any:
     choices = [None, *options] if optional else list(options)
     index = choices.index(current) if current in choices else 0
-    return st.selectbox(label, choices, index, key=key, format_func=lambda v: "–" if v is None else str(v))
+    return st.selectbox(label, choices, index, key=key, format_func=_label)
+
+
+def tags(label: str, current: Iterable[str], key: str) -> list[str]:
+    raw = st.text_input(label, ", ".join(current), key=key, help="Separate entries with commas")
+    return [t.strip() for t in raw.split(",") if t.strip()]
+
+
+def day(label: str, current: str | None, key: str) -> str | None:
+    value = st.date_input(label, date.fromisoformat(current) if current else None, key=key, format="DD.MM.YYYY")
+    return value.isoformat() if value else None
+
+
+def number(label: str, current: float | None, key: str, step: float = 50.0) -> float | None:
+    value = st.number_input(label, min_value=0.0, value=current, step=step, key=key, placeholder="–")
+    return float(value) if value is not None else None
 
 
 def score_text(score: dict) -> str:

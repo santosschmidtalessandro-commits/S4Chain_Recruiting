@@ -1,5 +1,6 @@
-"""Cross-area endpoints. Today: the change log."""
+"""Cross-area endpoints: overview figures, scorecards and the change log."""
 
+from collections import Counter
 from datetime import datetime
 from typing import Annotated, Any
 
@@ -7,11 +8,51 @@ from fastapi import APIRouter, Query
 from sqlalchemy import func, select
 
 from app.auth.models import User
+from app.core import clock
 from app.core.audit import AuditEntry
 from app.core.deps import DB, CurrentUser, PageParams
 from app.core.schemas import Page, Schema
+from app.core.scoring import Scorecard
+from app.tenders import scoring as tender_scoring
+from app.tenders.models import Tender
 
 router = APIRouter(tags=["Overview"])
+
+
+@router.get("/overview")
+def overview(db: DB, _user: CurrentUser) -> dict[str, dict[str, Any]]:
+    """Key figures for dashboards."""
+    now = clock.now()
+    tenders = list(db.scalars(select(Tender)))
+    open_tenders = [t for t in tenders if t.deadline_at is None or t.deadline_at >= now]
+    decisions = Counter(tender_scoring.evaluate(t, t.assessment, now).label for t in open_tenders)
+    return {
+        "tenders": {
+            "total": len(tenders),
+            "open": len(open_tenders),
+            "decisions": dict(decisions),
+            "favourites": sum(1 for t in tenders if t.assessment and t.assessment.favourite),
+        },
+    }
+
+
+def _describe(card: Scorecard, thresholds: dict[str, int]) -> dict[str, Any]:
+    return {
+        "criteria": [{"key": c.key, "label": c.label, "weight": c.weight} for c in card.criteria],
+        "minimum": card.minimum,
+        "maximum": card.maximum,
+        "thresholds": thresholds,
+    }
+
+
+@router.get("/scorecards")
+def scorecards(_user: CurrentUser) -> dict[str, dict[str, Any]]:
+    """Criteria, weights and thresholds of each area, for building rating forms."""
+    return {
+        "tenders": _describe(
+            tender_scoring.SCORECARD, {"bid": tender_scoring.BID, "escalate": tender_scoring.ESCALATE}
+        ),
+    }
 
 
 class AuditOut(Schema):

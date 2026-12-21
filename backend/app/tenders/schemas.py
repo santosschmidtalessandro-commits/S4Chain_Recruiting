@@ -52,8 +52,18 @@ class AssessmentFields(Schema):
     scores: TenderScores = TenderScores()
     status: TenderStatus = "Identified"
     blocker: LongText = ""
+    mandatory_criteria_met: bool | None = None
     owner: ShortText = ""
     next_action: LongText = ""
+    follow_up_on: date | None = None
+    favourite: bool = False
+    sap_modules: Tags = []
+    lot: ShortText = ""
+    contact: ShortText = ""
+    eligibility: LongText = ""
+    available_consultants: Annotated[int, Field(ge=0, le=1000)] | None = None
+    revenue_potential_eur: Money | None = None
+    margin_percent: Annotated[float, Field(ge=-100, le=100)] | None = None
 
 
 class AssessmentUpdate(partial(AssessmentFields, "AssessmentPatch")):  # type: ignore[misc]

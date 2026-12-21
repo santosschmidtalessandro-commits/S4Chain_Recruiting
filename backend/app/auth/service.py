@@ -25,16 +25,29 @@ def authenticate(db: Session, username: str, password: str) -> User | None:
     return user
 
 
-def create_user(db: Session, username: str, password: str, role: str = "admin") -> User:
+USERNAME_RULE = "3 to 80 lower-case letters, digits, dots, dashes or underscores, no spaces"
+
+
+def check_new_username(db: Session, username: str) -> str:
+    """Returns the normalised user name, or raises ValueError if it is invalid or taken."""
     username = username.strip().lower()
     if not _USERNAME.match(username):
-        raise ValueError("User names use 3 to 80 lower-case letters, digits, dots, dashes or underscores.")
-    if len(password) < MIN_PASSWORD_LENGTH:
-        raise ValueError(f"Passwords need at least {MIN_PASSWORD_LENGTH} characters.")
-    if role not in {"admin", "member"}:
-        raise ValueError("Role must be admin or member.")
+        raise ValueError(f"User names use {USERNAME_RULE}.")
     if db.scalar(select(User).where(User.username == username)):
         raise ValueError(f"User {username} already exists.")
+    return username
+
+
+def check_password(password: str) -> None:
+    if len(password) < MIN_PASSWORD_LENGTH:
+        raise ValueError(f"Passwords need at least {MIN_PASSWORD_LENGTH} characters.")
+
+
+def create_user(db: Session, username: str, password: str, role: str = "admin") -> User:
+    username = check_new_username(db, username)
+    check_password(password)
+    if role not in {"admin", "member"}:
+        raise ValueError("Role must be admin or member.")
     user = User(username=username, password_hash=hash_password(password), role=role)
     db.add(user)
     db.commit()
@@ -42,8 +55,7 @@ def create_user(db: Session, username: str, password: str, role: str = "admin") 
 
 
 def set_password(db: Session, username: str, password: str) -> None:
-    if len(password) < MIN_PASSWORD_LENGTH:
-        raise ValueError(f"Passwords need at least {MIN_PASSWORD_LENGTH} characters.")
+    check_password(password)
     user = db.scalar(select(User).where(User.username == username.strip().lower()))
     if user is None:
         raise ValueError(f"User {username} does not exist.")

@@ -19,11 +19,19 @@ def list_tenders(
     q: Annotated[str | None, Query(max_length=200, description="Search in title, buyer and description")] = None,
     status: TenderStatus | None = None,
     kind: NoticeKind | None = None,
+    favourite: bool | None = None,
     open_only: Annotated[bool, Query(alias="openOnly", description="Hide tenders whose deadline has passed")] = False,
 ) -> Page[TenderOut]:
     """Tenders sorted by deadline, each with its assessment and suggested decision."""
     items, total = service.list_tenders(
-        db, limit=paging.limit, offset=paging.offset, q=q, status=status, kind=kind, open_only=open_only
+        db,
+        limit=paging.limit,
+        offset=paging.offset,
+        q=q,
+        status=status,
+        kind=kind,
+        favourite=favourite,
+        open_only=open_only,
     )
     return Page[TenderOut](items=items, total=total, limit=paging.limit, offset=paging.offset)
 

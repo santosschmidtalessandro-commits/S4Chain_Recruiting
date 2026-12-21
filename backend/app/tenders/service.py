@@ -38,6 +38,7 @@ def list_tenders(
     q: str | None = None,
     status: str | None = None,
     kind: str | None = None,
+    favourite: bool | None = None,
     open_only: bool = False,
 ) -> tuple[list[TenderOut], int]:
     now = clock.now()
@@ -53,6 +54,12 @@ def list_tenders(
         stmt = stmt.where(TenderAssessment.status == status)
     if kind:
         stmt = stmt.where(Tender.kind == kind)
+    if favourite is not None:
+        stmt = stmt.where(
+            TenderAssessment.favourite.is_(True)
+            if favourite
+            else or_(TenderAssessment.favourite.is_(False), TenderAssessment.tender_id.is_(None))
+        )
     if open_only:
         stmt = stmt.where(or_(Tender.deadline_at.is_(None), Tender.deadline_at >= now))
     stmt = stmt.order_by(Tender.deadline_at.is_(None), Tender.deadline_at, Tender.id)
@@ -67,7 +74,7 @@ def get_tender(db: Session, tender_id: str) -> TenderOut:
 def update_assessment(db: Session, tender_id: str, data: dict[str, Any], user: User) -> TenderOut:
     tender = get_or_404(db, Tender, tender_id, "Tender")
     if tender.assessment is None:
-        tender.assessment = TenderAssessment(tender_id=tender.id, scores={})
+        tender.assessment = TenderAssessment(tender_id=tender.id, scores={}, sap_modules=[])
     changed = apply_changes(tender.assessment, data)
     if changed:
         audit.record(db, user_id=user.id, entity=ENTITY, entity_id=tender.id, action="assess", changes=changed)

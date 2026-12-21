@@ -30,10 +30,10 @@ def test_import_is_safe_to_repeat(tenders: TestClient) -> None:
 
 def test_partial_updates_are_merged(tenders: TestClient) -> None:
     tenders.patch(URL, json={"scores": {"references": 4}})
-    tenders.patch(URL, json={"scores": {"capacity": 2}, "status": "Qualified"})
+    tenders.patch(URL, json={"scores": {"capacity": 2}, "favourite": True})
     body = tenders.patch(URL, json={"owner": "Sales"}).json()["assessment"]
     assert body["scores"]["references"] == 4 and body["scores"]["capacity"] == 2
-    assert body["status"] == "Qualified" and body["owner"] == "Sales"
+    assert body["favourite"] is True and body["owner"] == "Sales"
 
 
 def test_null_clears_one_rating(tenders: TestClient) -> None:
@@ -55,6 +55,9 @@ def test_null_clears_one_rating(tenders: TestClient) -> None:
         {"owner": "x" * 301},
         {"scores": None},
         {"nextAction": "x" * 5001},
+        {"marginPercent": 101},
+        {"availableConsultants": -1},
+        {"sapModules": "EWM"},
     ],
 )
 def test_wrong_values_are_refused(tenders: TestClient, body: dict) -> None:
@@ -89,7 +92,8 @@ def test_new_version_takes_over_assessment_and_history(tenders: TestClient) -> N
 
 
 def test_changes_are_logged_with_user(tenders: TestClient) -> None:
-    tenders.patch(URL, json={"status": "Qualified"})
+    tenders.patch(URL, json={"favourite": True, "status": "Qualified"})
+    assert [t["id"] for t in all_tenders(tenders, favourite=True)] == [ID]
     tenders.patch(URL, json={"status": "Won"})
     tenders.patch(URL, json={"status": "Won"})  # no change, no entry
     log = tenders.get("/api/v1/audit", params={"entity": "tender", "entityId": ID}).json()["items"]
@@ -98,7 +102,8 @@ def test_changes_are_logged_with_user(tenders: TestClient) -> None:
 
 
 def test_filters_and_paging(tenders: TestClient) -> None:
-    tenders.patch(URL, json={"status": "Qualified"})
+    tenders.patch(URL, json={"favourite": True, "status": "Qualified"})
+    assert [t["id"] for t in all_tenders(tenders, favourite=True)] == [ID]
     assert [t["id"] for t in all_tenders(tenders, status="Qualified")] == [ID]
     assert len(all_tenders(tenders, status="Identified")) == 19
     assert all("S/4" in t["title"] + t["description"] for t in all_tenders(tenders, q="S/4"))
@@ -127,8 +132,9 @@ def test_new_tender_shows_a_range(tenders: TestClient) -> None:
     assert (score["label"], score["low"], score["high"]) == ("Needs input", 30, 100)
 
 
-def test_a_blocker_wins(tenders: TestClient) -> None:
-    assert label(tenders, scores=every(5), blocker="Reference missing") == "No bid"
+@pytest.mark.parametrize("body", [{"blocker": "Reference missing"}, {"mandatoryCriteriaMet": False}])
+def test_blockers_win(tenders: TestClient, body: dict) -> None:
+    assert label(tenders, scores=every(5), **body) == "No bid"
 
 
 def test_half_of_the_sample_needs_a_review(tenders: TestClient) -> None:
@@ -146,3 +152,28 @@ def test_date_only_deadline_is_open_until_midnight(
     tenders.post("/api/v1/tenders/import", json=[date_only])
     monkeypatch.setattr(clock, "now", lambda: now)
     assert tenders.get("/api/v1/tenders/123456-2026").json()["score"]["label"] == expected
+
+
+def test_register_fields(tenders: TestClient) -> None:
+    body = {
+        "lot": "Lot 1",
+        "contact": "Procurement office",
+        "eligibility": "Three S/4HANA references",
+        "availableConsultants": 3,
+        "revenuePotentialEur": 480000,
+        "marginPercent": 18.5,
+        "followUpOn": "2026-12-22",
+        "sapModules": ["EWM", "S/4HANA"],
+    }
+    saved = tenders.patch(URL, json=body).json()["assessment"]
+    assert {k: saved[k] for k in body} == body
+
+
+def test_overview_and_scorecard(tenders: TestClient) -> None:
+    tenders.patch(URL, json={"favourite": True})
+    data = tenders.get("/api/v1/overview").json()["tenders"]
+    assert data["total"] == 20 and data["favourites"] == 1
+    assert sum(data["decisions"].values()) == data["open"]
+    card = tenders.get("/api/v1/scorecards").json()["tenders"]
+    assert sum(c["weight"] for c in card["criteria"]) == 100
+    assert card["thresholds"] == {"bid": 75, "escalate": 60}

@@ -71,7 +71,9 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | POST | `/api/v1/auth/token` | Signs in; returns an access token |
 | GET | `/api/v1/auth/me` | The signed-in user |
 | GET | `/api/v1/audit` | Change log, newest first; filters `entity`, `entityId` |
-| GET | `/api/v1/tenders` | Tenders by deadline; filters `q`, `status`, `kind`, `openOnly` |
+| GET | `/api/v1/overview` | Key figures: open tenders, suggested decisions, favourites |
+| GET | `/api/v1/scorecards` | Criteria, weights and thresholds, for building rating forms |
+| GET | `/api/v1/tenders` | Tenders by deadline; filters `q`, `status`, `kind`, `favourite`, `openOnly` |
 | GET | `/api/v1/tenders/{id}` | One tender with assessment and suggested decision |
 | PATCH | `/api/v1/tenders/{id}/assessment` | Changes only the fields that are sent; ratings merge one by one |
 | POST | `/api/v1/tenders/import` | Adds or updates TED notices; existing assessments are kept |
@@ -81,6 +83,18 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | 401 | Not signed in or session expired |
 | 404 | Unknown tender |
 | 422 | Invalid field or value; nothing is saved |
+
+## Assessment fields
+
+| Field | Values |
+|---|---|
+| `scores` | `technicalFit`, `references`, `capacity`, `commercial`, `strategic`: 0 to 5, or `null` if not rated |
+| `status` | `Identified`, `Qualified`, `Bid/no-bid`, `Submitted`, `Negotiation`, `Won`, `Lost` |
+| `blocker`, `owner`, `nextAction`, `lot`, `contact`, `eligibility` | Text |
+| `mandatoryCriteriaMet`, `favourite` | true or false |
+| `followUpOn` | Date |
+| `sapModules` | List of text |
+| `availableConsultants`, `revenuePotentialEur`, `marginPercent` | Numbers; margin from -100 to 100 |
 
 ## Scoring
 
@@ -94,8 +108,9 @@ Points = sum of weight × rating ÷ 5, up to 100. Ratings run from 0 to 5.
 | Commercial viability | 15% |
 | Strategic value | 10% |
 
-75 or more: consider bid. 60 to 74: escalate. Below 60: no bid. A blocker, a passed deadline or a technical fit
-of 0 always mean no bid. While criteria are open, the result is shown as a range. The tool suggests; people decide.
+75 or more: consider bid. 60 to 74: escalate. Below 60: no bid. A blocker, unmet mandatory criteria, a passed
+deadline or a technical fit of 0 always mean no bid. While criteria are open, the result is shown as a range.
+The tool suggests; people decide.
 
 ## Security
 

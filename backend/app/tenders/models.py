@@ -37,7 +37,7 @@ class Tender(TimestampMixin, Base):
 
 
 class TenderAssessment(TimestampMixin, Base):
-    """The company's evaluation of a tender: ratings, status, owner and next action."""
+    """The company's evaluation of a tender: ratings, status and opportunity register fields."""
 
     __tablename__ = "tender_assessments"
 
@@ -45,7 +45,17 @@ class TenderAssessment(TimestampMixin, Base):
     scores: Mapped[dict[str, int | None]] = mapped_column(JSON, default=dict)
     status: Mapped[str] = mapped_column(String(20), default="Identified", index=True)
     blocker: Mapped[str] = mapped_column(Text, default="")
+    mandatory_criteria_met: Mapped[bool | None] = mapped_column(Boolean)
     owner: Mapped[str] = mapped_column(String(300), default="")
     next_action: Mapped[str] = mapped_column(Text, default="")
+    follow_up_on: Mapped[date | None] = mapped_column(Date)
+    favourite: Mapped[bool] = mapped_column(Boolean, default=False, index=True)
+    sap_modules: Mapped[list[str]] = mapped_column(JSON, default=list)
+    lot: Mapped[str] = mapped_column(String(300), default="")
+    contact: Mapped[str] = mapped_column(String(300), default="")
+    eligibility: Mapped[str] = mapped_column(Text, default="")
+    available_consultants: Mapped[int | None] = mapped_column(Integer)
+    revenue_potential_eur: Mapped[float | None] = mapped_column(Float)
+    margin_percent: Mapped[float | None] = mapped_column(Float)
 
     tender: Mapped[Tender] = relationship(back_populates="assessment")

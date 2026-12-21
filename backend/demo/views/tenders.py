@@ -5,7 +5,7 @@ import streamlit as st
 from app.tenders.schemas import TenderStatus
 from app.tenders.scoring import SCORECARD
 from demo import api
-from demo.ui import pick, ratings, run, save_changes, score_text, selected_row
+from demo.ui import day, number, pick, ratings, run, save_changes, score_text, selected_row, tags
 
 STATUSES = list(get_args(TenderStatus))
 CARD = {
@@ -17,11 +17,16 @@ CARD = {
 
 def page() -> None:
     st.title("Tenders")
-    c = st.columns([3, 2, 1])
+    c = st.columns([3, 2, 1, 1])
     q = c[0].text_input("Search", placeholder="Title, buyer or description")
     status = c[1].selectbox("Status", [None, *STATUSES], format_func=lambda v: "All" if v is None else v)
     open_only = c[2].toggle("Open only", True)
-    data = run(lambda: api.get("/tenders", limit=200, q=q, status=status, openOnly=open_only))
+    favourites = c[3].toggle("Favourites")
+    data = run(
+        lambda: api.get(
+            "/tenders", limit=200, q=q, status=status, openOnly=open_only, favourite=True if favourites else None
+        )
+    )
     if not data:
         return
     items = data["items"]
@@ -33,6 +38,7 @@ def page() -> None:
             "Decision": t["score"]["label"],
             "Points": score_text(t["score"]),
             "Status": t["assessment"]["status"],
+            "★": "★" if t["assessment"]["favourite"] else "",
             "Notice": t["url"],
         }
         for t in items
@@ -79,15 +85,37 @@ def detail(t: dict) -> None:
     before = {**a, "scores": effective}
     key = f"tender-{tid}-{st.session_state.get(f'v-{tid}', 0)}"
     with st.form(key):
-        rate, other = st.columns(2)
+        rate, register = st.columns(2)
         with rate:
             st.markdown("**Bid/no-bid rating**")
             after = {"scores": ratings(CARD, effective, key)}
-        with other:
-            st.markdown("**Assessment**")
-            after["status"] = pick("Status", STATUSES, a["status"], f"{key}-status")
             after["blocker"] = st.text_area("Reason that stops a bid", a["blocker"], key=f"{key}-blocker")
+            after["mandatoryCriteriaMet"] = pick(
+                "Mandatory criteria met", [True, False], a["mandatoryCriteriaMet"], f"{key}-mand", optional=True
+            )
+        with register:
+            st.markdown("**Opportunity register**")
+            after["status"] = pick("Status", STATUSES, a["status"], f"{key}-status")
+            after["favourite"] = st.checkbox("Favourite", a["favourite"], key=f"{key}-fav")
             after["owner"] = st.text_input("Owner", a["owner"], key=f"{key}-owner")
             after["nextAction"] = st.text_input("Next action", a["nextAction"], key=f"{key}-next")
+            after["followUpOn"] = day("Follow up on", a["followUpOn"], f"{key}-follow")
+            after["sapModules"] = tags("SAP modules", a["sapModules"], f"{key}-modules")
+            after["lot"] = st.text_input("Lot", a["lot"], key=f"{key}-lot")
+            after["contact"] = st.text_input("Contact", a["contact"], key=f"{key}-contact")
+            after["eligibility"] = st.text_input("Eligibility", a["eligibility"], key=f"{key}-elig")
+            c = st.columns(3)
+            with c[0]:
+                after["availableConsultants"] = st.number_input(
+                    "Consultants available", 0, 1000, a["availableConsultants"], key=f"{key}-cons", placeholder="–"
+                )
+            with c[1]:
+                after["revenuePotentialEur"] = number(
+                    "Revenue potential (EUR)", a["revenuePotentialEur"], f"{key}-rev", 10000.0
+                )
+            with c[2]:
+                after["marginPercent"] = st.number_input(
+                    "Margin (%)", -100.0, 100.0, a["marginPercent"], key=f"{key}-margin", placeholder="–"
+                )
         if st.form_submit_button("Save", type="primary"):
             save_changes(f"/tenders/{tid}/assessment", before, after, "Assessment saved", f"v-{tid}")
