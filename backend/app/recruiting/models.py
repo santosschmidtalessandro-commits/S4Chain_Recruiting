@@ -1,7 +1,8 @@
 from datetime import date
+from typing import Any
 
-from sqlalchemy import JSON, Boolean, Date, Integer, String, Text
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import JSON, Boolean, Date, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base, TimestampMixin
 from app.core.personal import PersonalDataMixin
@@ -24,6 +25,10 @@ class Job(TimestampMixin, Base):
     status: Mapped[str] = mapped_column(String(20), default="Open", index=True)
     owner: Mapped[str] = mapped_column(String(300), default="")
     next_action: Mapped[str] = mapped_column(Text, default="")
+
+    applications: Mapped[list["Application"]] = relationship(
+        back_populates="job", cascade="all, delete-orphan", passive_deletes=True
+    )
 
 
 class Candidate(PersonalDataMixin, TimestampMixin, Base):
@@ -52,3 +57,27 @@ class Candidate(PersonalDataMixin, TimestampMixin, Base):
     last_contact_on: Mapped[date | None] = mapped_column(Date)
     next_action: Mapped[str] = mapped_column(Text, default="")
     notes: Mapped[str] = mapped_column(Text, default="")
+
+    applications: Mapped[list["Application"]] = relationship(
+        back_populates="candidate", cascade="all, delete-orphan", passive_deletes=True
+    )
+
+
+class Application(TimestampMixin, Base):
+    """A candidate in the pipeline for one job, with ratings and stage."""
+
+    __tablename__ = "applications"
+    __table_args__ = (UniqueConstraint("job_id", "candidate_id", name="uq_application_job_candidate"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    job_id: Mapped[int] = mapped_column(ForeignKey("jobs.id", ondelete="CASCADE"), index=True)
+    candidate_id: Mapped[int] = mapped_column(ForeignKey("candidates.id", ondelete="CASCADE"), index=True)
+    scores: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    stage: Mapped[str] = mapped_column(String(30), default="Identified", index=True)
+    mandatory_requirements_met: Mapped[bool | None] = mapped_column(Boolean)
+    owner: Mapped[str] = mapped_column(String(300), default="")
+    next_action: Mapped[str] = mapped_column(Text, default="")
+    notes: Mapped[str] = mapped_column(Text, default="")
+
+    job: Mapped[Job] = relationship(back_populates="applications", lazy="joined")
+    candidate: Mapped[Candidate] = relationship(back_populates="applications", lazy="joined")

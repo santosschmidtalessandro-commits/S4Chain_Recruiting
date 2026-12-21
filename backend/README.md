@@ -3,9 +3,9 @@
 Backend for a small SAP consultancy: it finds and evaluates public SAP tenders, staffs project roles with
 freelancers and supports recruiting permanent staff. All data is available through a REST API. A Streamlit demo shows the functions until the frontend is connected.
 
-The platform is built in steps. This version contains the tender area, the freelancer area (pool,
-staffing requests, proposals) and the first part of recruiting (jobs, candidates), with a database layer,
-migrations, sign-in and a change log. Applications and data protection tools follow in later steps.
+The platform is built in steps. This version contains all three areas: tenders, freelancers (pool,
+staffing requests, proposals) and recruiting (jobs, candidates, applications), with a database layer, migrations,
+sign-in and a change log. Data protection tools follow in the last step.
 
 **Status:** prototype for local use. The tender data is a saved set of 20 TED notices from 16 December 2026.
 
@@ -51,7 +51,7 @@ sample tenders and asks for a first user name and password. Then it starts both 
 | `app/auth/` | Users and sign-in |
 | `app/tenders/` | Tenders, assessments, import with amended notices |
 | `app/freelancers/` | Freelancer pool, staffing requests, proposals with scoring and margin |
-| `app/recruiting/` | Jobs and candidates |
+| `app/recruiting/` | Jobs, candidates, applications with interview stages and scoring |
 | `app/cli.py` | Administration commands |
 | `migrations/` | Database versions (Alembic) |
 | `demo/` | Streamlit demo |
@@ -92,18 +92,22 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | PATCH, DELETE | `/api/v1/staffing-requests/{id}` | Changes or deletes a request; deleting removes its proposals |
 | POST | `/api/v1/staffing-requests/{id}/proposals` | Proposes a freelancer (`freelancerId`) |
 | PATCH, DELETE | `/api/v1/proposals/{id}` | Rates, updates or removes a proposal |
-| GET | `/api/v1/jobs` | Jobs, newest first; filter `status` |
+| GET | `/api/v1/jobs` | Jobs, newest first, with the number of candidates; filter `status` |
 | POST | `/api/v1/jobs` | Creates a job |
-| GET, PATCH, DELETE | `/api/v1/jobs/{id}` | Reads, changes or deletes a job |
+| GET | `/api/v1/jobs/{id}` | The job with its applications, best score first |
+| PATCH, DELETE | `/api/v1/jobs/{id}` | Changes or deletes a job; deleting removes its applications |
+| POST | `/api/v1/jobs/{id}/applications` | Adds a candidate to the job's pipeline (`candidateId`) |
 | GET | `/api/v1/candidates` | Candidates by name; filters `q`, `talentPool`, `roleInterest`, `expertise` |
 | POST | `/api/v1/candidates` | Adds a candidate |
-| GET, PATCH, DELETE | `/api/v1/candidates/{id}` | Reads, changes or erases a candidate |
+| GET, PATCH, DELETE | `/api/v1/candidates/{id}` | Reads, changes or erases a candidate and their applications |
+| GET | `/api/v1/candidates/{id}/applications` | Jobs the candidate is in the pipeline for |
+| PATCH, DELETE | `/api/v1/applications/{id}` | Rates, moves or removes an application |
 
 | Status | Meaning |
 |---|---|
 | 401 | Not signed in or session expired |
 | 404 | Unknown record |
-| 409 | The same freelancer proposed twice for one request |
+| 409 | The same freelancer proposed twice for one request, or the same candidate twice for one job |
 | 422 | Invalid field or value; nothing is saved |
 
 ## Assessment fields
@@ -147,6 +151,14 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | `talentPool` | true or false: keep in touch for later roles |
 | `salaryExpectationEur` | Only if the candidate volunteers it |
 | `legalBasis`, `privacyNoticeSentOn`, `retentionUntil` | As for freelancers |
+
+## Application fields
+
+| Field | Values |
+|---|---|
+| `scores` | `sapItExpertise`, `projectExperience`, `methodology`, `communication`, `teamwork`, `languages`, `motivation`, `certifications`: 1 to 5, or `null` |
+| `stage` | `Identified`, `Prequalified`, `Contacted`, `Response`, `Initial interview`, `Technical interview`, `Management interview`, `Offer`, `Contract`, `Onboarding`, `Rejected`, `No interest`, `Follow-up`, `Talent pool` |
+| `mandatoryRequirementsMet` | true or false |
 
 ## Proposal fields
 
@@ -195,14 +207,31 @@ Ratings run from 1 to 5.
 criteria are met and the status and contract review is cleared. Contribution per day = client rate − contractor
 rate − expenses; margin = contribution ÷ client rate, before overheads.
 
+### Candidates
+
+Ratings run from 1 to 5.
+
+| Criterion | Weight |
+|---|---|
+| SAP and IT expertise | 25% |
+| Project experience | 20% |
+| Methodological expertise | 10% |
+| Communication | 10% |
+| Teamwork | 10% |
+| Language skills | 10% |
+| Motivation and potential | 10% |
+| Certifications | 5% |
+
+Unmet mandatory requirements: not suitable. There is no fixed threshold; candidates are ranked by points.
+
 The tool suggests; people decide.
 
 ## Security
 
 - Passwords are stored as scrypt hashes, at least 12 characters.
 - Sign-in tokens are signed with `APP_SECRET_KEY` and expire after 8 hours (`APP_TOKEN_MINUTES`).
-- Every change is logged with the user and the time. For freelancers and candidates the log stores only which
-  fields changed, never the values, so deleting a person leaves no personal data behind.
+- Every change is logged with the user and the time. For freelancers, candidates, proposals and applications the
+  log stores only which fields changed, never the values, so deleting a person leaves no personal data behind.
 - Every freelancer and candidate needs a legal basis and gets a deletion date, by default 180 days after creation
   (`APP_RETENTION_DAYS`). The period is to be confirmed by the data protection officer.
 

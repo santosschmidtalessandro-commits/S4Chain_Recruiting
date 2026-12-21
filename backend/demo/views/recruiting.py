@@ -4,12 +4,35 @@ import streamlit as st
 
 from app.core.personal import LegalBasis
 from app.freelancers.schemas import WorkMode
-from app.recruiting.schemas import Interest, JobStatus, RoleLevel, Seniority
+from app.recruiting.schemas import Interest, JobStatus, RoleLevel, Seniority, Stage
+from app.recruiting.scoring import SCORECARD
 from demo import api
-from demo.ui import day, delete_button, pick, privacy_fields, run, save_changes, save_new, selected_row, tags
+from demo.ui import (
+    day,
+    delete_button,
+    pick,
+    privacy_fields,
+    ratings,
+    run,
+    save_changes,
+    save_new,
+    score_text,
+    selected_row,
+    tags,
+)
 
 ROLES, LEVELS, INTEREST = list(get_args(RoleLevel)), list(get_args(Seniority)), list(get_args(Interest))
-JOB_STATES, WORK, BASES = list(get_args(JobStatus)), list(get_args(WorkMode)), list(get_args(LegalBasis))
+JOB_STATES, STAGES, WORK, BASES = (
+    list(get_args(JobStatus)),
+    list(get_args(Stage)),
+    list(get_args(WorkMode)),
+    list(get_args(LegalBasis)),
+)
+CARD = {
+    "criteria": [{"key": c.key, "label": c.label, "weight": c.weight} for c in SCORECARD.criteria],
+    "minimum": SCORECARD.minimum,
+    "maximum": SCORECARD.maximum,
+}
 
 
 def page() -> None:
@@ -67,9 +90,8 @@ def jobs_tab() -> None:
                 "Job": j["title"],
                 "Role": j["roleLevel"],
                 "Focus": ", ".join(j["focusAreas"]),
-                "Location": j["location"],
-                "Headcount": j["headcount"],
                 "Status": j["status"],
+                "Candidates": j["applicationCount"],
             }
             for j in items
         ],
@@ -80,7 +102,7 @@ def jobs_tab() -> None:
     )
     selected = selected_row(event, items)
     if not selected:
-        st.caption("Select a job to edit it.")
+        st.caption("Select a job to see and rate its candidates.")
         return
     job_detail(selected["id"])
 
@@ -97,6 +119,61 @@ def job_detail(jid: int) -> None:
             if st.form_submit_button("Save", type="primary"):
                 save_changes(f"/jobs/{jid}", job, after, "Job saved", f"v-job-{jid}")
         delete_button(f"/jobs/{jid}", "job", f"del-job-{jid}")
+
+    st.markdown("**Candidates, best score first**")
+    apps = job["applications"]
+    event = st.dataframe(
+        [
+            {
+                "Candidate": a["candidate"]["name"],
+                "Seniority": a["candidate"]["seniority"],
+                "Points": score_text(a["score"]),
+                "Assessment": a["score"]["label"],
+                "Stage": a["stage"],
+            }
+            for a in apps
+        ],
+        hide_index=True,
+        on_select="rerun",
+        selection_mode="single-row",
+        key=f"app-table-{jid}",
+    )
+    people = run(lambda: api.get("/candidates", limit=200)) or {"items": []}
+    taken = {a["candidate"]["id"] for a in apps}
+    choices = {c["id"]: c["name"] for c in people["items"] if c["id"] not in taken}
+    c = st.columns([3, 1])
+    pick_id = c[0].selectbox(
+        "Add a candidate",
+        [None, *choices],
+        format_func=lambda v: choices.get(v, "–"),
+        key=f"add-app-{jid}-{st.session_state.get(f'v-job-{jid}', 0)}",
+    )
+    if c[1].button("Add", disabled=pick_id is None, key=f"add-app-btn-{jid}"):
+        save_new(f"/jobs/{jid}/applications", {"candidateId": pick_id}, "Candidate added", f"v-job-{jid}")
+    selected = selected_row(event, apps)
+    if selected:
+        application_form(selected)
+
+
+def application_form(a: dict) -> None:
+    aid = a["id"]
+    st.markdown(f"**Assess {a['candidate']['name']}**: {a['score']['label']}, {score_text(a['score'])} points.")
+    key = f"app-{aid}-{st.session_state.get(f'v-app-{aid}', 0)}"
+    with st.form(key):
+        left, right = st.columns(2)
+        with left:
+            after = {"scores": ratings(CARD, a["scores"], key)}
+        with right:
+            after["stage"] = pick("Stage", STAGES, a["stage"], f"{key}-stage")
+            after["mandatoryRequirementsMet"] = pick(
+                "Mandatory requirements met", [True, False], a["mandatoryRequirementsMet"], f"{key}-mand", optional=True
+            )
+            after["owner"] = st.text_input("Owner", a["owner"], key=f"{key}-owner")
+            after["nextAction"] = st.text_input("Next action", a["nextAction"], key=f"{key}-next")
+            after["notes"] = st.text_area("Notes", a["notes"], key=f"{key}-notes")
+        if st.form_submit_button("Save assessment", type="primary"):
+            save_changes(f"/applications/{aid}", a, after, "Assessment saved", f"v-app-{aid}")
+    delete_button(f"/applications/{aid}", "application", f"del-app-{aid}")
 
 
 # Candidates
@@ -206,4 +283,11 @@ def candidates_tab() -> None:
         after = candidate_form(selected, key)
         if st.form_submit_button("Save", type="primary"):
             save_changes(f"/candidates/{cid}", selected, after, "Candidate saved", f"v-cand-{cid}")
+    apps = run(lambda: api.get(f"/candidates/{cid}/applications"))
+    if apps:
+        st.markdown("**Applications**")
+        st.dataframe(
+            [{"Job": a["job"]["title"], "Stage": a["stage"], "Points": score_text(a["score"])} for a in apps],
+            hide_index=True,
+        )
     delete_button(f"/candidates/{cid}", "candidate", f"del-cand-{cid}")

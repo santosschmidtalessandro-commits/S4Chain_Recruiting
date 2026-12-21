@@ -4,10 +4,11 @@ from app.auth.models import User
 from app.core.audit import AuditEntry
 from app.core.database import Base
 from app.freelancers.models import Freelancer, Proposal, StaffingRequest
-from app.recruiting.models import Candidate, Job
+from app.recruiting.models import Application, Candidate, Job
 from app.tenders.models import Tender, TenderAssessment
 
 __all__ = [
+    "Application",
     "AuditEntry",
     "Base",
     "Candidate",

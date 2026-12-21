@@ -4,9 +4,10 @@ from typing import Annotated, Literal
 from pydantic import Field
 
 from app.core.personal import PersonalDataFields
-from app.core.schemas import Email, LongText, Name, Schema, ShortText, Tags, Url, partial
+from app.core.schemas import Email, LongText, Name, Schema, ScoreOut, ShortText, Tags, Url, partial
 from app.freelancers.schemas import WorkMode
 
+Rating = Annotated[int, Field(strict=True, ge=1, le=5)]
 RoleLevel = Literal[
     "Junior Consultant",
     "Consultant",
@@ -20,6 +21,34 @@ RoleLevel = Literal[
 Seniority = Literal["Junior", "Professional", "Senior", "Lead"]
 Interest = Literal["Unknown", "Low", "Medium", "High"]
 JobStatus = Literal["Open", "On hold", "Filled", "Closed"]
+Stage = Literal[
+    "Identified",
+    "Prequalified",
+    "Contacted",
+    "Response",
+    "Initial interview",
+    "Technical interview",
+    "Management interview",
+    "Offer",
+    "Contract",
+    "Onboarding",
+    "Rejected",
+    "No interest",
+    "Follow-up",
+    "Talent pool",
+]
+ACTIVE_STAGES = (
+    "Identified",
+    "Prequalified",
+    "Contacted",
+    "Response",
+    "Initial interview",
+    "Technical interview",
+    "Management interview",
+    "Offer",
+    "Contract",
+    "Follow-up",
+)
 
 
 class JobFields(Schema):
@@ -41,6 +70,7 @@ JobUpdate = partial(JobFields, "JobPatch")
 
 class JobOut(JobFields):
     id: int
+    application_count: int
     created_at: datetime
     updated_at: datetime
 
@@ -79,3 +109,55 @@ class CandidateOut(CandidateFields):
     retention_until: date
     created_at: datetime
     updated_at: datetime
+
+
+class CandidateScores(Schema):
+    sap_it_expertise: Rating | None = None
+    project_experience: Rating | None = None
+    methodology: Rating | None = None
+    communication: Rating | None = None
+    teamwork: Rating | None = None
+    languages: Rating | None = None
+    motivation: Rating | None = None
+    certifications: Rating | None = None
+
+
+class ApplicationFields(Schema):
+    scores: CandidateScores = CandidateScores()
+    stage: Stage = "Identified"
+    mandatory_requirements_met: bool | None = None
+    owner: ShortText = ""
+    next_action: LongText = ""
+    notes: LongText = ""
+
+
+class ApplicationCreate(ApplicationFields):
+    candidate_id: int
+
+
+class ApplicationUpdate(partial(ApplicationFields, "ApplicationPatch")):  # type: ignore[misc]
+    scores: CandidateScores = None  # type: ignore[assignment]
+
+
+class CandidateRef(Schema):
+    id: int
+    name: str
+    seniority: str | None
+
+
+class JobRef(Schema):
+    id: int
+    title: str
+
+
+class ApplicationOut(ApplicationFields):
+    id: int
+    candidate: CandidateRef
+    job: JobRef
+    score: ScoreOut
+    created_at: datetime
+    updated_at: datetime
+
+
+class JobDetail(JobOut):
+    applications: list[ApplicationOut]

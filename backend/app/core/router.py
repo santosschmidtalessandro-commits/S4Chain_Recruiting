@@ -15,7 +15,9 @@ from app.core.schemas import Page, Schema
 from app.core.scoring import Scorecard
 from app.freelancers import scoring as freelancer_scoring
 from app.freelancers.models import Freelancer, Proposal, StaffingRequest
-from app.recruiting.models import Candidate, Job
+from app.recruiting import scoring as recruiting_scoring
+from app.recruiting.models import Application, Candidate, Job
+from app.recruiting.schemas import ACTIVE_STAGES
 from app.tenders import scoring as tender_scoring
 from app.tenders.models import Tender
 
@@ -47,6 +49,7 @@ def overview(db: DB, _user: CurrentUser) -> dict[str, dict[str, Any]]:
         },
         "recruiting": {
             "openJobs": db.scalar(select(func.count()).where(Job.status == "Open")) or 0,
+            "activeApplications": db.scalar(select(func.count()).where(Application.stage.in_(ACTIVE_STAGES))) or 0,
             "talentPool": db.scalar(select(func.count()).where(Candidate.talent_pool.is_(True))) or 0,
             "deletionOverdue": db.scalar(select(func.count()).where(Candidate.retention_until < today)) or 0,
         },
@@ -70,6 +73,7 @@ def scorecards(_user: CurrentUser) -> dict[str, dict[str, Any]]:
             tender_scoring.SCORECARD, {"bid": tender_scoring.BID, "escalate": tender_scoring.ESCALATE}
         ),
         "freelancers": _describe(freelancer_scoring.SCORECARD, {"priority": freelancer_scoring.PRIORITY}),
+        "recruiting": _describe(recruiting_scoring.SCORECARD, {}),
     }
 
 

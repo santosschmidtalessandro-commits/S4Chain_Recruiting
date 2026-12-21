@@ -6,11 +6,15 @@ from app.core.crud import delete_entity, get_or_404
 from app.core.deps import DB, CurrentUser, PageParams
 from app.core.schemas import Page
 from app.recruiting import service
-from app.recruiting.models import Candidate, Job
+from app.recruiting.models import Application, Candidate, Job
 from app.recruiting.schemas import (
+    ApplicationCreate,
+    ApplicationOut,
+    ApplicationUpdate,
     CandidateFields,
     CandidateOut,
     CandidateUpdate,
+    JobDetail,
     JobFields,
     JobOut,
     JobStatus,
@@ -30,23 +34,29 @@ def list_jobs(
 
 
 @router.post("/jobs", status_code=status.HTTP_201_CREATED)
-def create_job(db: DB, user: CurrentUser, body: JobFields) -> JobOut:
+def create_job(db: DB, user: CurrentUser, body: JobFields) -> JobDetail:
     return service.create_job(db, body.model_dump(), user.id)
 
 
 @router.get("/jobs/{job_id}")
-def get_job(db: DB, _user: CurrentUser, job_id: int) -> JobOut:
-    return JobOut.model_validate(get_or_404(db, Job, job_id, "Job"))
+def get_job(db: DB, _user: CurrentUser, job_id: int) -> JobDetail:
+    """The job with its applications, best score first."""
+    return service.get_job(db, job_id)
 
 
 @router.patch("/jobs/{job_id}")
-def update_job(db: DB, user: CurrentUser, job_id: int, body: JobUpdate) -> JobOut:
+def update_job(db: DB, user: CurrentUser, job_id: int, body: JobUpdate) -> JobDetail:
     return service.update_job(db, job_id, body.model_dump(exclude_unset=True), user.id)
 
 
 @router.delete("/jobs/{job_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_job(db: DB, user: CurrentUser, job_id: int) -> None:
     delete_entity(db, get_or_404(db, Job, job_id, "Job"), user_id=user.id, entity=service.JOB)
+
+
+@router.post("/jobs/{job_id}/applications", status_code=status.HTTP_201_CREATED)
+def create_application(db: DB, user: CurrentUser, job_id: int, body: ApplicationCreate) -> ApplicationOut:
+    return service.create_application(db, job_id, body.model_dump(), user.id)
 
 
 @router.get("/candidates")
@@ -89,5 +99,22 @@ def update_candidate(db: DB, user: CurrentUser, candidate_id: int, body: Candida
 
 @router.delete("/candidates/{candidate_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_candidate(db: DB, user: CurrentUser, candidate_id: int) -> None:
-    """Erases the candidate (GDPR Art. 17). The change log keeps only which fields existed, not their values."""
+    """Erases the candidate and their applications (GDPR Art. 17). The log keeps only field names, not values."""
     delete_entity(db, get_or_404(db, Candidate, candidate_id, "Candidate"), user_id=user.id, entity=service.CANDIDATE)
+
+
+@router.get("/candidates/{candidate_id}/applications")
+def list_candidate_applications(db: DB, _user: CurrentUser, candidate_id: int) -> list[ApplicationOut]:
+    return service.list_applications_for_candidate(db, candidate_id)
+
+
+@router.patch("/applications/{application_id}")
+def update_application(db: DB, user: CurrentUser, application_id: int, body: ApplicationUpdate) -> ApplicationOut:
+    return service.update_application(db, application_id, body.model_dump(exclude_unset=True), user.id)
+
+
+@router.delete("/applications/{application_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_application(db: DB, user: CurrentUser, application_id: int) -> None:
+    delete_entity(
+        db, get_or_404(db, Application, application_id, "Application"), user_id=user.id, entity=service.APPLICATION
+    )
