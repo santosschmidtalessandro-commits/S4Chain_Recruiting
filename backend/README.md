@@ -50,7 +50,11 @@ without freelancers, requests, jobs or candidates.
 ```powershell
 .venv\Scripts\python -m pytest
 .venv\Scripts\python -m ruff check .
+.venv\Scripts\python -m ruff format --check .
 ```
+
+On GitHub, the workflow `.github/workflows/backend.yml` runs the same checks on every push and pull request that
+changes the backend (Python 3.13). A red check means a test or the lint failed; the log shows which.
 
 ## Structure
 
