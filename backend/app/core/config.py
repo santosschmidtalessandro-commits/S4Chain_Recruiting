@@ -24,6 +24,12 @@ class Settings(BaseSettings):
     retention_days: int = 180
     availability_check_days: int = 60
     timezone: str = "Europe/Berlin"
+    ted_api_url: str = "https://api.ted.europa.eu/v3/notices/search"
+    ted_query: str = (
+        "FT~(SAP) AND buyer-country IN (DEU AUT CHE) "
+        "AND notice-type IN (cn-standard cn-social cn-desg pin-cfc-standard pin-cfc-social pin-only)"
+    )
+    ted_max_notices: int = 500
 
     def model_post_init(self, _context: object) -> None:
         if len(self.secret_key) >= 32:

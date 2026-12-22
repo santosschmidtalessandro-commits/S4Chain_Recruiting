@@ -1,0 +1,1476 @@
+{
+ "notices": [
+  {
+   "deadline-receipt-tender-date-lot": [
+    "2026-11-27+01:00"
+   ],
+   "notice-type": "cn-standard",
+   "publication-number": "811243-2026",
+   "estimated-value-cur-proc": "EUR",
+   "buyer-country": [
+    "DEU"
+   ],
+   "deadline-receipt-tender-time-lot": [
+    "12:00:00+01:00"
+   ],
+   "procedure-type": "open",
+   "classification-cpv": [
+    "48000000",
+    "48000000"
+   ],
+   "buyer-name": {
+    "deu": [
+     "Universitätsklinikum Frankfurt"
+    ]
+   },
+   "publication-date": "2026-11-23+01:00",
+   "estimated-value-proc": "300000.00",
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/811243-2026/xml"
+    },
+    "pdf": {
+     "BUL": "https://ted.europa.eu/bg/notice/811243-2026/pdf",
+     "SPA": "https://ted.europa.eu/es/notice/811243-2026/pdf",
+     "CES": "https://ted.europa.eu/cs/notice/811243-2026/pdf",
+     "DAN": "https://ted.europa.eu/da/notice/811243-2026/pdf",
+     "DEU": "https://ted.europa.eu/de/notice/811243-2026/pdf",
+     "EST": "https://ted.europa.eu/et/notice/811243-2026/pdf",
+     "ELL": "https://ted.europa.eu/el/notice/811243-2026/pdf",
+     "ENG": "https://ted.europa.eu/en/notice/811243-2026/pdf",
+     "FRA": "https://ted.europa.eu/fr/notice/811243-2026/pdf",
+     "GLE": "https://ted.europa.eu/ga/notice/811243-2026/pdf",
+     "HRV": "https://ted.europa.eu/hr/notice/811243-2026/pdf",
+     "ITA": "https://ted.europa.eu/it/notice/811243-2026/pdf",
+     "LAV": "https://ted.europa.eu/lv/notice/811243-2026/pdf",
+     "LIT": "https://ted.europa.eu/lt/notice/811243-2026/pdf",
+     "HUN": "https://ted.europa.eu/hu/notice/811243-2026/pdf",
+     "MLT": "https://ted.europa.eu/mt/notice/811243-2026/pdf",
+     "NLD": "https://ted.europa.eu/nl/notice/811243-2026/pdf",
+     "POL": "https://ted.europa.eu/pl/notice/811243-2026/pdf",
+     "POR": "https://ted.europa.eu/pt/notice/811243-2026/pdf",
+     "RON": "https://ted.europa.eu/ro/notice/811243-2026/pdf",
+     "SLK": "https://ted.europa.eu/sk/notice/811243-2026/pdf",
+     "SLV": "https://ted.europa.eu/sl/notice/811243-2026/pdf",
+     "FIN": "https://ted.europa.eu/fi/notice/811243-2026/pdf",
+     "SWE": "https://ted.europa.eu/sv/notice/811243-2026/pdf"
+    },
+    "pdfs": {
+     "DEU": "https://ted.europa.eu/de/notice/811243-2026/pdfs"
+    },
+    "html": {
+     "BUL": "https://ted.europa.eu/bg/notice/-/detail/811243-2026",
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/811243-2026",
+     "CES": "https://ted.europa.eu/cs/notice/-/detail/811243-2026",
+     "DAN": "https://ted.europa.eu/da/notice/-/detail/811243-2026",
+     "DEU": "https://ted.europa.eu/de/notice/-/detail/811243-2026",
+     "EST": "https://ted.europa.eu/et/notice/-/detail/811243-2026",
+     "ELL": "https://ted.europa.eu/el/notice/-/detail/811243-2026",
+     "ENG": "https://ted.europa.eu/en/notice/-/detail/811243-2026",
+     "FRA": "https://ted.europa.eu/fr/notice/-/detail/811243-2026",
+     "GLE": "https://ted.europa.eu/ga/notice/-/detail/811243-2026",
+     "HRV": "https://ted.europa.eu/hr/notice/-/detail/811243-2026",
+     "ITA": "https://ted.europa.eu/it/notice/-/detail/811243-2026",
+     "LAV": "https://ted.europa.eu/lv/notice/-/detail/811243-2026",
+     "LIT": "https://ted.europa.eu/lt/notice/-/detail/811243-2026",
+     "HUN": "https://ted.europa.eu/hu/notice/-/detail/811243-2026",
+     "MLT": "https://ted.europa.eu/mt/notice/-/detail/811243-2026",
+     "NLD": "https://ted.europa.eu/nl/notice/-/detail/811243-2026",
+     "POL": "https://ted.europa.eu/pl/notice/-/detail/811243-2026",
+     "POR": "https://ted.europa.eu/pt/notice/-/detail/811243-2026",
+     "RON": "https://ted.europa.eu/ro/notice/-/detail/811243-2026",
+     "SLK": "https://ted.europa.eu/sk/notice/-/detail/811243-2026",
+     "SLV": "https://ted.europa.eu/sl/notice/-/detail/811243-2026",
+     "FIN": "https://ted.europa.eu/fi/notice/-/detail/811243-2026",
+     "SWE": "https://ted.europa.eu/sv/notice/-/detail/811243-2026"
+    },
+    "htmlDirect": {
+     "BUL": "https://ted.europa.eu/bg/notice/811243-2026/html",
+     "SPA": "https://ted.europa.eu/es/notice/811243-2026/html",
+     "CES": "https://ted.europa.eu/cs/notice/811243-2026/html",
+     "DAN": "https://ted.europa.eu/da/notice/811243-2026/html",
+     "DEU": "https://ted.europa.eu/de/notice/811243-2026/html",
+     "EST": "https://ted.europa.eu/et/notice/811243-2026/html",
+     "ELL": "https://ted.europa.eu/el/notice/811243-2026/html",
+     "ENG": "https://ted.europa.eu/en/notice/811243-2026/html",
+     "FRA": "https://ted.europa.eu/fr/notice/811243-2026/html",
+     "GLE": "https://ted.europa.eu/ga/notice/811243-2026/html",
+     "HRV": "https://ted.europa.eu/hr/notice/811243-2026/html",
+     "ITA": "https://ted.europa.eu/it/notice/811243-2026/html",
+     "LAV": "https://ted.europa.eu/lv/notice/811243-2026/html",
+     "LIT": "https://ted.europa.eu/lt/notice/811243-2026/html",
+     "HUN": "https://ted.europa.eu/hu/notice/811243-2026/html",
+     "MLT": "https://ted.europa.eu/mt/notice/811243-2026/html",
+     "NLD": "https://ted.europa.eu/nl/notice/811243-2026/html",
+     "POL": "https://ted.europa.eu/pl/notice/811243-2026/html",
+     "POR": "https://ted.europa.eu/pt/notice/811243-2026/html",
+     "RON": "https://ted.europa.eu/ro/notice/811243-2026/html",
+     "SLK": "https://ted.europa.eu/sk/notice/811243-2026/html",
+     "SLV": "https://ted.europa.eu/sl/notice/811243-2026/html",
+     "FIN": "https://ted.europa.eu/fi/notice/811243-2026/html",
+     "SWE": "https://ted.europa.eu/sv/notice/811243-2026/html"
+    }
+   },
+   "notice-title": {
+    "hun": "Németország – Szoftvercsomag és információs rendszerek – Kauf von BDC-Capacities für SAP",
+    "lav": "Vācija – Programmatūras pakotne un informācijas sistēmas – Kauf von BDC-Capacities für SAP",
+    "swe": "Tyskland – Programvara och informationssystem – Kauf von BDC-Capacities für SAP",
+    "gle": "An Ghearmáin – Software package and information systems – Kauf von BDC-Capacities für SAP",
+    "ell": "Γερμανία – Πακέτα λογισμικού και συστήματα πληροφορικής – Kauf von BDC-Capacities für SAP",
+    "spa": "Alemania – Paquetes de software y sistemas de información – Kauf von BDC-Capacities für SAP",
+    "est": "Saksamaa – Tarkvarapaketid ja infosüsteemid – Kauf von BDC-Capacities für SAP",
+    "nld": "Duitsland – Software en informatiesystemen – Kauf von BDC-Capacities für SAP",
+    "fin": "Saksa – Ohjelmatuotteet ja tietojärjestelmät – Kauf von BDC-Capacities für SAP",
+    "pol": "Niemcy – Pakiety oprogramowania i systemy informatyczne – Kauf von BDC-Capacities für SAP",
+    "hrv": "Njemačka – Programski paketi i informacijski sustavi – Kauf von BDC-Capacities für SAP",
+    "ces": "Německo – Balíky programů a informační systémy – Kauf von BDC-Capacities für SAP",
+    "dan": "Tyskland – Programpakker og informationssystemer – Kauf von BDC-Capacities für SAP",
+    "ron": "Germania – Pachete software şi sisteme informatice – Kauf von BDC-Capacities für SAP",
+    "por": "Alemanha – Pacotes de software e sistemas de informação – Kauf von BDC-Capacities für SAP",
+    "slk": "Nemecko – Softvérové balíky a informačné systémy – Kauf von BDC-Capacities für SAP",
+    "fra": "Allemagne – Logiciels et systèmes d'information – Kauf von BDC-Capacities für SAP",
+    "mlt": "Il-Ġermanja – Pakketti tas-softwer u sistemi ta' informazzjoni – Kauf von BDC-Capacities für SAP",
+    "deu": "Deutschland – Softwarepaket und Informationssysteme – Kauf von BDC-Capacities für SAP",
+    "lit": "Vokietija – Programinės įrangos paketai ir informacinės sistemos – Kauf von BDC-Capacities für SAP",
+    "ita": "Germania – Pacchetti software e sistemi di informazione – Kauf von BDC-Capacities für SAP",
+    "bul": "Гepмaния – Софтуерни пакети и информационни системи – Kauf von BDC-Capacities für SAP",
+    "slv": "Nemčija – Programski paketi in informacijski sistemi – Kauf von BDC-Capacities für SAP",
+    "eng": "Germany – Software package and information systems – Kauf von BDC-Capacities für SAP"
+   },
+   "buyer-city": {
+    "mul": [
+     "Frankfurt am Main"
+    ]
+   },
+   "sme-lot": [
+    false
+   ],
+   "description-proc": {
+    "deu": "Die Universitätsmedizin Frankfurt (UMF) ist als Universitätsklinikum in den Bereichen Krankenversorgung, Forschung und Lehre tätig. Die Planung und Steuerung der damit verbundenen vielfältigen Leistungs-, Personal-, Investitions- und Finanzstrukturen erfordert eine integrierte Betrachtung verschiedener Planungsbereiche. Aus diesem Grund verfolgt das Dezernat 1 das Ziel eine integrierte Finanzplanung in der SAP Analytics Cloud einzuführen. Hierzu werden BDC-Capacities für SAP erworben."
+   }
+  },
+  {
+   "notice-type": "cn-standard",
+   "publication-number": "811353-2026",
+   "estimated-value-cur-proc": "EUR",
+   "buyer-country": [
+    "DEU"
+   ],
+   "procedure-type": "neg-w-call",
+   "classification-cpv": [
+    "72000000",
+    "72000000"
+   ],
+   "buyer-name": {
+    "deu": [
+     "HA Hessen Agentur GmbH, Zentrale Beschaffung"
+    ]
+   },
+   "publication-date": "2026-11-23+01:00",
+   "estimated-value-proc": "570000.00",
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/811353-2026/xml"
+    },
+    "pdf": {
+     "BUL": "https://ted.europa.eu/bg/notice/811353-2026/pdf",
+     "SPA": "https://ted.europa.eu/es/notice/811353-2026/pdf",
+     "CES": "https://ted.europa.eu/cs/notice/811353-2026/pdf",
+     "DAN": "https://ted.europa.eu/da/notice/811353-2026/pdf",
+     "DEU": "https://ted.europa.eu/de/notice/811353-2026/pdf",
+     "EST": "https://ted.europa.eu/et/notice/811353-2026/pdf",
+     "ELL": "https://ted.europa.eu/el/notice/811353-2026/pdf",
+     "ENG": "https://ted.europa.eu/en/notice/811353-2026/pdf",
+     "FRA": "https://ted.europa.eu/fr/notice/811353-2026/pdf",
+     "GLE": "https://ted.europa.eu/ga/notice/811353-2026/pdf",
+     "HRV": "https://ted.europa.eu/hr/notice/811353-2026/pdf",
+     "ITA": "https://ted.europa.eu/it/notice/811353-2026/pdf",
+     "LAV": "https://ted.europa.eu/lv/notice/811353-2026/pdf",
+     "LIT": "https://ted.europa.eu/lt/notice/811353-2026/pdf",
+     "HUN": "https://ted.europa.eu/hu/notice/811353-2026/pdf",
+     "MLT": "https://ted.europa.eu/mt/notice/811353-2026/pdf",
+     "NLD": "https://ted.europa.eu/nl/notice/811353-2026/pdf",
+     "POL": "https://ted.europa.eu/pl/notice/811353-2026/pdf",
+     "POR": "https://ted.europa.eu/pt/notice/811353-2026/pdf",
+     "RON": "https://ted.europa.eu/ro/notice/811353-2026/pdf",
+     "SLK": "https://ted.europa.eu/sk/notice/811353-2026/pdf",
+     "SLV": "https://ted.europa.eu/sl/notice/811353-2026/pdf",
+     "FIN": "https://ted.europa.eu/fi/notice/811353-2026/pdf",
+     "SWE": "https://ted.europa.eu/sv/notice/811353-2026/pdf"
+    },
+    "pdfs": {
+     "DEU": "https://ted.europa.eu/de/notice/811353-2026/pdfs"
+    },
+    "html": {
+     "BUL": "https://ted.europa.eu/bg/notice/-/detail/811353-2026",
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/811353-2026",
+     "CES": "https://ted.europa.eu/cs/notice/-/detail/811353-2026",
+     "DAN": "https://ted.europa.eu/da/notice/-/detail/811353-2026",
+     "DEU": "https://ted.europa.eu/de/notice/-/detail/811353-2026",
+     "EST": "https://ted.europa.eu/et/notice/-/detail/811353-2026",
+     "ELL": "https://ted.europa.eu/el/notice/-/detail/811353-2026",
+     "ENG": "https://ted.europa.eu/en/notice/-/detail/811353-2026",
+     "FRA": "https://ted.europa.eu/fr/notice/-/detail/811353-2026",
+     "GLE": "https://ted.europa.eu/ga/notice/-/detail/811353-2026",
+     "HRV": "https://ted.europa.eu/hr/notice/-/detail/811353-2026",
+     "ITA": "https://ted.europa.eu/it/notice/-/detail/811353-2026",
+     "LAV": "https://ted.europa.eu/lv/notice/-/detail/811353-2026",
+     "LIT": "https://ted.europa.eu/lt/notice/-/detail/811353-2026",
+     "HUN": "https://ted.europa.eu/hu/notice/-/detail/811353-2026",
+     "MLT": "https://ted.europa.eu/mt/notice/-/detail/811353-2026",
+     "NLD": "https://ted.europa.eu/nl/notice/-/detail/811353-2026",
+     "POL": "https://ted.europa.eu/pl/notice/-/detail/811353-2026",
+     "POR": "https://ted.europa.eu/pt/notice/-/detail/811353-2026",
+     "RON": "https://ted.europa.eu/ro/notice/-/detail/811353-2026",
+     "SLK": "https://ted.europa.eu/sk/notice/-/detail/811353-2026",
+     "SLV": "https://ted.europa.eu/sl/notice/-/detail/811353-2026",
+     "FIN": "https://ted.europa.eu/fi/notice/-/detail/811353-2026",
+     "SWE": "https://ted.europa.eu/sv/notice/-/detail/811353-2026"
+    },
+    "htmlDirect": {
+     "BUL": "https://ted.europa.eu/bg/notice/811353-2026/html",
+     "SPA": "https://ted.europa.eu/es/notice/811353-2026/html",
+     "CES": "https://ted.europa.eu/cs/notice/811353-2026/html",
+     "DAN": "https://ted.europa.eu/da/notice/811353-2026/html",
+     "DEU": "https://ted.europa.eu/de/notice/811353-2026/html",
+     "EST": "https://ted.europa.eu/et/notice/811353-2026/html",
+     "ELL": "https://ted.europa.eu/el/notice/811353-2026/html",
+     "ENG": "https://ted.europa.eu/en/notice/811353-2026/html",
+     "FRA": "https://ted.europa.eu/fr/notice/811353-2026/html",
+     "GLE": "https://ted.europa.eu/ga/notice/811353-2026/html",
+     "HRV": "https://ted.europa.eu/hr/notice/811353-2026/html",
+     "ITA": "https://ted.europa.eu/it/notice/811353-2026/html",
+     "LAV": "https://ted.europa.eu/lv/notice/811353-2026/html",
+     "LIT": "https://ted.europa.eu/lt/notice/811353-2026/html",
+     "HUN": "https://ted.europa.eu/hu/notice/811353-2026/html",
+     "MLT": "https://ted.europa.eu/mt/notice/811353-2026/html",
+     "NLD": "https://ted.europa.eu/nl/notice/811353-2026/html",
+     "POL": "https://ted.europa.eu/pl/notice/811353-2026/html",
+     "POR": "https://ted.europa.eu/pt/notice/811353-2026/html",
+     "RON": "https://ted.europa.eu/ro/notice/811353-2026/html",
+     "SLK": "https://ted.europa.eu/sk/notice/811353-2026/html",
+     "SLV": "https://ted.europa.eu/sl/notice/811353-2026/html",
+     "FIN": "https://ted.europa.eu/fi/notice/811353-2026/html",
+     "SWE": "https://ted.europa.eu/sv/notice/811353-2026/html"
+    }
+   },
+   "notice-title": {
+    "hun": "Németország – IT-szolgáltatások: tanácsadás, szoftverfejlesztés, internet és támogatás – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "lav": "Vācija – IT pakalpojumi konsultēšana, programmatūras izstrāde, internets un atbalsts – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "swe": "Tyskland – IT-tjänster: konsultverksamhet, programvaruutveckling, Internet och stöd – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "gle": "An Ghearmáin – IT services: consulting, software development, Internet and support – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "ell": "Γερμανία – Υπηρεσίες τεχνολογίας των πληροφοριών: παροχή συμβουλών, ανάπτυξη λογισμικού, Διαδίκτυο και υποστήριξη – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "spa": "Alemania – Servicios TI: consultoría, desarrollo de software, Internet y apoyo – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "est": "Saksamaa – IT-teenused: nõuande-, tarkvaraarendus-, Interneti- ja tugiteenused – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "nld": "Duitsland – IT-diensten: adviezen, softwareontwikkeling, internet en ondersteuning – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "fin": "Saksa – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "pol": "Niemcy – Usługi informatyczne: konsultacyjne, opracowywania oprogramowania, internetowe i wsparcia – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "hrv": "Njemačka – Usluge informacijske tehnologije: savjetovanje, razvoj programske podrške, internet i podrška – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "ces": "Německo – Informační technologie: poradenství, vývoj programového vybavení, internet a podpora – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "dan": "Tyskland – It-tjenester: rådgivning, programmeludvikling, internet og support – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "ron": "Germania – Servicii IT: consultanţă, dezvoltare de software, internet şi asistenţă – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "por": "Alemanha – Serviços de TI: consultoria, desenvolvimento de software, Internet e apoio – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "slk": "Nemecko – Služby informačných technológií: konzultácie, vývoj softvéru, internet a podpora – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "fra": "Allemagne – Services de technologies de l'information, conseil, développement de logiciels, internet et appui – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "mlt": "Il-Ġermanja – Servizzi ta' IT: konsulenza, żvilupp ta' softwer, Internet u appoġġ – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "deu": "Deutschland – IT-Dienste: Beratung, Software-Entwicklung, Internet und Hilfestellung – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "lit": "Vokietija – IT paslaugos: konsultavimas, programinės įrangos kūrimas, internetas ir aptarnavimo paslaugos – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "ita": "Germania – Servizi informatici: consulenza, sviluppo di software, Internet e supporto – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "bul": "Гepмaния – ИТ услуги: консултации, разработване на софтуер, Интернет и поддръжка – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "slv": "Nemčija – Storitve informacijske tehnologije: svetovanje, razvoj programske opreme, internet in podpora – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA",
+    "eng": "Germany – IT services: consulting, software development, Internet and support – Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA"
+   },
+   "buyer-city": {
+    "mul": [
+     "Wiesbaden"
+    ]
+   },
+   "sme-lot": [
+    true
+   ],
+   "description-proc": {
+    "deu": "Die HA Hessen Agentur GmbH (im folgenden Auftraggeber genannt) sucht einen Dienstleister für die Implementierung, Betrieb und Weiterentwicklung eines Dokumenten-Management-Systems (DMS) inklusive erfolgreicher Integration in SAP S4/HANA sowie für die Übernahme von Customizing-Leistungen nach Bedarf über einen Zeitraum von vier Jahren."
+   }
+  },
+  {
+   "deadline-receipt-tender-date-lot": [
+    "2026-12-21+01:00"
+   ],
+   "notice-type": "cn-standard",
+   "publication-number": "811672-2026",
+   "estimated-value-cur-proc": "EUR",
+   "buyer-country": [
+    "DEU"
+   ],
+   "deadline-receipt-tender-time-lot": [
+    "12:00:00+01:00"
+   ],
+   "procedure-type": "open",
+   "classification-cpv": [
+    "72268000",
+    "72263000",
+    "72268000",
+    "72263000"
+   ],
+   "buyer-name": {
+    "deu": [
+     "Universitätsklinikum Frankfurt"
+    ]
+   },
+   "publication-date": "2026-11-23+01:00",
+   "estimated-value-proc": "160000.00",
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/811672-2026/xml"
+    },
+    "pdf": {
+     "BUL": "https://ted.europa.eu/bg/notice/811672-2026/pdf",
+     "SPA": "https://ted.europa.eu/es/notice/811672-2026/pdf",
+     "CES": "https://ted.europa.eu/cs/notice/811672-2026/pdf",
+     "DAN": "https://ted.europa.eu/da/notice/811672-2026/pdf",
+     "DEU": "https://ted.europa.eu/de/notice/811672-2026/pdf",
+     "EST": "https://ted.europa.eu/et/notice/811672-2026/pdf",
+     "ELL": "https://ted.europa.eu/el/notice/811672-2026/pdf",
+     "ENG": "https://ted.europa.eu/en/notice/811672-2026/pdf",
+     "FRA": "https://ted.europa.eu/fr/notice/811672-2026/pdf",
+     "GLE": "https://ted.europa.eu/ga/notice/811672-2026/pdf",
+     "HRV": "https://ted.europa.eu/hr/notice/811672-2026/pdf",
+     "ITA": "https://ted.europa.eu/it/notice/811672-2026/pdf",
+     "LAV": "https://ted.europa.eu/lv/notice/811672-2026/pdf",
+     "LIT": "https://ted.europa.eu/lt/notice/811672-2026/pdf",
+     "HUN": "https://ted.europa.eu/hu/notice/811672-2026/pdf",
+     "MLT": "https://ted.europa.eu/mt/notice/811672-2026/pdf",
+     "NLD": "https://ted.europa.eu/nl/notice/811672-2026/pdf",
+     "POL": "https://ted.europa.eu/pl/notice/811672-2026/pdf",
+     "POR": "https://ted.europa.eu/pt/notice/811672-2026/pdf",
+     "RON": "https://ted.europa.eu/ro/notice/811672-2026/pdf",
+     "SLK": "https://ted.europa.eu/sk/notice/811672-2026/pdf",
+     "SLV": "https://ted.europa.eu/sl/notice/811672-2026/pdf",
+     "FIN": "https://ted.europa.eu/fi/notice/811672-2026/pdf",
+     "SWE": "https://ted.europa.eu/sv/notice/811672-2026/pdf"
+    },
+    "pdfs": {
+     "DEU": "https://ted.europa.eu/de/notice/811672-2026/pdfs"
+    },
+    "html": {
+     "BUL": "https://ted.europa.eu/bg/notice/-/detail/811672-2026",
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/811672-2026",
+     "CES": "https://ted.europa.eu/cs/notice/-/detail/811672-2026",
+     "DAN": "https://ted.europa.eu/da/notice/-/detail/811672-2026",
+     "DEU": "https://ted.europa.eu/de/notice/-/detail/811672-2026",
+     "EST": "https://ted.europa.eu/et/notice/-/detail/811672-2026",
+     "ELL": "https://ted.europa.eu/el/notice/-/detail/811672-2026",
+     "ENG": "https://ted.europa.eu/en/notice/-/detail/811672-2026",
+     "FRA": "https://ted.europa.eu/fr/notice/-/detail/811672-2026",
+     "GLE": "https://ted.europa.eu/ga/notice/-/detail/811672-2026",
+     "HRV": "https://ted.europa.eu/hr/notice/-/detail/811672-2026",
+     "ITA": "https://ted.europa.eu/it/notice/-/detail/811672-2026",
+     "LAV": "https://ted.europa.eu/lv/notice/-/detail/811672-2026",
+     "LIT": "https://ted.europa.eu/lt/notice/-/detail/811672-2026",
+     "HUN": "https://ted.europa.eu/hu/notice/-/detail/811672-2026",
+     "MLT": "https://ted.europa.eu/mt/notice/-/detail/811672-2026",
+     "NLD": "https://ted.europa.eu/nl/notice/-/detail/811672-2026",
+     "POL": "https://ted.europa.eu/pl/notice/-/detail/811672-2026",
+     "POR": "https://ted.europa.eu/pt/notice/-/detail/811672-2026",
+     "RON": "https://ted.europa.eu/ro/notice/-/detail/811672-2026",
+     "SLK": "https://ted.europa.eu/sk/notice/-/detail/811672-2026",
+     "SLV": "https://ted.europa.eu/sl/notice/-/detail/811672-2026",
+     "FIN": "https://ted.europa.eu/fi/notice/-/detail/811672-2026",
+     "SWE": "https://ted.europa.eu/sv/notice/-/detail/811672-2026"
+    },
+    "htmlDirect": {
+     "BUL": "https://ted.europa.eu/bg/notice/811672-2026/html",
+     "SPA": "https://ted.europa.eu/es/notice/811672-2026/html",
+     "CES": "https://ted.europa.eu/cs/notice/811672-2026/html",
+     "DAN": "https://ted.europa.eu/da/notice/811672-2026/html",
+     "DEU": "https://ted.europa.eu/de/notice/811672-2026/html",
+     "EST": "https://ted.europa.eu/et/notice/811672-2026/html",
+     "ELL": "https://ted.europa.eu/el/notice/811672-2026/html",
+     "ENG": "https://ted.europa.eu/en/notice/811672-2026/html",
+     "FRA": "https://ted.europa.eu/fr/notice/811672-2026/html",
+     "GLE": "https://ted.europa.eu/ga/notice/811672-2026/html",
+     "HRV": "https://ted.europa.eu/hr/notice/811672-2026/html",
+     "ITA": "https://ted.europa.eu/it/notice/811672-2026/html",
+     "LAV": "https://ted.europa.eu/lv/notice/811672-2026/html",
+     "LIT": "https://ted.europa.eu/lt/notice/811672-2026/html",
+     "HUN": "https://ted.europa.eu/hu/notice/811672-2026/html",
+     "MLT": "https://ted.europa.eu/mt/notice/811672-2026/html",
+     "NLD": "https://ted.europa.eu/nl/notice/811672-2026/html",
+     "POL": "https://ted.europa.eu/pl/notice/811672-2026/html",
+     "POR": "https://ted.europa.eu/pt/notice/811672-2026/html",
+     "RON": "https://ted.europa.eu/ro/notice/811672-2026/html",
+     "SLK": "https://ted.europa.eu/sk/notice/811672-2026/html",
+     "SLV": "https://ted.europa.eu/sl/notice/811672-2026/html",
+     "FIN": "https://ted.europa.eu/fi/notice/811672-2026/html",
+     "SWE": "https://ted.europa.eu/sv/notice/811672-2026/html"
+    }
+   },
+   "notice-title": {
+    "hun": "Németország – Szoftverellátási szolgáltatások – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "lav": "Vācija – Programmatūras piegādes pakalpojumi – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "swe": "Tyskland – Tillhandahållande av programvara – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "gle": "An Ghearmáin – Software supply services – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "ell": "Γερμανία – Υπηρεσίες προμήθειας λογισμικού – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "spa": "Alemania – Servicios de suministro de software – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "est": "Saksamaa – Tarkvara tarnimisteenused – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "nld": "Duitsland – Leveren van software – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "fin": "Saksa – Ohjelmiston toimituspalvelut – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "pol": "Niemcy – Usługi dostawy oprogramowania – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "hrv": "Njemačka – Usluge dobave programske podrške – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "ces": "Německo – Dodávka programového vybavení – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "dan": "Tyskland – Levering af programmel – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "ron": "Germania – Servicii de furnizare de software – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "por": "Alemanha – Serviços de fornecimento de software – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "slk": "Nemecko – Dodávky softvéru – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "fra": "Allemagne – Services de fourniture de logiciels – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "mlt": "Il-Ġermanja – Servizzi tal-forniment tas-software – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "deu": "Deutschland – Bereitstellung von Software – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "lit": "Vokietija – Programinės įrangos tiekimo paslaugos – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "ita": "Germania – Servizi di fornitura di software – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "bul": "Гepмaния – Услуги по доставка на софтуерни продукти – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "slv": "Nemčija – Storitve oskrbe s programsko opremo – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud",
+    "eng": "Germany – Software supply services – Einführung einer integrierten Finanzplanung in der SAP Analytics Cloud"
+   },
+   "buyer-city": {
+    "mul": [
+     "Frankfurt am Main"
+    ]
+   },
+   "sme-lot": [
+    false
+   ],
+   "description-proc": {
+    "deu": "Die Universitätsmedizin Frankfurt (UMF) ist als Universitätsklinikum in den Bereichen Krankenversorgung, Forschung und Lehre tätig. Die Planung und Steuerung der damit verbundenen vielfältigen Leistungs-, Personal-, Investitions- und Finanzstrukturen erfordert eine integrierte Betrachtung verschiedener Planungsbereiche. Aus diesem Grund verfolgt das Dezernat 1 das Ziel eine integrierte Finanzplanung in der SAP Analytics Cloud einzuführen. Die Ausschreibung umfasst die Umsetzung der Finanzplanung."
+   }
+  },
+  {
+   "notice-type": "cn-standard",
+   "publication-number": "812582-2026",
+   "estimated-value-cur-proc": "EUR",
+   "buyer-country": [
+    "DEU"
+   ],
+   "procedure-type": "neg-w-call",
+   "classification-cpv": [
+    "45310000",
+    "31500000",
+    "31520000",
+    "45310000",
+    "31520000",
+    "45311000"
+   ],
+   "buyer-name": {
+    "eng": [
+     "European Central Bank"
+    ]
+   },
+   "publication-date": "2026-11-23+01:00",
+   "estimated-value-proc": "10000000",
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/812582-2026/xml"
+    },
+    "pdf": {
+     "BUL": "https://ted.europa.eu/bg/notice/812582-2026/pdf",
+     "SPA": "https://ted.europa.eu/es/notice/812582-2026/pdf",
+     "CES": "https://ted.europa.eu/cs/notice/812582-2026/pdf",
+     "DAN": "https://ted.europa.eu/da/notice/812582-2026/pdf",
+     "DEU": "https://ted.europa.eu/de/notice/812582-2026/pdf",
+     "EST": "https://ted.europa.eu/et/notice/812582-2026/pdf",
+     "ELL": "https://ted.europa.eu/el/notice/812582-2026/pdf",
+     "ENG": "https://ted.europa.eu/en/notice/812582-2026/pdf",
+     "FRA": "https://ted.europa.eu/fr/notice/812582-2026/pdf",
+     "GLE": "https://ted.europa.eu/ga/notice/812582-2026/pdf",
+     "HRV": "https://ted.europa.eu/hr/notice/812582-2026/pdf",
+     "ITA": "https://ted.europa.eu/it/notice/812582-2026/pdf",
+     "LAV": "https://ted.europa.eu/lv/notice/812582-2026/pdf",
+     "LIT": "https://ted.europa.eu/lt/notice/812582-2026/pdf",
+     "HUN": "https://ted.europa.eu/hu/notice/812582-2026/pdf",
+     "MLT": "https://ted.europa.eu/mt/notice/812582-2026/pdf",
+     "NLD": "https://ted.europa.eu/nl/notice/812582-2026/pdf",
+     "POL": "https://ted.europa.eu/pl/notice/812582-2026/pdf",
+     "POR": "https://ted.europa.eu/pt/notice/812582-2026/pdf",
+     "RON": "https://ted.europa.eu/ro/notice/812582-2026/pdf",
+     "SLK": "https://ted.europa.eu/sk/notice/812582-2026/pdf",
+     "SLV": "https://ted.europa.eu/sl/notice/812582-2026/pdf",
+     "FIN": "https://ted.europa.eu/fi/notice/812582-2026/pdf",
+     "SWE": "https://ted.europa.eu/sv/notice/812582-2026/pdf"
+    },
+    "pdfs": {
+     "ENG": "https://ted.europa.eu/en/notice/812582-2026/pdfs"
+    },
+    "html": {
+     "BUL": "https://ted.europa.eu/bg/notice/-/detail/812582-2026",
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/812582-2026",
+     "CES": "https://ted.europa.eu/cs/notice/-/detail/812582-2026",
+     "DAN": "https://ted.europa.eu/da/notice/-/detail/812582-2026",
+     "DEU": "https://ted.europa.eu/de/notice/-/detail/812582-2026",
+     "EST": "https://ted.europa.eu/et/notice/-/detail/812582-2026",
+     "ELL": "https://ted.europa.eu/el/notice/-/detail/812582-2026",
+     "ENG": "https://ted.europa.eu/en/notice/-/detail/812582-2026",
+     "FRA": "https://ted.europa.eu/fr/notice/-/detail/812582-2026",
+     "GLE": "https://ted.europa.eu/ga/notice/-/detail/812582-2026",
+     "HRV": "https://ted.europa.eu/hr/notice/-/detail/812582-2026",
+     "ITA": "https://ted.europa.eu/it/notice/-/detail/812582-2026",
+     "LAV": "https://ted.europa.eu/lv/notice/-/detail/812582-2026",
+     "LIT": "https://ted.europa.eu/lt/notice/-/detail/812582-2026",
+     "HUN": "https://ted.europa.eu/hu/notice/-/detail/812582-2026",
+     "MLT": "https://ted.europa.eu/mt/notice/-/detail/812582-2026",
+     "NLD": "https://ted.europa.eu/nl/notice/-/detail/812582-2026",
+     "POL": "https://ted.europa.eu/pl/notice/-/detail/812582-2026",
+     "POR": "https://ted.europa.eu/pt/notice/-/detail/812582-2026",
+     "RON": "https://ted.europa.eu/ro/notice/-/detail/812582-2026",
+     "SLK": "https://ted.europa.eu/sk/notice/-/detail/812582-2026",
+     "SLV": "https://ted.europa.eu/sl/notice/-/detail/812582-2026",
+     "FIN": "https://ted.europa.eu/fi/notice/-/detail/812582-2026",
+     "SWE": "https://ted.europa.eu/sv/notice/-/detail/812582-2026"
+    },
+    "htmlDirect": {
+     "BUL": "https://ted.europa.eu/bg/notice/812582-2026/html",
+     "SPA": "https://ted.europa.eu/es/notice/812582-2026/html",
+     "CES": "https://ted.europa.eu/cs/notice/812582-2026/html",
+     "DAN": "https://ted.europa.eu/da/notice/812582-2026/html",
+     "DEU": "https://ted.europa.eu/de/notice/812582-2026/html",
+     "EST": "https://ted.europa.eu/et/notice/812582-2026/html",
+     "ELL": "https://ted.europa.eu/el/notice/812582-2026/html",
+     "ENG": "https://ted.europa.eu/en/notice/812582-2026/html",
+     "FRA": "https://ted.europa.eu/fr/notice/812582-2026/html",
+     "GLE": "https://ted.europa.eu/ga/notice/812582-2026/html",
+     "HRV": "https://ted.europa.eu/hr/notice/812582-2026/html",
+     "ITA": "https://ted.europa.eu/it/notice/812582-2026/html",
+     "LAV": "https://ted.europa.eu/lv/notice/812582-2026/html",
+     "LIT": "https://ted.europa.eu/lt/notice/812582-2026/html",
+     "HUN": "https://ted.europa.eu/hu/notice/812582-2026/html",
+     "MLT": "https://ted.europa.eu/mt/notice/812582-2026/html",
+     "NLD": "https://ted.europa.eu/nl/notice/812582-2026/html",
+     "POL": "https://ted.europa.eu/pl/notice/812582-2026/html",
+     "POR": "https://ted.europa.eu/pt/notice/812582-2026/html",
+     "RON": "https://ted.europa.eu/ro/notice/812582-2026/html",
+     "SLK": "https://ted.europa.eu/sk/notice/812582-2026/html",
+     "SLV": "https://ted.europa.eu/sl/notice/812582-2026/html",
+     "FIN": "https://ted.europa.eu/fi/notice/812582-2026/html",
+     "SWE": "https://ted.europa.eu/sv/notice/812582-2026/html"
+    }
+   },
+   "notice-title": {
+    "hun": "Németország – Villamos szerelési munka – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "lav": "Vācija – Elektrības vadu instalācijas darbi – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "swe": "Tyskland – Installation av elektriska ledningar och armatur – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "gle": "An Ghearmáin – Electrical installation work – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "ell": "Γερμανία – Εργασίες ηλεκτρολογικών εγκαταστάσεων – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "spa": "Alemania – Trabajos de instalación eléctrica – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "est": "Saksamaa – Elektripaigaldustööd – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "nld": "Duitsland – Aanleg van elektriciteit – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "fin": "Saksa – Sähköjohtojen asennus ja muut sähköasennustyöt – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "pol": "Niemcy – Roboty instalacyjne elektryczne – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "hrv": "Njemačka – Elektroinstalacijski radovi – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "ces": "Německo – Elektroinstalační práce – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "dan": "Tyskland – Udførelse af elektriske installationer – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "ron": "Germania – Lucrări de instalaţii electrice – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "por": "Alemanha – Obras de instalação eléctrica – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "slk": "Nemecko – Elektroinštalačné práce – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "fra": "Allemagne – Travaux d'équipement électrique – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "mlt": "Il-Ġermanja – Xogħol ta’ l-istallazzjoni ta’ l-elettriku – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "deu": "Deutschland – Installation von elektrischen Leitungen – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "lit": "Vokietija – Elektros instaliacijos montavimo darbai – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "ita": "Germania – Lavori di installazione di cablaggi – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "bul": "Гepмaния – Строителни и монтажни работи на електрически инсталации – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "slv": "Nemčija – Elektroinštalacijska dela – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM",
+    "eng": "Germany – Electrical installation work – PRO-2879502764 - D4450 – LED Lighting Installation Works - DA-PRE-CPM"
+   },
+   "buyer-city": {
+    "mul": [
+     "Frankfurt am Main"
+    ]
+   },
+   "description-proc": {
+    "eng": "PRO-2879502764 - D4450 – LED Lighting Installation Works including Supply, Integration, Commissioning and Documentation - FWA Construction works"
+   }
+  },
+  {
+   "notice-type": "cn-standard",
+   "procedure-type": "neg-w-call",
+   "publication-number": "813785-2026",
+   "classification-cpv": [
+    "48450000",
+    "72268000",
+    "72267100",
+    "48450000",
+    "72268000",
+    "72267100"
+   ],
+   "buyer-name": {
+    "deu": [
+     "Stadtwerke München GmbH"
+    ]
+   },
+   "publication-date": "2026-11-23+01:00",
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/813785-2026/xml"
+    },
+    "pdf": {
+     "BUL": "https://ted.europa.eu/bg/notice/813785-2026/pdf",
+     "SPA": "https://ted.europa.eu/es/notice/813785-2026/pdf",
+     "CES": "https://ted.europa.eu/cs/notice/813785-2026/pdf",
+     "DAN": "https://ted.europa.eu/da/notice/813785-2026/pdf",
+     "DEU": "https://ted.europa.eu/de/notice/813785-2026/pdf",
+     "EST": "https://ted.europa.eu/et/notice/813785-2026/pdf",
+     "ELL": "https://ted.europa.eu/el/notice/813785-2026/pdf",
+     "ENG": "https://ted.europa.eu/en/notice/813785-2026/pdf",
+     "FRA": "https://ted.europa.eu/fr/notice/813785-2026/pdf",
+     "GLE": "https://ted.europa.eu/ga/notice/813785-2026/pdf",
+     "HRV": "https://ted.europa.eu/hr/notice/813785-2026/pdf",
+     "ITA": "https://ted.europa.eu/it/notice/813785-2026/pdf",
+     "LAV": "https://ted.europa.eu/lv/notice/813785-2026/pdf",
+     "LIT": "https://ted.europa.eu/lt/notice/813785-2026/pdf",
+     "HUN": "https://ted.europa.eu/hu/notice/813785-2026/pdf",
+     "MLT": "https://ted.europa.eu/mt/notice/813785-2026/pdf",
+     "NLD": "https://ted.europa.eu/nl/notice/813785-2026/pdf",
+     "POL": "https://ted.europa.eu/pl/notice/813785-2026/pdf",
+     "POR": "https://ted.europa.eu/pt/notice/813785-2026/pdf",
+     "RON": "https://ted.europa.eu/ro/notice/813785-2026/pdf",
+     "SLK": "https://ted.europa.eu/sk/notice/813785-2026/pdf",
+     "SLV": "https://ted.europa.eu/sl/notice/813785-2026/pdf",
+     "FIN": "https://ted.europa.eu/fi/notice/813785-2026/pdf",
+     "SWE": "https://ted.europa.eu/sv/notice/813785-2026/pdf"
+    },
+    "pdfs": {
+     "DEU": "https://ted.europa.eu/de/notice/813785-2026/pdfs"
+    },
+    "html": {
+     "BUL": "https://ted.europa.eu/bg/notice/-/detail/813785-2026",
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/813785-2026",
+     "CES": "https://ted.europa.eu/cs/notice/-/detail/813785-2026",
+     "DAN": "https://ted.europa.eu/da/notice/-/detail/813785-2026",
+     "DEU": "https://ted.europa.eu/de/notice/-/detail/813785-2026",
+     "EST": "https://ted.europa.eu/et/notice/-/detail/813785-2026",
+     "ELL": "https://ted.europa.eu/el/notice/-/detail/813785-2026",
+     "ENG": "https://ted.europa.eu/en/notice/-/detail/813785-2026",
+     "FRA": "https://ted.europa.eu/fr/notice/-/detail/813785-2026",
+     "GLE": "https://ted.europa.eu/ga/notice/-/detail/813785-2026",
+     "HRV": "https://ted.europa.eu/hr/notice/-/detail/813785-2026",
+     "ITA": "https://ted.europa.eu/it/notice/-/detail/813785-2026",
+     "LAV": "https://ted.europa.eu/lv/notice/-/detail/813785-2026",
+     "LIT": "https://ted.europa.eu/lt/notice/-/detail/813785-2026",
+     "HUN": "https://ted.europa.eu/hu/notice/-/detail/813785-2026",
+     "MLT": "https://ted.europa.eu/mt/notice/-/detail/813785-2026",
+     "NLD": "https://ted.europa.eu/nl/notice/-/detail/813785-2026",
+     "POL": "https://ted.europa.eu/pl/notice/-/detail/813785-2026",
+     "POR": "https://ted.europa.eu/pt/notice/-/detail/813785-2026",
+     "RON": "https://ted.europa.eu/ro/notice/-/detail/813785-2026",
+     "SLK": "https://ted.europa.eu/sk/notice/-/detail/813785-2026",
+     "SLV": "https://ted.europa.eu/sl/notice/-/detail/813785-2026",
+     "FIN": "https://ted.europa.eu/fi/notice/-/detail/813785-2026",
+     "SWE": "https://ted.europa.eu/sv/notice/-/detail/813785-2026"
+    },
+    "htmlDirect": {
+     "BUL": "https://ted.europa.eu/bg/notice/813785-2026/html",
+     "SPA": "https://ted.europa.eu/es/notice/813785-2026/html",
+     "CES": "https://ted.europa.eu/cs/notice/813785-2026/html",
+     "DAN": "https://ted.europa.eu/da/notice/813785-2026/html",
+     "DEU": "https://ted.europa.eu/de/notice/813785-2026/html",
+     "EST": "https://ted.europa.eu/et/notice/813785-2026/html",
+     "ELL": "https://ted.europa.eu/el/notice/813785-2026/html",
+     "ENG": "https://ted.europa.eu/en/notice/813785-2026/html",
+     "FRA": "https://ted.europa.eu/fr/notice/813785-2026/html",
+     "GLE": "https://ted.europa.eu/ga/notice/813785-2026/html",
+     "HRV": "https://ted.europa.eu/hr/notice/813785-2026/html",
+     "ITA": "https://ted.europa.eu/it/notice/813785-2026/html",
+     "LAV": "https://ted.europa.eu/lv/notice/813785-2026/html",
+     "LIT": "https://ted.europa.eu/lt/notice/813785-2026/html",
+     "HUN": "https://ted.europa.eu/hu/notice/813785-2026/html",
+     "MLT": "https://ted.europa.eu/mt/notice/813785-2026/html",
+     "NLD": "https://ted.europa.eu/nl/notice/813785-2026/html",
+     "POL": "https://ted.europa.eu/pl/notice/813785-2026/html",
+     "POR": "https://ted.europa.eu/pt/notice/813785-2026/html",
+     "RON": "https://ted.europa.eu/ro/notice/813785-2026/html",
+     "SLK": "https://ted.europa.eu/sk/notice/813785-2026/html",
+     "SLV": "https://ted.europa.eu/sl/notice/813785-2026/html",
+     "FIN": "https://ted.europa.eu/fi/notice/813785-2026/html",
+     "SWE": "https://ted.europa.eu/sv/notice/813785-2026/html"
+    }
+   },
+   "buyer-country": [
+    "DEU"
+   ],
+   "notice-title": {
+    "hun": "Németország – Időelszámoló vagy humánerőforrás-szoftvercsomag – SV-FFI-260923-002, Horizon",
+    "lav": "Vācija – Laika uzskaites vai darbaspēka programmatūras pakotne – SV-FFI-260923-002, Horizon",
+    "swe": "Tyskland – Programvara för tidsredovisning eller personal – SV-FFI-260923-002, Horizon",
+    "gle": "An Ghearmáin – Time accounting or human resources software package – SV-FFI-260923-002, Horizon",
+    "ell": "Γερμανία – Πακέτα λογισμικού παρακολούθησης χρόνου εργασίας ή ανθρώπινων πόρων – SV-FFI-260923-002, Horizon",
+    "spa": "Alemania – Paquetes de software de contabilización del tiempo o recursos humanos – SV-FFI-260923-002, Horizon",
+    "est": "Saksamaa – Tööajaarvestus- või personalitarkvarapakett – SV-FFI-260923-002, Horizon",
+    "nld": "Duitsland – Software voor tijdregistratie of human reousrces – SV-FFI-260923-002, Horizon",
+    "fin": "Saksa – Ajanseuranta- tai henkilöstöhallinto-ohjelmatuotteet – SV-FFI-260923-002, Horizon",
+    "pol": "Niemcy – Pakiety oprogramowania do rozliczania czasu lub zarządzania zasobami ludzkimi – SV-FFI-260923-002, Horizon",
+    "hrv": "Njemačka – Programski paket za obračun vremena ili za ljudske resurse – SV-FFI-260923-002, Horizon",
+    "ces": "Německo – Balík programů pro měření a zúčtování pracovní doby a lidských zdrojů – SV-FFI-260923-002, Horizon",
+    "dan": "Tyskland – Programpakke til tidsregnskab eller personalestyring – SV-FFI-260923-002, Horizon",
+    "ron": "Germania – Pachete software de contabilizare a timpului sau pentru resurse umane – SV-FFI-260923-002, Horizon",
+    "por": "Alemanha – Pacote de software para contabilização do tempo de trabalho ou recursos humanos – SV-FFI-260923-002, Horizon",
+    "slk": "Nemecko – Softvérový balík pre časové účtovníctvo a ľudské zdroje – SV-FFI-260923-002, Horizon",
+    "fra": "Allemagne – Logiciels de gestion des temps de travail et des ressources humaines – SV-FFI-260923-002, Horizon",
+    "mlt": "Il-Ġermanja – Pakketti tas-softwer għall-kontabbiltà tal-ħinijiet tax-xogħol u r-riżorsi umani – SV-FFI-260923-002, Horizon",
+    "deu": "Deutschland – Softwarepaket für Zeiterfassung und Personalverwaltung – SV-FFI-260923-002, Horizon",
+    "lit": "Vokietija – Laiko apskaitos arba žmogiškųjų išteklių valdymo programinės įrangos paketai – SV-FFI-260923-002, Horizon",
+    "ita": "Germania – Pacchetti software di contabilizzazione del tempo o per le risorse umane – SV-FFI-260923-002, Horizon",
+    "bul": "Гepмaния – Софтуерни пакети за управление на работното време и човешките ресурси – SV-FFI-260923-002, Horizon",
+    "slv": "Nemčija – Programski paket za obračunavanje časa ali človeške vire – SV-FFI-260923-002, Horizon",
+    "eng": "Germany – Time accounting or human resources software package – SV-FFI-260923-002, Horizon"
+   },
+   "buyer-city": {
+    "mul": [
+     "München"
+    ]
+   },
+   "sme-lot": [
+    true
+   ],
+   "description-proc": {
+    "deu": "Beschaffung einer Softwarelösung für den Bereich Personal"
+   }
+  },
+  {
+   "notice-type": "cn-standard",
+   "publication-number": "815209-2026",
+   "estimated-value-cur-proc": "EUR",
+   "buyer-country": [
+    "DEU"
+   ],
+   "procedure-type": "neg-w-call",
+   "classification-cpv": [
+    "72000000",
+    "72000000"
+   ],
+   "buyer-name": {
+    "deu": [
+     "Die Autobahn GmbH des Bundes"
+    ]
+   },
+   "publication-date": "2026-11-24+01:00",
+   "estimated-value-proc": "8325302.74",
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/815209-2026/xml"
+    },
+    "pdf": {
+     "BUL": "https://ted.europa.eu/bg/notice/815209-2026/pdf",
+     "SPA": "https://ted.europa.eu/es/notice/815209-2026/pdf",
+     "CES": "https://ted.europa.eu/cs/notice/815209-2026/pdf",
+     "DAN": "https://ted.europa.eu/da/notice/815209-2026/pdf",
+     "DEU": "https://ted.europa.eu/de/notice/815209-2026/pdf",
+     "EST": "https://ted.europa.eu/et/notice/815209-2026/pdf",
+     "ELL": "https://ted.europa.eu/el/notice/815209-2026/pdf",
+     "ENG": "https://ted.europa.eu/en/notice/815209-2026/pdf",
+     "FRA": "https://ted.europa.eu/fr/notice/815209-2026/pdf",
+     "GLE": "https://ted.europa.eu/ga/notice/815209-2026/pdf",
+     "HRV": "https://ted.europa.eu/hr/notice/815209-2026/pdf",
+     "ITA": "https://ted.europa.eu/it/notice/815209-2026/pdf",
+     "LAV": "https://ted.europa.eu/lv/notice/815209-2026/pdf",
+     "LIT": "https://ted.europa.eu/lt/notice/815209-2026/pdf",
+     "HUN": "https://ted.europa.eu/hu/notice/815209-2026/pdf",
+     "MLT": "https://ted.europa.eu/mt/notice/815209-2026/pdf",
+     "NLD": "https://ted.europa.eu/nl/notice/815209-2026/pdf",
+     "POL": "https://ted.europa.eu/pl/notice/815209-2026/pdf",
+     "POR": "https://ted.europa.eu/pt/notice/815209-2026/pdf",
+     "RON": "https://ted.europa.eu/ro/notice/815209-2026/pdf",
+     "SLK": "https://ted.europa.eu/sk/notice/815209-2026/pdf",
+     "SLV": "https://ted.europa.eu/sl/notice/815209-2026/pdf",
+     "FIN": "https://ted.europa.eu/fi/notice/815209-2026/pdf",
+     "SWE": "https://ted.europa.eu/sv/notice/815209-2026/pdf"
+    },
+    "pdfs": {
+     "DEU": "https://ted.europa.eu/de/notice/815209-2026/pdfs"
+    },
+    "html": {
+     "BUL": "https://ted.europa.eu/bg/notice/-/detail/815209-2026",
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/815209-2026",
+     "CES": "https://ted.europa.eu/cs/notice/-/detail/815209-2026",
+     "DAN": "https://ted.europa.eu/da/notice/-/detail/815209-2026",
+     "DEU": "https://ted.europa.eu/de/notice/-/detail/815209-2026",
+     "EST": "https://ted.europa.eu/et/notice/-/detail/815209-2026",
+     "ELL": "https://ted.europa.eu/el/notice/-/detail/815209-2026",
+     "ENG": "https://ted.europa.eu/en/notice/-/detail/815209-2026",
+     "FRA": "https://ted.europa.eu/fr/notice/-/detail/815209-2026",
+     "GLE": "https://ted.europa.eu/ga/notice/-/detail/815209-2026",
+     "HRV": "https://ted.europa.eu/hr/notice/-/detail/815209-2026",
+     "ITA": "https://ted.europa.eu/it/notice/-/detail/815209-2026",
+     "LAV": "https://ted.europa.eu/lv/notice/-/detail/815209-2026",
+     "LIT": "https://ted.europa.eu/lt/notice/-/detail/815209-2026",
+     "HUN": "https://ted.europa.eu/hu/notice/-/detail/815209-2026",
+     "MLT": "https://ted.europa.eu/mt/notice/-/detail/815209-2026",
+     "NLD": "https://ted.europa.eu/nl/notice/-/detail/815209-2026",
+     "POL": "https://ted.europa.eu/pl/notice/-/detail/815209-2026",
+     "POR": "https://ted.europa.eu/pt/notice/-/detail/815209-2026",
+     "RON": "https://ted.europa.eu/ro/notice/-/detail/815209-2026",
+     "SLK": "https://ted.europa.eu/sk/notice/-/detail/815209-2026",
+     "SLV": "https://ted.europa.eu/sl/notice/-/detail/815209-2026",
+     "FIN": "https://ted.europa.eu/fi/notice/-/detail/815209-2026",
+     "SWE": "https://ted.europa.eu/sv/notice/-/detail/815209-2026"
+    },
+    "htmlDirect": {
+     "BUL": "https://ted.europa.eu/bg/notice/815209-2026/html",
+     "SPA": "https://ted.europa.eu/es/notice/815209-2026/html",
+     "CES": "https://ted.europa.eu/cs/notice/815209-2026/html",
+     "DAN": "https://ted.europa.eu/da/notice/815209-2026/html",
+     "DEU": "https://ted.europa.eu/de/notice/815209-2026/html",
+     "EST": "https://ted.europa.eu/et/notice/815209-2026/html",
+     "ELL": "https://ted.europa.eu/el/notice/815209-2026/html",
+     "ENG": "https://ted.europa.eu/en/notice/815209-2026/html",
+     "FRA": "https://ted.europa.eu/fr/notice/815209-2026/html",
+     "GLE": "https://ted.europa.eu/ga/notice/815209-2026/html",
+     "HRV": "https://ted.europa.eu/hr/notice/815209-2026/html",
+     "ITA": "https://ted.europa.eu/it/notice/815209-2026/html",
+     "LAV": "https://ted.europa.eu/lv/notice/815209-2026/html",
+     "LIT": "https://ted.europa.eu/lt/notice/815209-2026/html",
+     "HUN": "https://ted.europa.eu/hu/notice/815209-2026/html",
+     "MLT": "https://ted.europa.eu/mt/notice/815209-2026/html",
+     "NLD": "https://ted.europa.eu/nl/notice/815209-2026/html",
+     "POL": "https://ted.europa.eu/pl/notice/815209-2026/html",
+     "POR": "https://ted.europa.eu/pt/notice/815209-2026/html",
+     "RON": "https://ted.europa.eu/ro/notice/815209-2026/html",
+     "SLK": "https://ted.europa.eu/sk/notice/815209-2026/html",
+     "SLV": "https://ted.europa.eu/sl/notice/815209-2026/html",
+     "FIN": "https://ted.europa.eu/fi/notice/815209-2026/html",
+     "SWE": "https://ted.europa.eu/sv/notice/815209-2026/html"
+    }
+   },
+   "notice-title": {
+    "hun": "Németország – IT-szolgáltatások: tanácsadás, szoftverfejlesztés, internet és támogatás – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "lav": "Vācija – IT pakalpojumi konsultēšana, programmatūras izstrāde, internets un atbalsts – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "swe": "Tyskland – IT-tjänster: konsultverksamhet, programvaruutveckling, Internet och stöd – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "gle": "An Ghearmáin – IT services: consulting, software development, Internet and support – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "ell": "Γερμανία – Υπηρεσίες τεχνολογίας των πληροφοριών: παροχή συμβουλών, ανάπτυξη λογισμικού, Διαδίκτυο και υποστήριξη – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "spa": "Alemania – Servicios TI: consultoría, desarrollo de software, Internet y apoyo – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "est": "Saksamaa – IT-teenused: nõuande-, tarkvaraarendus-, Interneti- ja tugiteenused – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "nld": "Duitsland – IT-diensten: adviezen, softwareontwikkeling, internet en ondersteuning – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "fin": "Saksa – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "pol": "Niemcy – Usługi informatyczne: konsultacyjne, opracowywania oprogramowania, internetowe i wsparcia – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "hrv": "Njemačka – Usluge informacijske tehnologije: savjetovanje, razvoj programske podrške, internet i podrška – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "ces": "Německo – Informační technologie: poradenství, vývoj programového vybavení, internet a podpora – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "dan": "Tyskland – It-tjenester: rådgivning, programmeludvikling, internet og support – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "ron": "Germania – Servicii IT: consultanţă, dezvoltare de software, internet şi asistenţă – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "por": "Alemanha – Serviços de TI: consultoria, desenvolvimento de software, Internet e apoio – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "slk": "Nemecko – Služby informačných technológií: konzultácie, vývoj softvéru, internet a podpora – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "fra": "Allemagne – Services de technologies de l'information, conseil, développement de logiciels, internet et appui – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "mlt": "Il-Ġermanja – Servizzi ta' IT: konsulenza, żvilupp ta' softwer, Internet u appoġġ – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "deu": "Deutschland – IT-Dienste: Beratung, Software-Entwicklung, Internet und Hilfestellung – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "lit": "Vokietija – IT paslaugos: konsultavimas, programinės įrangos kūrimas, internetas ir aptarnavimo paslaugos – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "ita": "Germania – Servizi informatici: consulenza, sviluppo di software, Internet e supporto – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "bul": "Гepмaния – ИТ услуги: консултации, разработване на софтуер, Интернет и поддръжка – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "slv": "Nemčija – Storitve informacijske tehnologije: svetovanje, razvoj programske opreme, internet in podpora – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central",
+    "eng": "Germany – IT services: consulting, software development, Internet and support – Unterstützungs- und Implementierungsleistungen zur Einführung von Employee Central"
+   },
+   "buyer-city": {
+    "mul": [
+     "Berlin"
+    ]
+   },
+   "sme-lot": [
+    true
+   ],
+   "description-proc": {
+    "deu": "Unterstützungs- und Implementierungsleistungen zur Einführung von SAP SF Employee Central"
+   }
+  },
+  {
+   "notice-type": "cn-standard",
+   "procedure-type": "neg-w-call",
+   "publication-number": "815625-2026",
+   "classification-cpv": [
+    "72000000",
+    "72250000",
+    "72000000",
+    "72250000"
+   ],
+   "buyer-name": {
+    "deu": [
+     "Stadtwerke Bochum Holding GmbH"
+    ]
+   },
+   "publication-date": "2026-11-24+01:00",
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/815625-2026/xml"
+    },
+    "pdf": {
+     "BUL": "https://ted.europa.eu/bg/notice/815625-2026/pdf",
+     "SPA": "https://ted.europa.eu/es/notice/815625-2026/pdf",
+     "CES": "https://ted.europa.eu/cs/notice/815625-2026/pdf",
+     "DAN": "https://ted.europa.eu/da/notice/815625-2026/pdf",
+     "DEU": "https://ted.europa.eu/de/notice/815625-2026/pdf",
+     "EST": "https://ted.europa.eu/et/notice/815625-2026/pdf",
+     "ELL": "https://ted.europa.eu/el/notice/815625-2026/pdf",
+     "ENG": "https://ted.europa.eu/en/notice/815625-2026/pdf",
+     "FRA": "https://ted.europa.eu/fr/notice/815625-2026/pdf",
+     "GLE": "https://ted.europa.eu/ga/notice/815625-2026/pdf",
+     "HRV": "https://ted.europa.eu/hr/notice/815625-2026/pdf",
+     "ITA": "https://ted.europa.eu/it/notice/815625-2026/pdf",
+     "LAV": "https://ted.europa.eu/lv/notice/815625-2026/pdf",
+     "LIT": "https://ted.europa.eu/lt/notice/815625-2026/pdf",
+     "HUN": "https://ted.europa.eu/hu/notice/815625-2026/pdf",
+     "MLT": "https://ted.europa.eu/mt/notice/815625-2026/pdf",
+     "NLD": "https://ted.europa.eu/nl/notice/815625-2026/pdf",
+     "POL": "https://ted.europa.eu/pl/notice/815625-2026/pdf",
+     "POR": "https://ted.europa.eu/pt/notice/815625-2026/pdf",
+     "RON": "https://ted.europa.eu/ro/notice/815625-2026/pdf",
+     "SLK": "https://ted.europa.eu/sk/notice/815625-2026/pdf",
+     "SLV": "https://ted.europa.eu/sl/notice/815625-2026/pdf",
+     "FIN": "https://ted.europa.eu/fi/notice/815625-2026/pdf",
+     "SWE": "https://ted.europa.eu/sv/notice/815625-2026/pdf"
+    },
+    "pdfs": {
+     "DEU": "https://ted.europa.eu/de/notice/815625-2026/pdfs"
+    },
+    "html": {
+     "BUL": "https://ted.europa.eu/bg/notice/-/detail/815625-2026",
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/815625-2026",
+     "CES": "https://ted.europa.eu/cs/notice/-/detail/815625-2026",
+     "DAN": "https://ted.europa.eu/da/notice/-/detail/815625-2026",
+     "DEU": "https://ted.europa.eu/de/notice/-/detail/815625-2026",
+     "EST": "https://ted.europa.eu/et/notice/-/detail/815625-2026",
+     "ELL": "https://ted.europa.eu/el/notice/-/detail/815625-2026",
+     "ENG": "https://ted.europa.eu/en/notice/-/detail/815625-2026",
+     "FRA": "https://ted.europa.eu/fr/notice/-/detail/815625-2026",
+     "GLE": "https://ted.europa.eu/ga/notice/-/detail/815625-2026",
+     "HRV": "https://ted.europa.eu/hr/notice/-/detail/815625-2026",
+     "ITA": "https://ted.europa.eu/it/notice/-/detail/815625-2026",
+     "LAV": "https://ted.europa.eu/lv/notice/-/detail/815625-2026",
+     "LIT": "https://ted.europa.eu/lt/notice/-/detail/815625-2026",
+     "HUN": "https://ted.europa.eu/hu/notice/-/detail/815625-2026",
+     "MLT": "https://ted.europa.eu/mt/notice/-/detail/815625-2026",
+     "NLD": "https://ted.europa.eu/nl/notice/-/detail/815625-2026",
+     "POL": "https://ted.europa.eu/pl/notice/-/detail/815625-2026",
+     "POR": "https://ted.europa.eu/pt/notice/-/detail/815625-2026",
+     "RON": "https://ted.europa.eu/ro/notice/-/detail/815625-2026",
+     "SLK": "https://ted.europa.eu/sk/notice/-/detail/815625-2026",
+     "SLV": "https://ted.europa.eu/sl/notice/-/detail/815625-2026",
+     "FIN": "https://ted.europa.eu/fi/notice/-/detail/815625-2026",
+     "SWE": "https://ted.europa.eu/sv/notice/-/detail/815625-2026"
+    },
+    "htmlDirect": {
+     "BUL": "https://ted.europa.eu/bg/notice/815625-2026/html",
+     "SPA": "https://ted.europa.eu/es/notice/815625-2026/html",
+     "CES": "https://ted.europa.eu/cs/notice/815625-2026/html",
+     "DAN": "https://ted.europa.eu/da/notice/815625-2026/html",
+     "DEU": "https://ted.europa.eu/de/notice/815625-2026/html",
+     "EST": "https://ted.europa.eu/et/notice/815625-2026/html",
+     "ELL": "https://ted.europa.eu/el/notice/815625-2026/html",
+     "ENG": "https://ted.europa.eu/en/notice/815625-2026/html",
+     "FRA": "https://ted.europa.eu/fr/notice/815625-2026/html",
+     "GLE": "https://ted.europa.eu/ga/notice/815625-2026/html",
+     "HRV": "https://ted.europa.eu/hr/notice/815625-2026/html",
+     "ITA": "https://ted.europa.eu/it/notice/815625-2026/html",
+     "LAV": "https://ted.europa.eu/lv/notice/815625-2026/html",
+     "LIT": "https://ted.europa.eu/lt/notice/815625-2026/html",
+     "HUN": "https://ted.europa.eu/hu/notice/815625-2026/html",
+     "MLT": "https://ted.europa.eu/mt/notice/815625-2026/html",
+     "NLD": "https://ted.europa.eu/nl/notice/815625-2026/html",
+     "POL": "https://ted.europa.eu/pl/notice/815625-2026/html",
+     "POR": "https://ted.europa.eu/pt/notice/815625-2026/html",
+     "RON": "https://ted.europa.eu/ro/notice/815625-2026/html",
+     "SLK": "https://ted.europa.eu/sk/notice/815625-2026/html",
+     "SLV": "https://ted.europa.eu/sl/notice/815625-2026/html",
+     "FIN": "https://ted.europa.eu/fi/notice/815625-2026/html",
+     "SWE": "https://ted.europa.eu/sv/notice/815625-2026/html"
+    }
+   },
+   "buyer-country": [
+    "DEU"
+   ],
+   "notice-title": {
+    "hun": "Németország – IT-szolgáltatások: tanácsadás, szoftverfejlesztés, internet és támogatás – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "lav": "Vācija – IT pakalpojumi konsultēšana, programmatūras izstrāde, internets un atbalsts – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "swe": "Tyskland – IT-tjänster: konsultverksamhet, programvaruutveckling, Internet och stöd – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "gle": "An Ghearmáin – IT services: consulting, software development, Internet and support – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "ell": "Γερμανία – Υπηρεσίες τεχνολογίας των πληροφοριών: παροχή συμβουλών, ανάπτυξη λογισμικού, Διαδίκτυο και υποστήριξη – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "spa": "Alemania – Servicios TI: consultoría, desarrollo de software, Internet y apoyo – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "est": "Saksamaa – IT-teenused: nõuande-, tarkvaraarendus-, Interneti- ja tugiteenused – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "nld": "Duitsland – IT-diensten: adviezen, softwareontwikkeling, internet en ondersteuning – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "fin": "Saksa – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "pol": "Niemcy – Usługi informatyczne: konsultacyjne, opracowywania oprogramowania, internetowe i wsparcia – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "hrv": "Njemačka – Usluge informacijske tehnologije: savjetovanje, razvoj programske podrške, internet i podrška – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "ces": "Německo – Informační technologie: poradenství, vývoj programového vybavení, internet a podpora – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "dan": "Tyskland – It-tjenester: rådgivning, programmeludvikling, internet og support – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "ron": "Germania – Servicii IT: consultanţă, dezvoltare de software, internet şi asistenţă – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "por": "Alemanha – Serviços de TI: consultoria, desenvolvimento de software, Internet e apoio – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "slk": "Nemecko – Služby informačných technológií: konzultácie, vývoj softvéru, internet a podpora – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "fra": "Allemagne – Services de technologies de l'information, conseil, développement de logiciels, internet et appui – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "mlt": "Il-Ġermanja – Servizzi ta' IT: konsulenza, żvilupp ta' softwer, Internet u appoġġ – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "deu": "Deutschland – IT-Dienste: Beratung, Software-Entwicklung, Internet und Hilfestellung – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "lit": "Vokietija – IT paslaugos: konsultavimas, programinės įrangos kūrimas, internetas ir aptarnavimo paslaugos – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "ita": "Germania – Servizi informatici: consulenza, sviluppo di software, Internet e supporto – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "bul": "Гepмaния – ИТ услуги: консултации, разработване на софтуер, Интернет и поддръжка – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "slv": "Nemčija – Storitve informacijske tehnologije: svetovanje, razvoj programske opreme, internet in podpora – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management",
+    "eng": "Germany – IT services: consulting, software development, Internet and support – Stadtwerke Bochum Holding_Software-as-a-Service-Lösung für Gateway-Administration, Messdatenmanagement und CLS-Management"
+   },
+   "buyer-city": {
+    "mul": [
+     "Bochum"
+    ]
+   },
+   "sme-lot": [
+    true
+   ],
+   "description-proc": {
+    "deu": "Gegenstand ist die Bereitstellung und der technische Betrieb einer SaaS-Plattform für Gateway-Administration (GWA), Messdatenmanagement (MDM) und CLS-Management einschließlich der aEMT-Funktionalität für Steuerungsvorgänge."
+   }
+  },
+  {
+   "deadline-receipt-tender-date-lot": [
+    "2026-12-21+01:00"
+   ],
+   "notice-type": "cn-standard",
+   "publication-number": "816645-2026",
+   "estimated-value-cur-proc": "EUR",
+   "buyer-country": [
+    "DEU"
+   ],
+   "deadline-receipt-tender-time-lot": [
+    "12:00:00+01:00"
+   ],
+   "procedure-type": "open",
+   "classification-cpv": [
+    "45000000",
+    "45431000",
+    "45431100",
+    "45431200",
+    "45300000",
+    "45324000",
+    "45421146",
+    "45421152",
+    "45410000",
+    "45261420",
+    "45262321",
+    "45343100",
+    "45000000"
+   ],
+   "buyer-name": {
+    "deu": [
+     "Sanierung Laerholz 17/19"
+    ]
+   },
+   "publication-date": "2026-11-24+01:00",
+   "estimated-value-proc": "7200000.00",
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/816645-2026/xml"
+    },
+    "pdf": {
+     "BUL": "https://ted.europa.eu/bg/notice/816645-2026/pdf",
+     "SPA": "https://ted.europa.eu/es/notice/816645-2026/pdf",
+     "CES": "https://ted.europa.eu/cs/notice/816645-2026/pdf",
+     "DAN": "https://ted.europa.eu/da/notice/816645-2026/pdf",
+     "DEU": "https://ted.europa.eu/de/notice/816645-2026/pdf",
+     "EST": "https://ted.europa.eu/et/notice/816645-2026/pdf",
+     "ELL": "https://ted.europa.eu/el/notice/816645-2026/pdf",
+     "ENG": "https://ted.europa.eu/en/notice/816645-2026/pdf",
+     "FRA": "https://ted.europa.eu/fr/notice/816645-2026/pdf",
+     "GLE": "https://ted.europa.eu/ga/notice/816645-2026/pdf",
+     "HRV": "https://ted.europa.eu/hr/notice/816645-2026/pdf",
+     "ITA": "https://ted.europa.eu/it/notice/816645-2026/pdf",
+     "LAV": "https://ted.europa.eu/lv/notice/816645-2026/pdf",
+     "LIT": "https://ted.europa.eu/lt/notice/816645-2026/pdf",
+     "HUN": "https://ted.europa.eu/hu/notice/816645-2026/pdf",
+     "MLT": "https://ted.europa.eu/mt/notice/816645-2026/pdf",
+     "NLD": "https://ted.europa.eu/nl/notice/816645-2026/pdf",
+     "POL": "https://ted.europa.eu/pl/notice/816645-2026/pdf",
+     "POR": "https://ted.europa.eu/pt/notice/816645-2026/pdf",
+     "RON": "https://ted.europa.eu/ro/notice/816645-2026/pdf",
+     "SLK": "https://ted.europa.eu/sk/notice/816645-2026/pdf",
+     "SLV": "https://ted.europa.eu/sl/notice/816645-2026/pdf",
+     "FIN": "https://ted.europa.eu/fi/notice/816645-2026/pdf",
+     "SWE": "https://ted.europa.eu/sv/notice/816645-2026/pdf"
+    },
+    "pdfs": {
+     "DEU": "https://ted.europa.eu/de/notice/816645-2026/pdfs"
+    },
+    "html": {
+     "BUL": "https://ted.europa.eu/bg/notice/-/detail/816645-2026",
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/816645-2026",
+     "CES": "https://ted.europa.eu/cs/notice/-/detail/816645-2026",
+     "DAN": "https://ted.europa.eu/da/notice/-/detail/816645-2026",
+     "DEU": "https://ted.europa.eu/de/notice/-/detail/816645-2026",
+     "EST": "https://ted.europa.eu/et/notice/-/detail/816645-2026",
+     "ELL": "https://ted.europa.eu/el/notice/-/detail/816645-2026",
+     "ENG": "https://ted.europa.eu/en/notice/-/detail/816645-2026",
+     "FRA": "https://ted.europa.eu/fr/notice/-/detail/816645-2026",
+     "GLE": "https://ted.europa.eu/ga/notice/-/detail/816645-2026",
+     "HRV": "https://ted.europa.eu/hr/notice/-/detail/816645-2026",
+     "ITA": "https://ted.europa.eu/it/notice/-/detail/816645-2026",
+     "LAV": "https://ted.europa.eu/lv/notice/-/detail/816645-2026",
+     "LIT": "https://ted.europa.eu/lt/notice/-/detail/816645-2026",
+     "HUN": "https://ted.europa.eu/hu/notice/-/detail/816645-2026",
+     "MLT": "https://ted.europa.eu/mt/notice/-/detail/816645-2026",
+     "NLD": "https://ted.europa.eu/nl/notice/-/detail/816645-2026",
+     "POL": "https://ted.europa.eu/pl/notice/-/detail/816645-2026",
+     "POR": "https://ted.europa.eu/pt/notice/-/detail/816645-2026",
+     "RON": "https://ted.europa.eu/ro/notice/-/detail/816645-2026",
+     "SLK": "https://ted.europa.eu/sk/notice/-/detail/816645-2026",
+     "SLV": "https://ted.europa.eu/sl/notice/-/detail/816645-2026",
+     "FIN": "https://ted.europa.eu/fi/notice/-/detail/816645-2026",
+     "SWE": "https://ted.europa.eu/sv/notice/-/detail/816645-2026"
+    },
+    "htmlDirect": {
+     "BUL": "https://ted.europa.eu/bg/notice/816645-2026/html",
+     "SPA": "https://ted.europa.eu/es/notice/816645-2026/html",
+     "CES": "https://ted.europa.eu/cs/notice/816645-2026/html",
+     "DAN": "https://ted.europa.eu/da/notice/816645-2026/html",
+     "DEU": "https://ted.europa.eu/de/notice/816645-2026/html",
+     "EST": "https://ted.europa.eu/et/notice/816645-2026/html",
+     "ELL": "https://ted.europa.eu/el/notice/816645-2026/html",
+     "ENG": "https://ted.europa.eu/en/notice/816645-2026/html",
+     "FRA": "https://ted.europa.eu/fr/notice/816645-2026/html",
+     "GLE": "https://ted.europa.eu/ga/notice/816645-2026/html",
+     "HRV": "https://ted.europa.eu/hr/notice/816645-2026/html",
+     "ITA": "https://ted.europa.eu/it/notice/816645-2026/html",
+     "LAV": "https://ted.europa.eu/lv/notice/816645-2026/html",
+     "LIT": "https://ted.europa.eu/lt/notice/816645-2026/html",
+     "HUN": "https://ted.europa.eu/hu/notice/816645-2026/html",
+     "MLT": "https://ted.europa.eu/mt/notice/816645-2026/html",
+     "NLD": "https://ted.europa.eu/nl/notice/816645-2026/html",
+     "POL": "https://ted.europa.eu/pl/notice/816645-2026/html",
+     "POR": "https://ted.europa.eu/pt/notice/816645-2026/html",
+     "RON": "https://ted.europa.eu/ro/notice/816645-2026/html",
+     "SLK": "https://ted.europa.eu/sk/notice/816645-2026/html",
+     "SLV": "https://ted.europa.eu/sl/notice/816645-2026/html",
+     "FIN": "https://ted.europa.eu/fi/notice/816645-2026/html",
+     "SWE": "https://ted.europa.eu/sv/notice/816645-2026/html"
+    }
+   },
+   "notice-title": {
+    "hun": "Németország – Építési munkák – Sanierung Laerholz 17/19",
+    "lav": "Vācija – Celtniecības darbi – Sanierung Laerholz 17/19",
+    "swe": "Tyskland – Anläggningsarbete – Sanierung Laerholz 17/19",
+    "gle": "An Ghearmáin – Construction work – Sanierung Laerholz 17/19",
+    "ell": "Γερμανία – Κατασκευαστικές εργασίες – Sanierung Laerholz 17/19",
+    "spa": "Alemania – Trabajos de construcción – Sanierung Laerholz 17/19",
+    "est": "Saksamaa – Ehitustööd – Sanierung Laerholz 17/19",
+    "nld": "Duitsland – Bouwwerkzaamheden – Sanierung Laerholz 17/19",
+    "fin": "Saksa – Rakennustyöt – Sanierung Laerholz 17/19",
+    "pol": "Niemcy – Roboty budowlane – Sanierung Laerholz 17/19",
+    "hrv": "Njemačka – Građevinski radovi – Sanierung Laerholz 17/19",
+    "ces": "Německo – Stavební práce – Sanierung Laerholz 17/19",
+    "dan": "Tyskland – Bygge- og anlægsarbejder – Sanierung Laerholz 17/19",
+    "ron": "Germania – Lucrări de construcţii – Sanierung Laerholz 17/19",
+    "por": "Alemanha – Construção – Sanierung Laerholz 17/19",
+    "slk": "Nemecko – Stavebné práce – Sanierung Laerholz 17/19",
+    "fra": "Allemagne – Travaux de construction – Sanierung Laerholz 17/19",
+    "mlt": "Il-Ġermanja – Xogħol tal-kostruzzjoni – Sanierung Laerholz 17/19",
+    "deu": "Deutschland – Bauarbeiten – Sanierung Laerholz 17/19",
+    "lit": "Vokietija – Statybos darbai – Sanierung Laerholz 17/19",
+    "ita": "Germania – Lavori di costruzione – Sanierung Laerholz 17/19",
+    "bul": "Гepмaния – Строителни и монтажни работи – Sanierung Laerholz 17/19",
+    "slv": "Nemčija – Gradbena dela – Sanierung Laerholz 17/19",
+    "eng": "Germany – Construction work – Sanierung Laerholz 17/19"
+   },
+   "buyer-city": {
+    "mul": [
+     "Bochum"
+    ]
+   },
+   "sme-lot": [
+    true
+   ],
+   "description-proc": {
+    "deu": "BESCHREIBUNG DES BAUVORHABENS Das Akademische Förderungswerk AöR Bochum beabsichtigt die umfassende energetische Sanierung und Modernisierung des Studierendenwohnheims Laerholz 17 und 19 in Bochum-Querenburg. Ziel der Maßnahme ist die nachhaltige Verbesserung der energetischen Qualität des Gebäudebestandes, die Reduzierung des Primärenergiebedarfs, die Erhöhung des Wohnkomforts für die Studierenden sowie die langfristige Sicherstellung eines wirtschaftlichen und zukunftsfähigen Betriebs. Die Wohnanlage befindet sich unmittelbar im Hochschulbereich der Ruhr-Universität Bochum und ist Bestandteil des Wohnheimstandortes Laerholz 17+19. Die Gebäude dienen ausschließlich der studentischen Wohnnutzung und umfassen Einzelappartements mit zugeordneten Gemeinschafts- und Technikflächen. Die Bestandsgebäude wurden in den 1970er-Jahren errichtet und entsprechen in wesentlichen Bereichen nicht mehr den heutigen Anforderungen an Energieeffizienz, Nachhaltigkeit, Klimaschutz, Brandschutz und Nutzerkomfort. Im Rahmen der Gesamtmaßnahme erfolgt daher eine umfassende Erneuerung der Gebäudehülle einschließlich Fassaden, Fenster, Dachflächen sowie ausgewählter haustechnischer Anlagen. Die Bewohnerzimmer werden entkernt und vollständig modernisiert. Wandoberflächen werden gespachtelt und gestrichen. Der Boden der Zimmer wird mit einer PVC- Fliese belegt. Bäder und Einbauküchen werden erneuert. Flurzonen erhalten die gleiche PVC-Fliese wie die Bewohnerzimmer. Die Treppenstufen im Haupttreppenhaus bleiben wie im Bestand mit Betonwerkstein belegt. Die öffentlichen Verkehrsflächen und Gemeinschaftsräume im Unter- und Erdgeschoss jenseits der Wohnflure werden mit Fliesen belegt. In den Flurbereichen des Wohnheims werden sämtliche Oberflächen schadstoffsaniert, sowie gespachtelt und überarbeitet."
+   }
+  },
+  {
+   "deadline-receipt-tender-date-lot": [
+    "2026-12-09+01:00"
+   ],
+   "notice-type": "cn-standard",
+   "publication-number": "817103-2026",
+   "buyer-country": [
+    "AUT"
+   ],
+   "deadline-receipt-tender-time-lot": [
+    "12:59:00+01:00"
+   ],
+   "procedure-type": "open",
+   "classification-cpv": [
+    "72260000",
+    "72260000"
+   ],
+   "buyer-name": {
+    "deu": [
+     "Autobahnen- und Schnellstraßen-Finanzierungs-Aktiengesellschaft"
+    ]
+   },
+   "publication-date": "2026-11-24+01:00",
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/817103-2026/xml"
+    },
+    "pdf": {
+     "BUL": "https://ted.europa.eu/bg/notice/817103-2026/pdf",
+     "SPA": "https://ted.europa.eu/es/notice/817103-2026/pdf",
+     "CES": "https://ted.europa.eu/cs/notice/817103-2026/pdf",
+     "DAN": "https://ted.europa.eu/da/notice/817103-2026/pdf",
+     "DEU": "https://ted.europa.eu/de/notice/817103-2026/pdf",
+     "EST": "https://ted.europa.eu/et/notice/817103-2026/pdf",
+     "ELL": "https://ted.europa.eu/el/notice/817103-2026/pdf",
+     "ENG": "https://ted.europa.eu/en/notice/817103-2026/pdf",
+     "FRA": "https://ted.europa.eu/fr/notice/817103-2026/pdf",
+     "GLE": "https://ted.europa.eu/ga/notice/817103-2026/pdf",
+     "HRV": "https://ted.europa.eu/hr/notice/817103-2026/pdf",
+     "ITA": "https://ted.europa.eu/it/notice/817103-2026/pdf",
+     "LAV": "https://ted.europa.eu/lv/notice/817103-2026/pdf",
+     "LIT": "https://ted.europa.eu/lt/notice/817103-2026/pdf",
+     "HUN": "https://ted.europa.eu/hu/notice/817103-2026/pdf",
+     "MLT": "https://ted.europa.eu/mt/notice/817103-2026/pdf",
+     "NLD": "https://ted.europa.eu/nl/notice/817103-2026/pdf",
+     "POL": "https://ted.europa.eu/pl/notice/817103-2026/pdf",
+     "POR": "https://ted.europa.eu/pt/notice/817103-2026/pdf",
+     "RON": "https://ted.europa.eu/ro/notice/817103-2026/pdf",
+     "SLK": "https://ted.europa.eu/sk/notice/817103-2026/pdf",
+     "SLV": "https://ted.europa.eu/sl/notice/817103-2026/pdf",
+     "FIN": "https://ted.europa.eu/fi/notice/817103-2026/pdf",
+     "SWE": "https://ted.europa.eu/sv/notice/817103-2026/pdf"
+    },
+    "pdfs": {
+     "DEU": "https://ted.europa.eu/de/notice/817103-2026/pdfs"
+    },
+    "html": {
+     "BUL": "https://ted.europa.eu/bg/notice/-/detail/817103-2026",
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/817103-2026",
+     "CES": "https://ted.europa.eu/cs/notice/-/detail/817103-2026",
+     "DAN": "https://ted.europa.eu/da/notice/-/detail/817103-2026",
+     "DEU": "https://ted.europa.eu/de/notice/-/detail/817103-2026",
+     "EST": "https://ted.europa.eu/et/notice/-/detail/817103-2026",
+     "ELL": "https://ted.europa.eu/el/notice/-/detail/817103-2026",
+     "ENG": "https://ted.europa.eu/en/notice/-/detail/817103-2026",
+     "FRA": "https://ted.europa.eu/fr/notice/-/detail/817103-2026",
+     "GLE": "https://ted.europa.eu/ga/notice/-/detail/817103-2026",
+     "HRV": "https://ted.europa.eu/hr/notice/-/detail/817103-2026",
+     "ITA": "https://ted.europa.eu/it/notice/-/detail/817103-2026",
+     "LAV": "https://ted.europa.eu/lv/notice/-/detail/817103-2026",
+     "LIT": "https://ted.europa.eu/lt/notice/-/detail/817103-2026",
+     "HUN": "https://ted.europa.eu/hu/notice/-/detail/817103-2026",
+     "MLT": "https://ted.europa.eu/mt/notice/-/detail/817103-2026",
+     "NLD": "https://ted.europa.eu/nl/notice/-/detail/817103-2026",
+     "POL": "https://ted.europa.eu/pl/notice/-/detail/817103-2026",
+     "POR": "https://ted.europa.eu/pt/notice/-/detail/817103-2026",
+     "RON": "https://ted.europa.eu/ro/notice/-/detail/817103-2026",
+     "SLK": "https://ted.europa.eu/sk/notice/-/detail/817103-2026",
+     "SLV": "https://ted.europa.eu/sl/notice/-/detail/817103-2026",
+     "FIN": "https://ted.europa.eu/fi/notice/-/detail/817103-2026",
+     "SWE": "https://ted.europa.eu/sv/notice/-/detail/817103-2026"
+    },
+    "htmlDirect": {
+     "BUL": "https://ted.europa.eu/bg/notice/817103-2026/html",
+     "SPA": "https://ted.europa.eu/es/notice/817103-2026/html",
+     "CES": "https://ted.europa.eu/cs/notice/817103-2026/html",
+     "DAN": "https://ted.europa.eu/da/notice/817103-2026/html",
+     "DEU": "https://ted.europa.eu/de/notice/817103-2026/html",
+     "EST": "https://ted.europa.eu/et/notice/817103-2026/html",
+     "ELL": "https://ted.europa.eu/el/notice/817103-2026/html",
+     "ENG": "https://ted.europa.eu/en/notice/817103-2026/html",
+     "FRA": "https://ted.europa.eu/fr/notice/817103-2026/html",
+     "GLE": "https://ted.europa.eu/ga/notice/817103-2026/html",
+     "HRV": "https://ted.europa.eu/hr/notice/817103-2026/html",
+     "ITA": "https://ted.europa.eu/it/notice/817103-2026/html",
+     "LAV": "https://ted.europa.eu/lv/notice/817103-2026/html",
+     "LIT": "https://ted.europa.eu/lt/notice/817103-2026/html",
+     "HUN": "https://ted.europa.eu/hu/notice/817103-2026/html",
+     "MLT": "https://ted.europa.eu/mt/notice/817103-2026/html",
+     "NLD": "https://ted.europa.eu/nl/notice/817103-2026/html",
+     "POL": "https://ted.europa.eu/pl/notice/817103-2026/html",
+     "POR": "https://ted.europa.eu/pt/notice/817103-2026/html",
+     "RON": "https://ted.europa.eu/ro/notice/817103-2026/html",
+     "SLK": "https://ted.europa.eu/sk/notice/817103-2026/html",
+     "SLV": "https://ted.europa.eu/sl/notice/817103-2026/html",
+     "FIN": "https://ted.europa.eu/fi/notice/817103-2026/html",
+     "SWE": "https://ted.europa.eu/sv/notice/817103-2026/html"
+    }
+   },
+   "notice-title": {
+    "hun": "Ausztria – Szoftverrel kapcsolatos szolgáltatások – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "lav": "Austrija – Ar programmatūru saistītie pakalpojumi – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "swe": "Österrike – Programrelaterade tjänster – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "gle": "An Ostair – Software-related services – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "ell": "Αυστρία – Υπηρεσίες σχετιζόμενες με λογισμικά – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "spa": "Austria – Servicios relacionados con el software – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "est": "Austria – Tarkvaraga seotud teenused – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "nld": "Oostenrijk – Diensten in verband met software – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "fin": "Itävalta – Ohjelmistoihin liittyvät palvelut – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "pol": "Austria – Usługi w zakresie oprogramowania – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "hrv": "Austrija – Usluge povezane s programskom podrškom – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "ces": "Rakousko – Služby programového vybavení – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "dan": "Østrig – Programmelrelaterede tjenester – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "ron": "Austria – Servicii de software – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "por": "Áustria – Serviços relacionados com software – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "slk": "Rakúsko – Služby súvisiace so softvérom – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "fra": "Autriche – Services relatifs aux logiciels – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "mlt": "L-Awstrija – Servizzi relatati mas-software – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "deu": "Österreich – Dienstleistungen in Verbindung mit Software – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "lit": "Austrija – Su programine įranga susijusios paslaugos – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "ita": "Austria – Servizi connessi al software – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "bul": "Aвcтpия – Услуги, свързани със софтуерни продукти – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "slv": "Avstrija – Storitve, povezane s programsko opremo – ADL2027 - Analytics Dienstleistungen ab 2027",
+    "eng": "Austria – Software-related services – ADL2027 - Analytics Dienstleistungen ab 2027"
+   },
+   "buyer-city": {
+    "mul": [
+     "Wien"
+    ]
+   },
+   "description-proc": {
+    "deu": "Für die laufende Betreuung und Weiterentwicklung der Analytischen-Systeme der ASFINAG ist temporäre und fallweise Unterstützung von analytischen On-Premises-Produkten der SAP (aktuell SAP-BW, SAP-BO, zukünftig Cloud-Produkte) notwendig."
+   }
+  },
+  {
+   "notice-type": "cn-standard",
+   "procedure-type": "restricted",
+   "publication-number": "817269-2026",
+   "classification-cpv": [
+    "72600000",
+    "72600000"
+   ],
+   "buyer-name": {
+    "fra": [
+     "Organisation européenne des brevets"
+    ],
+    "deu": [
+     "Europäische Patentorganisation"
+    ],
+    "eng": [
+     "European Patent Organisation"
+    ]
+   },
+   "publication-date": "2026-11-24+01:00",
+   "links": {
+    "xml": {
+     "MUL": "https://ted.europa.eu/en/notice/817269-2026/xml"
+    },
+    "pdf": {
+     "BUL": "https://ted.europa.eu/bg/notice/817269-2026/pdf",
+     "SPA": "https://ted.europa.eu/es/notice/817269-2026/pdf",
+     "CES": "https://ted.europa.eu/cs/notice/817269-2026/pdf",
+     "DAN": "https://ted.europa.eu/da/notice/817269-2026/pdf",
+     "DEU": "https://ted.europa.eu/de/notice/817269-2026/pdf",
+     "EST": "https://ted.europa.eu/et/notice/817269-2026/pdf",
+     "ELL": "https://ted.europa.eu/el/notice/817269-2026/pdf",
+     "ENG": "https://ted.europa.eu/en/notice/817269-2026/pdf",
+     "FRA": "https://ted.europa.eu/fr/notice/817269-2026/pdf",
+     "GLE": "https://ted.europa.eu/ga/notice/817269-2026/pdf",
+     "HRV": "https://ted.europa.eu/hr/notice/817269-2026/pdf",
+     "ITA": "https://ted.europa.eu/it/notice/817269-2026/pdf",
+     "LAV": "https://ted.europa.eu/lv/notice/817269-2026/pdf",
+     "LIT": "https://ted.europa.eu/lt/notice/817269-2026/pdf",
+     "HUN": "https://ted.europa.eu/hu/notice/817269-2026/pdf",
+     "MLT": "https://ted.europa.eu/mt/notice/817269-2026/pdf",
+     "NLD": "https://ted.europa.eu/nl/notice/817269-2026/pdf",
+     "POL": "https://ted.europa.eu/pl/notice/817269-2026/pdf",
+     "POR": "https://ted.europa.eu/pt/notice/817269-2026/pdf",
+     "RON": "https://ted.europa.eu/ro/notice/817269-2026/pdf",
+     "SLK": "https://ted.europa.eu/sk/notice/817269-2026/pdf",
+     "SLV": "https://ted.europa.eu/sl/notice/817269-2026/pdf",
+     "FIN": "https://ted.europa.eu/fi/notice/817269-2026/pdf",
+     "SWE": "https://ted.europa.eu/sv/notice/817269-2026/pdf"
+    },
+    "pdfs": {
+     "DEU": "https://ted.europa.eu/de/notice/817269-2026/pdfs",
+     "ENG": "https://ted.europa.eu/en/notice/817269-2026/pdfs",
+     "FRA": "https://ted.europa.eu/fr/notice/817269-2026/pdfs"
+    },
+    "html": {
+     "BUL": "https://ted.europa.eu/bg/notice/-/detail/817269-2026",
+     "SPA": "https://ted.europa.eu/es/notice/-/detail/817269-2026",
+     "CES": "https://ted.europa.eu/cs/notice/-/detail/817269-2026",
+     "DAN": "https://ted.europa.eu/da/notice/-/detail/817269-2026",
+     "DEU": "https://ted.europa.eu/de/notice/-/detail/817269-2026",
+     "EST": "https://ted.europa.eu/et/notice/-/detail/817269-2026",
+     "ELL": "https://ted.europa.eu/el/notice/-/detail/817269-2026",
+     "ENG": "https://ted.europa.eu/en/notice/-/detail/817269-2026",
+     "FRA": "https://ted.europa.eu/fr/notice/-/detail/817269-2026",
+     "GLE": "https://ted.europa.eu/ga/notice/-/detail/817269-2026",
+     "HRV": "https://ted.europa.eu/hr/notice/-/detail/817269-2026",
+     "ITA": "https://ted.europa.eu/it/notice/-/detail/817269-2026",
+     "LAV": "https://ted.europa.eu/lv/notice/-/detail/817269-2026",
+     "LIT": "https://ted.europa.eu/lt/notice/-/detail/817269-2026",
+     "HUN": "https://ted.europa.eu/hu/notice/-/detail/817269-2026",
+     "MLT": "https://ted.europa.eu/mt/notice/-/detail/817269-2026",
+     "NLD": "https://ted.europa.eu/nl/notice/-/detail/817269-2026",
+     "POL": "https://ted.europa.eu/pl/notice/-/detail/817269-2026",
+     "POR": "https://ted.europa.eu/pt/notice/-/detail/817269-2026",
+     "RON": "https://ted.europa.eu/ro/notice/-/detail/817269-2026",
+     "SLK": "https://ted.europa.eu/sk/notice/-/detail/817269-2026",
+     "SLV": "https://ted.europa.eu/sl/notice/-/detail/817269-2026",
+     "FIN": "https://ted.europa.eu/fi/notice/-/detail/817269-2026",
+     "SWE": "https://ted.europa.eu/sv/notice/-/detail/817269-2026"
+    },
+    "htmlDirect": {
+     "BUL": "https://ted.europa.eu/bg/notice/817269-2026/html",
+     "SPA": "https://ted.europa.eu/es/notice/817269-2026/html",
+     "CES": "https://ted.europa.eu/cs/notice/817269-2026/html",
+     "DAN": "https://ted.europa.eu/da/notice/817269-2026/html",
+     "DEU": "https://ted.europa.eu/de/notice/817269-2026/html",
+     "EST": "https://ted.europa.eu/et/notice/817269-2026/html",
+     "ELL": "https://ted.europa.eu/el/notice/817269-2026/html",
+     "ENG": "https://ted.europa.eu/en/notice/817269-2026/html",
+     "FRA": "https://ted.europa.eu/fr/notice/817269-2026/html",
+     "GLE": "https://ted.europa.eu/ga/notice/817269-2026/html",
+     "HRV": "https://ted.europa.eu/hr/notice/817269-2026/html",
+     "ITA": "https://ted.europa.eu/it/notice/817269-2026/html",
+     "LAV": "https://ted.europa.eu/lv/notice/817269-2026/html",
+     "LIT": "https://ted.europa.eu/lt/notice/817269-2026/html",
+     "HUN": "https://ted.europa.eu/hu/notice/817269-2026/html",
+     "MLT": "https://ted.europa.eu/mt/notice/817269-2026/html",
+     "NLD": "https://ted.europa.eu/nl/notice/817269-2026/html",
+     "POL": "https://ted.europa.eu/pl/notice/817269-2026/html",
+     "POR": "https://ted.europa.eu/pt/notice/817269-2026/html",
+     "RON": "https://ted.europa.eu/ro/notice/817269-2026/html",
+     "SLK": "https://ted.europa.eu/sk/notice/817269-2026/html",
+     "SLV": "https://ted.europa.eu/sl/notice/817269-2026/html",
+     "FIN": "https://ted.europa.eu/fi/notice/817269-2026/html",
+     "SWE": "https://ted.europa.eu/sv/notice/817269-2026/html"
+    }
+   },
+   "buyer-country": [
+    "DEU"
+   ],
+   "notice-title": {
+    "hun": "Németország – Számítógépes támogatási és tanácsadói szolgáltatások – Support Services for Information Security Systems",
+    "lav": "Vācija – Datoru atbalsta un konsultāciju pakalpojumi – Support Services for Information Security Systems",
+    "swe": "Tyskland – Datorstöd och rådgivningstjänster – Support Services for Information Security Systems",
+    "gle": "An Ghearmáin – Computer support and consultancy services – Support Services for Information Security Systems",
+    "ell": "Γερμανία – Υπηρεσίες παροχής συμβουλών και υποστήριξης Η/Υ – Support Services for Information Security Systems",
+    "spa": "Alemania – Servicios de apoyo informático y de consultoría – Support Services for Information Security Systems",
+    "est": "Saksamaa – Arvuti tugi- ja nõustamisteenused – Support Services for Information Security Systems",
+    "nld": "Duitsland – Diensten voor computerondersteuning en -advies – Support Services for Information Security Systems",
+    "fin": "Saksa – Tietotekniset tuki- ja neuvontapalvelut – Support Services for Information Security Systems",
+    "pol": "Niemcy – Usługi doradcze i dodatkowe w zakresie sprzętu komputerowego – Support Services for Information Security Systems",
+    "hrv": "Njemačka – Usluge računalne potpore i savjetovanja – Support Services for Information Security Systems",
+    "ces": "Německo – Výpočetní podpora a poradenské služby – Support Services for Information Security Systems",
+    "dan": "Tyskland – Support- og konsulentvirksomhed i forbindelse med edb – Support Services for Information Security Systems",
+    "ron": "Germania – Servicii de asistenţă şi de consultanţă informatică – Support Services for Information Security Systems",
+    "por": "Alemanha – Serviços de consultoria e assistência informáticas – Support Services for Information Security Systems",
+    "slk": "Nemecko – Počítačové podporné služby a poradenstvo – Support Services for Information Security Systems",
+    "fra": "Allemagne – Services d'assistance et de conseils informatiques – Services de support pour les systèmes de sécurité de l'information",
+    "mlt": "Il-Ġermanja – Servizzi ta' appoġġ u konsulenza dwar il-kompjuter – Support Services for Information Security Systems",
+    "deu": "Deutschland – Computerunterstützung und -beratung – Support-Services für Informationssicherheitssysteme",
+    "lit": "Vokietija – Kompiuterių palaikymo ir konsultacinės paslaugos – Support Services for Information Security Systems",
+    "ita": "Germania – Servizi di consulenza e assistenza informatica – Support Services for Information Security Systems",
+    "bul": "Гepмaния – Услуги по оказване на помощ и консултации в областта на компютърните системи – Support Services for Information Security Systems",
+    "slv": "Nemčija – Storitve računalniške podpore in svetovanja – Support Services for Information Security Systems",
+    "eng": "Germany – Computer support and consultancy services – Support Services for Information Security Systems"
+   },
+   "buyer-city": {
+    "mul": [
+     "Munich"
+    ]
+   },
+   "description-proc": {
+    "fra": "Fourniture de services spécialisés de conseil, de mise en œuvre et d'exploitation liés aux questions de sécurité, identifiant les vulnérabilités et les risques et formulant des recommandations d'amélioration dans les domaines suivants : analyse et audit de la sécurité; Sécurité des logiciels, confidentialité et qualité du système; Tests d'intrusion et évaluation de la vulnérabilité; et soutien à la sécurité informatique opérationnelle.",
+    "deu": "Bereitstellung spezialisierter Beratungs-, Implementierungsund Betriebsdienste im Zusammenhang mit Sicherheitsfragen, Identifizierung von Schwachstellen und Risiken, und Abgabe von Empfehlungen für Verbesserungen in den folgenden Bereichen: Sicherheitsanalyse und -prüfung; Softwaresicherheit, Datenschutz und Systemqualität; Penetrationstests und Schwachstellenbewertung; und operative IT-Sicherheitsunterstützung.",
+    "eng": "Provision of specialized consultancy, implementation, and operations services related to security matters, identifying vulnerabilities and risks, and making recommendations for improvements within the following areas: Security Analysis and Audit; Software Security, Privacy and System Quality; Penetration Testing and Vulnerability Assessment; and Operational IT Security Support."
+   }
+  }
+ ],
+ "totalNoticeCount": 117,
+ "timedOut": false
+}

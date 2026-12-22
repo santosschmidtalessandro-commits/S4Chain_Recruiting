@@ -78,6 +78,17 @@ def import_tenders(args: argparse.Namespace) -> None:
     print(json.dumps(result.model_dump(), indent=2))
 
 
+def fetch_ted(args: argparse.Namespace) -> None:
+    from app.tenders import ted
+
+    with get_session_factory()() as db:
+        try:
+            result = ted.fetch(db, user=None, days=args.days)
+        except ted.TedError as error:
+            sys.exit(str(error))
+    print(json.dumps(result.model_dump(by_alias=True), indent=2))
+
+
 def purge_expired(_args: argparse.Namespace) -> None:
     """Deletes freelancers and candidates whose deletion date has passed. Suited to a daily scheduled task."""
     with get_session_factory()() as db:
@@ -109,6 +120,10 @@ def main(argv: list[str] | None = None) -> None:
     p = commands.add_parser("import-tenders", help="import TED notices from a JSON file")
     p.add_argument("file", nargs="?", default=str(BASE_DIR / "data" / "tenders.json"))
     p.set_defaults(run=import_tenders)
+
+    p = commands.add_parser("fetch-ted", help="import current SAP notices directly from TED")
+    p.add_argument("--days", type=int, default=7, choices=range(1, 91), metavar="1-90", help="last N days (default 7)")
+    p.set_defaults(run=fetch_ted)
 
     commands.add_parser("purge-expired", help="delete people past their deletion date").set_defaults(run=purge_expired)
     commands.add_parser("load-demo-data", help="add fictional sample records to an empty database").set_defaults(

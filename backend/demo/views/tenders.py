@@ -46,8 +46,27 @@ def opportunity_form(before: dict, key: str) -> dict:
     return after
 
 
+def fetch_from_ted() -> None:
+    with st.expander("Fetch new notices from TED"):
+        if st.session_state.get("role") != "admin":
+            st.caption("Only administrators can start a TED import.")
+            return
+        st.caption("Asks TED for SAP notices and imports them. Existing assessments are kept.")
+        days = st.slider("Published in the last days", 1, 90, 7)
+        if st.button("Fetch from TED", type="primary"):
+            with st.spinner("Asking TED..."):
+                result = run(lambda: api.call("POST", "/tenders/fetch-ted", params={"days": days}, timeout=180))
+            if result:
+                done = result["imported"]
+                st.success(
+                    f"{result['received']} notices received, {result['skippedWithoutSap']} without SAP skipped. "
+                    f"New: {done['created']}, updated: {done['updated']}, replaced: {done['replaced']}."
+                )
+
+
 def page() -> None:
     st.title("Tenders")
+    fetch_from_ted()
     with st.expander("Add an opportunity from another source"):
         st.caption("For supplier portals, project boards, partners or direct requests. TED notices come by import.")
         key = f"new-opp-{st.session_state.get('v-new-opp', 0)}"

@@ -1,10 +1,10 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Body, Path, Query, status
+from fastapi import APIRouter, Body, HTTPException, Path, Query, status
 
-from app.core.deps import DB, CurrentUser, PageParams
+from app.core.deps import DB, AdminUser, CurrentUser, PageParams
 from app.core.schemas import Page
-from app.tenders import service
+from app.tenders import service, ted
 from app.tenders.schemas import (
     OPPORTUNITY_ID_PATTERN,
     AssessmentUpdate,
@@ -87,3 +87,12 @@ def import_tenders(
 ) -> ImportResult:
     """Adds or updates notices from a TED export. Existing assessments are kept."""
     return service.import_tenders(db, notices, user)
+
+
+@router.post("/fetch-ted")
+def fetch_ted(db: DB, user: AdminUser, days: Annotated[int, Query(ge=1, le=90)] = 7) -> ted.TedFetchResult:
+    """Imports SAP notices published in the last `days` days directly from TED. Admins only."""
+    try:
+        return ted.fetch(db, user, days)
+    except ted.TedError as error:
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(error)) from error

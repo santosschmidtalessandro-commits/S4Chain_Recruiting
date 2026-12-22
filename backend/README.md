@@ -40,6 +40,7 @@ without freelancers, requests, jobs or candidates.
 .venv\Scripts\python -m app.cli create-user <name>          # add a user (role admin by default)
 .venv\Scripts\python -m app.cli set-password <name>         # change a password
 .venv\Scripts\python -m app.cli import-tenders [file]       # import TED notices from JSON
+.venv\Scripts\python -m app.cli fetch-ted [--days 7]        # import current SAP notices directly from TED
 .venv\Scripts\python -m app.cli migrate                     # update the database tables
 .venv\Scripts\python -m app.cli purge-expired               # delete people past their deletion date
 .venv\Scripts\python -m app.cli load-demo-data              # add fictional sample data to an empty database
@@ -99,6 +100,7 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | GET | `/api/v1/tenders/{id}` | One tender with assessment and suggested decision |
 | PATCH | `/api/v1/tenders/{id}/assessment` | Changes only the fields that are sent; ratings merge one by one |
 | POST | `/api/v1/tenders/import` | Adds or updates TED notices; existing assessments are kept |
+| POST | `/api/v1/tenders/fetch-ted` | Imports SAP notices of the last `days` (default 7, up to 90) directly from TED; administrators only |
 | GET | `/api/v1/freelancers` | Freelancer pool by name; filters `q`, `profileType`, `poolStatus`, `sapModule`, `availableBy`, `availabilityStale` |
 | POST | `/api/v1/freelancers` | Adds a freelancer |
 | GET | `/api/v1/freelancers/{id}` | One freelancer |
@@ -129,8 +131,26 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | 401 | Not signed in or session expired |
 | 403 | Administrator rights required |
 | 404 | Unknown record |
+| 502 | TED could not be reached or rejected the search |
 | 409 | A TED notice changed by hand, the same freelancer proposed twice for one request, or the same candidate twice for one job |
 | 422 | Invalid field or value; nothing is saved |
+
+## Live TED import
+
+`fetch-ted` (or `POST /api/v1/tenders/fetch-ted`) asks the public TED Search API
+(`https://api.ted.europa.eu/v3/notices/search`, no key needed) for notices published in the last days and imports
+them like a file import: repeat runs only update, and existing assessments are kept.
+
+- The search is set by `APP_TED_QUERY` (default: SAP in Germany, Austria and Switzerland; calls for competition and
+  prior information notices). `APP_TED_MAX_NOTICES` limits one run (default 500).
+- TED's full-text search also finds notices that mention SAP only somewhere in the documents. Only notices with SAP
+  in the title or procedure description are imported; the others are counted as `skippedWithoutSap`.
+- Titles and descriptions are taken in German, otherwise English. Deadline is the earliest tender deadline of all
+  lots (otherwise the deadline for requests to take part), in local time. Values are taken only in EUR.
+- The suggested technical fit (0 to 5) is one point each for: SAP in the title (counts twice), an SAP product such
+  as S/4HANA or SuccessFactors, a named module or topic, consulting or implementation work, and an IT services CPV
+  code. `fitReasons` lists which rules applied. It is a starting point; the team's own rating decides.
+- For a daily import, run `fetch-ted --days 2` as a scheduled task.
 
 ## Opportunities from other sources
 
@@ -291,7 +311,7 @@ The history holds no personal data and is deleted with the application.
 ## Known limitations
 
 - Local use only: no HTTPS and no login rate limiting yet. Do not expose the services to a network.
-- No live TED import; tenders come from a JSON file.
+- The live TED import runs when started (command or endpoint); it is not scheduled by the application itself.
 - Deletion is triggered by an administrator or by running `purge-expired`, for example as a daily scheduled task.
   It does not run on its own yet.
 - Both roles have full access to all three areas, except deletion runs. Finer roles can be added later.
