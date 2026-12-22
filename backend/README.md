@@ -7,7 +7,7 @@ until a frontend is integrated.
 **Status:** prototype for local use. The included data set contains 20 public notices from
 [TED (Tenders Electronic Daily)](https://ted.europa.eu), as of 16 December 2026.
 
-## Features
+
 
 - REST API for tenders and assessments, with interactive OpenAPI documentation
 - Input validation for all requests

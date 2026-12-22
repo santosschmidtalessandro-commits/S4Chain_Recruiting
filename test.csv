@@ -1,0 +1,20 @@
+Auftragsnummer,Kunde,Region,Status,Umsatz,Datum
+500001,Muster GmbH,Süd,Offen,12500,2026-01-15
+500002,Tech AG,Nord,Abgeschlossen,8700,2026-01-20
+500003,Logistik GmbH,West,Offen,21500,2026-02-03
+500004,Industrie AG,Ost,Abgeschlossen,9800,2026-02-08
+500005,Muster GmbH,Süd,Offen,17600,2026-02-17
+500006,Handel GmbH,Nord,Abgeschlossen,11200,2026-03-01
+500007,Auto AG,West,Offen,33200,2026-03-10
+500008,IT Solutions,Ost,Abgeschlossen,7400,2026-03-15
+500009,Bau GmbH,Süd,Offen,15800,2026-04-02
+500010,Tech AG,Nord,Abgeschlossen,12100,2026-04-08
+500011,Industrie AG,West,Offen,23400,2026-04-15
+500012,Auto AG,Süd,Abgeschlossen,18500,2026-04-25
+500013,Muster GmbH,Nord,Offen,9200,2026-05-03
+500014,Handel GmbH,Ost,Abgeschlossen,8400,2026-05-11
+500015,Bau GmbH,West,Offen,21700,2026-05-19
+500016,IT Solutions,Süd,Abgeschlossen,13000,2026-06-01
+500017,Tech AG,Nord,Offen,24500,2026-06-05
+500018,Auto AG,Ost,Abgeschlossen,11900,2026-06-12
+500019,Industrie AG,West,Offen,28700,2026-06-18

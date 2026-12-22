@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SAP Analytics Dashboard</title>
+
+<style>
+
+:root{
+    --sap-blue:#0a6ed1;
+    --sap-dark:#354a5f;
+    --sap-bg:#f5f6f7;
+    --sap-border:#d9d9d9;
+    --sap-text:#32363a;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:var(--sap-bg);
+    font-family:"Segoe UI",sans-serif;
+    color:var(--sap-text);
+}
+
+/* HEADER */
+
+.header{
+    height:56px;
+    background:var(--sap-dark);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 25px;
+    box-shadow:0 2px 10px rgba(0,0,0,.2);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:600;
+}
+
+.header-right{
+    font-size:14px;
+    opacity:.9;
+}
+
+/* CONTENT */
+
+.container{
+    padding:24px;
+}
+
+.upload-box{
+    background:white;
+    padding:18px;
+    border-radius:12px;
+    margin-bottom:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+input[type=file]{
+    padding:8px;
+}
+
+/* KPI */
+
+.kpi-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:18px;
+}
+
+.tile{
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    min-height:130px;
+    box-shadow:
+        0 1px 2px rgba(0,0,0,.05),
+        0 3px 12px rgba(0,0,0,.08);
+    transition:.2s;
+}
+
+.tile:hover{
+    transform:translateY(-3px);
+}
+
+.tile-title{
+    font-size:14px;
+    color:#6a6d70;
+}
+
+.tile-value{
+    margin-top:15px;
+    font-size:36px;
+    font-weight:700;
+}
+
+.blue{
+    color:#0a6ed1;
+}
+
+.green{
+    color:#107e3e;
+}
+
+.orange{
+    color:#e9730c;
+}
+
+.gray{
+    color:#515559;
+}
+
+/* PANELS */
+
+.panel{
+    background:white;
+    border-radius:12px;
+    margin-top:22px;
+    padding:24px;
+    box-shadow:
+        0 1px 2px rgba(0,0,0,.05),
+        0 3px 12px rgba(0,0,0,.08);
+}
+
+.panel h2{
+    margin-top:0;
+}
+
+/* CHART */
+
+#chart{
+    height:420px;
+    display:flex;
+    align-items:flex-end;
+    gap:30px;
+    padding:20px;
+}
+
+.barContainer{
+    flex:1;
+    text-align:center;
+}
+
+.bar{
+    background:linear-gradient(
+        to top,
+        #0a6ed1,
+        #4da6ff
+    );
+    width:100%;
+    border-radius:8px 8px 0 0;
+    transition:.3s;
+}
+
+.bar:hover{
+    opacity:.85;
+}
+
+.barValue{
+    margin-bottom:8px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.barLabel{
+    margin-top:10px;
+    font-size:14px;
+}
+
+/* TABLE */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#eef1f4;
+}
+
+th{
+    text-align:left;
+    font-weight:600;
+}
+
+th,td{
+    padding:12px;
+    border-bottom:1px solid var(--sap-border);
+}
+
+tbody tr:hover{
+    background:#f8f9fa;
+}
+
+/* STATUS */
+
+.status-offen{
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:20px;
+    background:#fff3e7;
+    color:#e9730c;
+    font-weight:600;
+}
+
+.status-fertig{
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:20px;
+    background:#e8f5e9;
+    color:#107e3e;
+    font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+    <div class="logo">
+        SAP Analytics Dashboard
+    </div>
+
+    <div class="header-right">
+        Management Reporting
+    </div>
+
+</div>
+
+<div class="container">
+
+<div class="upload-box">
+
+    <strong>CSV-Datei laden</strong>
+
+    <br><br>
+
+    <input type="file" id="csvFile" accept=".csv">
+
+</div>
+
+<div class="kpi-grid">
+
+    <div class="tile">
+        <div class="tile-title">Datensätze</div>
+        <div class="tile-value blue" id="records">0</div>
+    </div>
+
+    <div class="tile">
+        <div class="tile-title">Spalten</div>
+        <div class="tile-value gray" id="columns">0</div>
+    </div>
+
+    <div class="tile">
+        <div class="tile-title">Gesamtumsatz</div>
+        <div class="tile-value green" id="sales">0 €</div>
+    </div>
+
+    <div class="tile">
+        <div class="tile-title">Offene Aufträge</div>
+        <div class="tile-value orange" id="openOrders">0</div>
+    </div>
+
+</div>
+
+<div class="panel">
+
+    <h2>Umsatz nach Region</h2>
+
+    <div id="chart"></div>
+
+</div>
+
+<div class="panel">
+
+    <h2>Auftragsübersicht</h2>
+
+    <table>
+
+        <thead id="thead"></thead>
+
+        <tbody id="tbody"></tbody>
+
+    </table>
+
+</div>
+
+</div>
+
+<script>
+
+document
+.getElementById("csvFile")
+.addEventListener("change", handleFile);
+
+function handleFile(event){
+
+    const file = event.target.files[0];
+
+    if(!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = e =>
+        parseCSV(e.target.result);
+
+    reader.readAsText(file);
+}
+
+function parseCSV(text){
+
+    text = text.replace(/^\uFEFF/, '');
+
+    const rows =
+        text.trim().split(/\r?\n/);
+
+    const delimiter =
+        rows[0].includes(';')
+        ? ';'
+        : ',';
+
+    const headers =
+        rows[0]
+        .split(delimiter)
+        .map(x => x.trim());
+
+    const data =
+        rows.slice(1)
+            .map(row =>
+                row.split(delimiter)
+            );
+
+    document.getElementById("records").innerText =
+        data.length;
+
+    document.getElementById("columns").innerText =
+        headers.length;
+
+    renderTable(headers,data);
+
+    calculateKPIs(headers,data);
+
+    drawChart(headers,data);
+}
+
+function calculateKPIs(headers,data){
+
+    const salesIndex =
+        headers.indexOf("Umsatz");
+
+    const statusIndex =
+        headers.indexOf("Status");
+
+    let totalSales = 0;
+    let openOrders = 0;
+
+    data.forEach(row=>{
+
+        totalSales +=
+            Number(row[salesIndex]);
+
+        if(row[statusIndex] === "Offen"){
+
+            openOrders++;
+        }
+    });
+
+    document.getElementById("sales").innerText =
+        totalSales.toLocaleString("de-DE")+" €";
+
+    document.getElementById("openOrders").innerText =
+        openOrders;
+}
+
+function renderTable(headers,data){
+
+    let head = "<tr>";
+
+    headers.forEach(h => {
+
+        head += `<th>${h}</th>`;
+
+    });
+
+    head += "</tr>";
+
+    document.getElementById("thead").innerHTML =
+        head;
+
+    let body = "";
+
+    data.forEach(row=>{
+
+        body += "<tr>";
+
+        row.forEach((cell,index)=>{
+
+            if(headers[index] === "Status"){
+
+                const cls =
+                    cell === "Offen"
+                    ? "status-offen"
+                    : "status-fertig";
+
+                body +=
+                    `<td><span class="${cls}">${cell}</span></td>`;
+            }
+            else{
+
+                body += `<td>${cell}</td>`;
+            }
+
+        });
+
+        body += "</tr>";
+    });
+
+    document.getElementById("tbody").innerHTML =
+        body;
+}
+
+function drawChart(headers,data){
+
+    const regionIndex =
+        headers.indexOf("Region");
+
+    const salesIndex =
+        headers.indexOf("Umsatz");
+
+    let regions = {};
+
+    data.forEach(row=>{
+
+        const region =
+            row[regionIndex];
+
+        const sales =
+            Number(row[salesIndex]);
+
+        regions[region] =
+            (regions[region] || 0)
+            + sales;
+    });
+
+    const max =
+        Math.max(...Object.values(regions));
+
+    let html = "";
+
+    Object.entries(regions)
+    .forEach(([region,sales])=>{
+
+        const height =
+            (sales/max) * 320;
+
+        html += `
+        <div class="barContainer">
+
+            <div class="barValue">
+            ${sales.toLocaleString('de-DE')} €
+            </div>
+
+            <div
+              class="bar"
+              style="height:${height}px">
+            </div>
+
+            <div class="barLabel">
+            ${region}
+            </div>
+
+        </div>`;
+    });
+
+    document.getElementById("chart").innerHTML =
+        html;
+}
+
+</script>
+
+</body>
+</html>
