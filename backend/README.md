@@ -2,12 +2,14 @@
 
 Backend for a small SAP consultancy: it finds and evaluates public SAP tenders, staffs project roles with
 freelancers and supports recruiting permanent staff. All data is available through a REST API. A Streamlit demo shows the functions until the frontend is connected.
+The overview of the whole repository is in the [main README](../README.md).
 
 The platform is built in steps. This version contains all three areas: tenders, freelancers (pool,
 staffing requests, proposals) and recruiting (jobs, candidates, applications), with a database layer, migrations,
 sign-in, a change log and data protection tools (deletion list and deletion of overdue records).
 
-**Status:** prototype for local use. The tender data is a saved set of 20 TED notices from 16 December 2026.
+**Status:** prototype for local use. Tenders come live from TED (`fetch-ted`); a saved set of 20 notices from
+16 December 2026 is included for tests and first starts.
 
 ## Getting started
 
