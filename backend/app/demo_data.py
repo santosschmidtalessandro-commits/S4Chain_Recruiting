@@ -17,6 +17,7 @@ from app.freelancers.models import Freelancer, StaffingRequest
 from app.freelancers.scoring import COMPLIANCE_CHECKS
 from app.recruiting import service as recruiting
 from app.recruiting.models import Candidate, Job
+from app.tenders import service as tenders
 from app.tenders.models import Tender
 
 
@@ -27,6 +28,7 @@ class DemoResult(Schema):
     jobs: int
     candidates: int
     applications: int
+    opportunities: int
 
 
 def _rating(value: int, keys: list[str]) -> dict[str, int]:
@@ -140,6 +142,19 @@ def load(db: Session) -> DemoResult:
     ]
     fl = [freelancers.create_freelancer(db, {**base, **f}, None) for f in pool]  # type: ignore[arg-type]
 
+    tenders.create_opportunity(
+        db,
+        {
+            "title": "Sample: SAP EWM rollout support for a logistics group",
+            "channel": "Supplier portal",
+            "platform": "Sample supplier portal",
+            "buyer": "Sample Logistics Group",
+            "deadline": (today + timedelta(days=25)).isoformat(),
+            "value_eur": 240000,
+            "description": "Fictional opportunity from a supplier portal, entered by hand.",
+        },
+        None,
+    )
     tender_ids = list(db.scalars(select(Tender.id).order_by(Tender.deadline_at.is_(None), Tender.deadline_at)))
     requests = [
         {
@@ -303,23 +318,31 @@ def load(db: Session) -> DemoResult:
     ]
     cand_base = {"legal_basis": "Pre-contractual measures", "privacy_notice_sent_on": today}
     cd = [recruiting.create_candidate(db, {**cand_base, **c}, None) for c in people]  # type: ignore[arg-type]
+    funnel = [
+        "Identified",
+        "Prequalified",
+        "Contacted",
+        "Response",
+        "Initial interview",
+        "Technical interview",
+        "Offer",
+    ]
     applications = [
         (
             jb[0].id,
             cd[0].id,
-            {"scores": _rating(4, CANDIDATE_KEYS), "stage": "Technical interview", "mandatory_requirements_met": True},
+            "Technical interview",
+            {"scores": _rating(4, CANDIDATE_KEYS), "mandatory_requirements_met": True},
         ),
-        (jb[0].id, cd[1].id, {"scores": _rating(3, CANDIDATE_KEYS), "stage": "Initial interview"}),
-        (
-            jb[1].id,
-            cd[2].id,
-            {"scores": _rating(5, CANDIDATE_KEYS), "stage": "Offer", "mandatory_requirements_met": True},
-        ),
-        (jb[2].id, cd[3].id, {"scores": {"motivation": 5, "languages": 4}, "stage": "Contacted"}),
-        (jb[2].id, cd[4].id, {"stage": "Identified"}),
+        (jb[0].id, cd[1].id, "Initial interview", {"scores": _rating(3, CANDIDATE_KEYS)}),
+        (jb[1].id, cd[2].id, "Offer", {"scores": _rating(5, CANDIDATE_KEYS), "mandatory_requirements_met": True}),
+        (jb[2].id, cd[3].id, "Contacted", {"scores": {"motivation": 5, "languages": 4}}),
+        (jb[2].id, cd[4].id, "Identified", {}),
     ]
-    for jid, cid, body in applications:
-        recruiting.create_application(db, jid, {"candidate_id": cid, **body}, None)  # type: ignore[arg-type]
+    for jid, cid, stage, body in applications:
+        created = recruiting.create_application(db, jid, {"candidate_id": cid, **body}, None)  # type: ignore[arg-type]
+        for step in funnel[1 : funnel.index(stage) + 1]:
+            recruiting.update_application(db, created.id, {"stage": step}, None)  # type: ignore[arg-type]
     return DemoResult(
         freelancers=len(fl),
         staffing_requests=len(rq),
@@ -327,4 +350,5 @@ def load(db: Session) -> DemoResult:
         jobs=len(jb),
         candidates=len(cd),
         applications=len(applications),
+        opportunities=1,
     )

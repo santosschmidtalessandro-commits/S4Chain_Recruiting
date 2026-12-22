@@ -1,10 +1,10 @@
-from datetime import date
+from datetime import date, datetime
 from typing import Any
 
-from sqlalchemy import JSON, Boolean, Date, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import JSON, Boolean, Date, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.database import Base, TimestampMixin
+from app.core.database import Base, TimestampMixin, utcnow
 from app.core.personal import PersonalDataMixin
 
 
@@ -81,3 +81,17 @@ class Application(TimestampMixin, Base):
 
     job: Mapped[Job] = relationship(back_populates="applications", lazy="joined")
     candidate: Mapped[Candidate] = relationship(back_populates="applications", lazy="joined")
+    stage_history: Mapped[list["ApplicationStage"]] = relationship(
+        cascade="all, delete-orphan", passive_deletes=True, order_by="ApplicationStage.at"
+    )
+
+
+class ApplicationStage(Base):
+    """When an application entered a stage. Holds no personal data; deleted with the application."""
+
+    __tablename__ = "application_stages"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    application_id: Mapped[int] = mapped_column(ForeignKey("applications.id", ondelete="CASCADE"), index=True)
+    stage: Mapped[str] = mapped_column(String(30), index=True)
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)

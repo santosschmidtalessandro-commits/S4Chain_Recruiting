@@ -9,7 +9,7 @@ import streamlit as st
 
 from demo import api
 from demo.ui import show_flash
-from demo.views import changelog, freelancers, overview, privacy, recruiting, tenders
+from demo.views import changelog, freelancers, kpis, overview, privacy, recruiting, tenders
 
 st.set_page_config(page_title="SAP Business Platform", layout="wide")
 
@@ -46,6 +46,7 @@ with st.sidebar:
 st.navigation(
     [
         st.Page(overview.page, title="Overview", url_path="overview", default=True),
+        st.Page(kpis.page, title="KPIs", url_path="kpis"),
         st.Page(tenders.page, title="Tenders", url_path="tenders"),
         st.Page(freelancers.page, title="Freelancers", url_path="freelancers"),
         st.Page(recruiting.page, title="Recruiting", url_path="recruiting"),

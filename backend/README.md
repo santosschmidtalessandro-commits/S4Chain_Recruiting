@@ -62,6 +62,7 @@ without freelancers, requests, jobs or candidates.
 | `app/freelancers/` | Freelancer pool, staffing requests, proposals with scoring and margin |
 | `app/recruiting/` | Jobs, candidates, applications with interview stages and scoring |
 | `app/privacy/` | Deletion list and deletion of overdue records |
+| `app/kpis/` | Performance indicators with the targets from the concept documents |
 | `app/demo_data.py` | Fictional sample records for demonstrations |
 | `app/cli.py` | Administration commands |
 | `migrations/` | Database versions (Alembic) |
@@ -87,7 +88,10 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | GET | `/api/v1/audit` | Change log, newest first; filters `entity`, `entityId` |
 | GET | `/api/v1/overview` | Key figures for tenders, freelancers and recruiting |
 | GET | `/api/v1/scorecards` | Criteria, weights and thresholds, for building rating forms |
-| GET | `/api/v1/tenders` | Tenders by deadline; filters `q`, `status`, `kind`, `favourite`, `openOnly` |
+| GET | `/api/v1/kpis` | Performance indicators for the last `days` (default 30), with targets |
+| GET | `/api/v1/tenders` | Tenders by deadline; filters `q`, `status`, `kind`, `channel`, `favourite`, `openOnly` |
+| POST | `/api/v1/tenders` | Adds an opportunity from another source; it gets the number `OPP-<n>` |
+| PATCH, DELETE | `/api/v1/tenders/{id}` | Changes or deletes an opportunity entered by hand; TED notices answer 409 |
 | GET | `/api/v1/tenders/{id}` | One tender with assessment and suggested decision |
 | PATCH | `/api/v1/tenders/{id}/assessment` | Changes only the fields that are sent; ratings merge one by one |
 | POST | `/api/v1/tenders/import` | Adds or updates TED notices; existing assessments are kept |
@@ -121,8 +125,17 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | 401 | Not signed in or session expired |
 | 403 | Administrator rights required |
 | 404 | Unknown record |
-| 409 | The same freelancer proposed twice for one request, or the same candidate twice for one job |
+| 409 | A TED notice changed by hand, the same freelancer proposed twice for one request, or the same candidate twice for one job |
 | 422 | Invalid field or value; nothing is saved |
+
+## Opportunities from other sources
+
+TED notices come by import. Opportunities from supplier portals, project boards, partner networks, other public
+portals or direct requests are entered by hand with `POST /api/v1/tenders`: `title` and `channel` are required;
+`platform`, `buyer`, `description`, `deadline`, `valueEur`, `url` and `note` are optional. They get the same
+assessment, scoring and register as TED notices, except the automatic technical fit, which only TED notices have.
+Every tender shows its `channel`: `TED`, `Other public portal`, `Supplier portal`, `Project board`,
+`Partner network` or `Direct contact`.
 
 ## Assessment fields
 
@@ -246,6 +259,20 @@ Ratings run from 1 to 5.
 Unmet mandatory requirements: not suitable. There is no fixed threshold; candidates are ranked by points.
 
 The tool suggests; people decide.
+
+## KPIs
+
+`GET /api/v1/kpis?days=30` returns the indicators named in the three concept documents, each area with its targets.
+Targets are the illustrative monthly planning values from the concepts, not benchmarks.
+
+| Area | Indicators |
+|---|---|
+| Project acquisition | New opportunities by source; qualified, bids submitted, won and lost in the period (from the change log); win rate and open pipeline value |
+| Freelancer sourcing | New and open requests, proposals per open request, days to the first proposal, average margin, availability to check |
+| Recruiting | Identified, contacted, responses and response rate, initial and technical interviews, offers, hires, offer acceptance, time to hire |
+
+Recruiting figures come from the stage history: every stage change of an application is stored with its date.
+The history holds no personal data and is deleted with the application.
 
 ## Security
 

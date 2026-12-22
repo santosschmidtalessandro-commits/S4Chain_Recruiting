@@ -22,8 +22,9 @@ ESCALATE = 60
 
 
 def ratings(tender: Tender, assessment: TenderAssessment | None) -> dict[str, int | None]:
-    """The suggested technical fit applies until someone rates it."""
-    return {"technical_fit": tender.fit, **(assessment.scores if assessment else {})}
+    """The suggested technical fit of a TED notice applies until someone rates it. Manual entries have none."""
+    suggested = {"technical_fit": tender.fit} if tender.channel == "TED" else {}
+    return {**suggested, **(assessment.scores if assessment else {})}
 
 
 def evaluate(tender: Tender, assessment: TenderAssessment | None, now: datetime) -> ScoreOut:

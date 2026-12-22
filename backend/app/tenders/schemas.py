@@ -6,10 +6,14 @@ from pydantic import Field, StringConstraints
 from app.core.schemas import LongText, Money, Schema, ScoreOut, ShortText, Tags, Url, partial
 
 NoticeId = Annotated[str, StringConstraints(pattern=r"^\d{1,10}-\d{4}$")]
+OPPORTUNITY_ID_PATTERN = r"^(\d{1,10}-\d{4}|OPP-\d{1,8})$"
+OpportunityId = Annotated[str, StringConstraints(pattern=OPPORTUNITY_ID_PATTERN)]
 Deadline = Annotated[str, StringConstraints(pattern=r"^(\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?)?$")]
 Rating = Annotated[int, Field(strict=True, ge=0, le=5)]
 TenderStatus = Literal["Identified", "Qualified", "Bid/no-bid", "Submitted", "Negotiation", "Won", "Lost"]
 NoticeKind = Literal["planning", "competition", "result", "change"]
+ManualChannel = Literal["Other public portal", "Supplier portal", "Project board", "Partner network", "Direct contact"]
+Channel = Literal["TED", "Other public portal", "Supplier portal", "Project board", "Partner network", "Direct contact"]
 
 
 class Version(Schema):
@@ -76,7 +80,28 @@ class AssessmentOut(AssessmentFields):
     updated_at: datetime | None = None
 
 
+class OpportunityFields(Schema):
+    """An opportunity from a source other than TED, entered by hand."""
+
+    title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
+    channel: ManualChannel
+    platform: ShortText = Field("", description="Portal, board or partner, for example a supplier portal's name")
+    buyer: ShortText = ""
+    description: LongText = ""
+    published: date | None = None
+    deadline: Deadline = ""
+    value_eur: Money | None = None
+    url: Url | None = None
+    note: LongText = ""
+
+
+OpportunityUpdate = partial(OpportunityFields, "OpportunityPatch")
+
+
 class TenderOut(TenderIn):
+    id: OpportunityId
+    channel: Channel
+    url: str
     assessment: AssessmentOut
     score: ScoreOut
 

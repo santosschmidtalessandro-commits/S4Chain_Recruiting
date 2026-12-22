@@ -43,6 +43,7 @@ def test_demo_data_loads_once(db: Session, tenders: TestClient) -> None:
         "jobs": 3,
         "candidates": 8,
         "applications": 5,
+        "opportunities": 1,
     }
     assert not demo_data.is_empty(db)
     requests = tenders.get("/api/v1/staffing-requests").json()["items"]

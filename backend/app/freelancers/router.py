@@ -23,7 +23,7 @@ from app.freelancers.schemas import (
     RequestStatus,
     RequestUpdate,
 )
-from app.tenders.schemas import NoticeId
+from app.tenders.schemas import OpportunityId
 
 router = APIRouter(tags=["Freelancers"])
 
@@ -91,7 +91,7 @@ def list_requests(
     _user: CurrentUser,
     paging: PageParams,
     status_: Annotated[RequestStatus | None, Query(alias="status")] = None,
-    tender_id: Annotated[NoticeId | None, Query(alias="tenderId")] = None,
+    tender_id: Annotated[OpportunityId | None, Query(alias="tenderId")] = None,
 ) -> Page[RequestOut]:
     items, total = service.list_requests(
         db, limit=paging.limit, offset=paging.offset, status_=status_, tender_id=tender_id

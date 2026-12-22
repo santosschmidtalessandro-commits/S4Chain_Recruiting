@@ -1,14 +1,25 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Body, Path, Query
+from fastapi import APIRouter, Body, Path, Query, status
 
 from app.core.deps import DB, CurrentUser, PageParams
 from app.core.schemas import Page
 from app.tenders import service
-from app.tenders.schemas import AssessmentUpdate, ImportResult, NoticeKind, TenderIn, TenderOut, TenderStatus
+from app.tenders.schemas import (
+    OPPORTUNITY_ID_PATTERN,
+    AssessmentUpdate,
+    Channel,
+    ImportResult,
+    NoticeKind,
+    OpportunityFields,
+    OpportunityUpdate,
+    TenderIn,
+    TenderOut,
+    TenderStatus,
+)
 
 router = APIRouter(prefix="/tenders", tags=["Tenders"])
-TenderId = Annotated[str, Path(pattern=r"^\d{1,10}-\d{4}$")]
+TenderId = Annotated[str, Path(pattern=OPPORTUNITY_ID_PATTERN)]
 
 
 @router.get("")
@@ -21,6 +32,7 @@ def list_tenders(
     kind: NoticeKind | None = None,
     favourite: bool | None = None,
     open_only: Annotated[bool, Query(alias="openOnly", description="Hide tenders whose deadline has passed")] = False,
+    channel: Channel | None = None,
 ) -> Page[TenderOut]:
     """Tenders sorted by deadline, each with its assessment and suggested decision."""
     items, total = service.list_tenders(
@@ -32,8 +44,30 @@ def list_tenders(
         kind=kind,
         favourite=favourite,
         open_only=open_only,
+        channel=channel,
     )
     return Page[TenderOut](items=items, total=total, limit=paging.limit, offset=paging.offset)
+
+
+@router.post("", status_code=status.HTTP_201_CREATED)
+def create_opportunity(db: DB, user: CurrentUser, body: OpportunityFields) -> TenderOut:
+    """Adds an opportunity from a source other than TED, such as a supplier portal or project board.
+
+    It gets the number OPP-<n> and the same assessment, scoring and register as a TED notice.
+    """
+    return service.create_opportunity(db, body.model_dump(), user)
+
+
+@router.patch("/{tender_id}")
+def update_opportunity(db: DB, user: CurrentUser, tender_id: TenderId, body: OpportunityUpdate) -> TenderOut:
+    """Changes an opportunity entered by hand. TED notices change only through the import (409)."""
+    return service.update_opportunity(db, tender_id, body.model_dump(exclude_unset=True), user)
+
+
+@router.delete("/{tender_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_opportunity(db: DB, user: CurrentUser, tender_id: TenderId) -> None:
+    """Deletes an opportunity entered by hand. Linked staffing requests stay, without the link."""
+    service.delete_opportunity(db, tender_id, user)
 
 
 @router.get("/{tender_id}")

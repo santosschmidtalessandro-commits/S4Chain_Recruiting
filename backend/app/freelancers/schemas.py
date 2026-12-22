@@ -7,7 +7,7 @@ from app.core import clock
 from app.core.config import get_settings
 from app.core.personal import PersonalDataFields
 from app.core.schemas import Email, LongText, Money, Name, Schema, ScoreOut, ShortText, Tags, Url, partial
-from app.tenders.schemas import NoticeId
+from app.tenders.schemas import OpportunityId
 
 Rating = Annotated[int, Field(strict=True, ge=1, le=5)]
 ProfileType = Literal[
@@ -76,7 +76,7 @@ class FreelancerRef(Schema):
 
 class RequestFields(Schema):
     title: Name
-    tender_id: NoticeId | None = None
+    tender_id: OpportunityId | None = None
     profile_type: ProfileType
     sap_modules: Tags = []
     scope: LongText = ""

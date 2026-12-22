@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.core.crud import create_entity, get_or_404, paginate, tag_filter, update_entity
 from app.core.personal import with_retention
-from app.recruiting.models import Application, Candidate, Job
+from app.recruiting.models import Application, ApplicationStage, Candidate, Job
 from app.recruiting.schemas import ApplicationOut, CandidateOut, CandidateRef, JobDetail, JobOut, JobRef
 from app.recruiting.scoring import evaluate
 
@@ -128,12 +128,23 @@ def create_application(db: Session, job_id: int, data: dict[str, Any], user_id: 
     if exists:
         raise HTTPException(status.HTTP_409_CONFLICT, "This candidate is already in the pipeline for this job")
     obj = create_entity(db, Application, {**data, "job_id": job_id}, user_id=user_id, entity=APPLICATION, personal=True)
+    _record_stage(db, obj)
     return application_out(obj)
 
 
 def update_application(db: Session, application_id: int, data: dict[str, Any], user_id: int) -> ApplicationOut:
     obj = get_or_404(db, Application, application_id, "Application")
-    return application_out(update_entity(db, obj, data, user_id=user_id, entity=APPLICATION, personal=True))
+    before = obj.stage
+    update_entity(db, obj, data, user_id=user_id, entity=APPLICATION, personal=True)
+    if obj.stage != before:
+        _record_stage(db, obj)
+    return application_out(obj)
+
+
+def _record_stage(db: Session, application: Application) -> None:
+    """Keeps the date of each stage change for funnel and time-to-hire figures."""
+    db.add(ApplicationStage(application_id=application.id, stage=application.stage))
+    db.commit()
 
 
 def list_applications_for_candidate(db: Session, candidate_id: int) -> list[ApplicationOut]:

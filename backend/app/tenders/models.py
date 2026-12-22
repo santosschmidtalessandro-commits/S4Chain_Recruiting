@@ -8,13 +8,14 @@ from app.core.database import Base, TimestampMixin
 
 
 class Tender(TimestampMixin, Base):
-    """A public notice from TED. The notice number is the key."""
+    """An opportunity: a TED notice (key = notice number) or one entered by hand (key = OPP-<number>)."""
 
     __tablename__ = "tenders"
 
     id: Mapped[str] = mapped_column(String(32), primary_key=True)
     short_name: Mapped[str] = mapped_column(String(300), default="")
     kind: Mapped[str] = mapped_column(String(20), index=True)
+    channel: Mapped[str] = mapped_column(String(40), default="TED", index=True)
     title: Mapped[str] = mapped_column(Text)
     buyer: Mapped[str] = mapped_column(String(300), default="")
     description: Mapped[str] = mapped_column(Text, default="")

@@ -1,6 +1,7 @@
 from datetime import datetime
 from typing import Any
 
+from fastapi import HTTPException, status
 from sqlalchemy import or_, select, update
 from sqlalchemy.orm import Session
 
@@ -14,7 +15,7 @@ from app.tenders.schemas import AssessmentFields, AssessmentOut, ImportResult, T
 from app.tenders.scoring import evaluate
 
 ENTITY = "tender"
-_TENDER_FIELDS = tuple(TenderIn.model_fields)
+_TENDER_FIELDS = (*TenderIn.model_fields, "channel")
 _ASSESSMENT_FIELDS = tuple(AssessmentFields.model_fields)
 
 
@@ -41,6 +42,7 @@ def list_tenders(
     kind: str | None = None,
     favourite: bool | None = None,
     open_only: bool = False,
+    channel: str | None = None,
 ) -> tuple[list[TenderOut], int]:
     now = clock.now()
     stmt = select(Tender).outerjoin(TenderAssessment)
@@ -55,6 +57,8 @@ def list_tenders(
         stmt = stmt.where(TenderAssessment.status == status)
     if kind:
         stmt = stmt.where(Tender.kind == kind)
+    if channel:
+        stmt = stmt.where(Tender.channel == channel)
     if favourite is not None:
         stmt = stmt.where(
             TenderAssessment.favourite.is_(True)
@@ -82,6 +86,63 @@ def update_assessment(db: Session, tender_id: str, data: dict[str, Any], user: U
     db.commit()
     db.refresh(tender)
     return to_out(tender, clock.now())
+
+
+# Opportunities entered by hand
+
+
+MANUAL_PREFIX = "OPP-"
+
+
+def _manual(db: Session, tender_id: str) -> Tender:
+    tender = get_or_404(db, Tender, tender_id, "Tender")
+    if tender.channel == "TED":
+        raise HTTPException(status.HTTP_409_CONFLICT, "TED notices are changed only by the import")
+    return tender
+
+
+def _next_id(db: Session) -> str:
+    numbers = [int(i[len(MANUAL_PREFIX) :]) for i in db.scalars(select(Tender.id).where(Tender.id.like("OPP-%")))]
+    return f"{MANUAL_PREFIX}{max(numbers, default=0) + 1}"
+
+
+def _manual_values(data: dict[str, Any]) -> dict[str, Any]:
+    values = dict(data)
+    if "url" in values:
+        values["url"] = values["url"] or ""
+    if "deadline" in values:
+        values["deadline_at"] = parse_deadline(values["deadline"])
+    return values
+
+
+def create_opportunity(db: Session, data: dict[str, Any], user: User | None) -> TenderOut:
+    values = _manual_values({"published": clock.today(), "url": None, **data})
+    tender = Tender(id=_next_id(db), kind="competition", fit=0, fit_reasons=[], versions=[], **values)
+    db.add(tender)
+    db.flush()
+    user_id = user.id if user else None
+    audit.record(db, user_id=user_id, entity=ENTITY, entity_id=tender.id, action="create", changes=data)
+    db.commit()
+    db.refresh(tender)
+    return to_out(tender, clock.now())
+
+
+def update_opportunity(db: Session, tender_id: str, data: dict[str, Any], user: User) -> TenderOut:
+    tender = _manual(db, tender_id)
+    changed = apply_changes(tender, _manual_values(data), merge=frozenset())
+    if changed:
+        audit.record(db, user_id=user.id, entity=ENTITY, entity_id=tender.id, action="update", changes=changed)
+        db.commit()
+        db.refresh(tender)
+    return to_out(tender, clock.now())
+
+
+def delete_opportunity(db: Session, tender_id: str, user: User) -> None:
+    tender = _manual(db, tender_id)
+    db.execute(update(StaffingRequest).where(StaffingRequest.tender_id == tender.id).values(tender_id=None))
+    audit.record(db, user_id=user.id, entity=ENTITY, entity_id=tender.id, action="delete")
+    db.delete(tender)
+    db.commit()
 
 
 def _copy_assessment(source: TenderAssessment, target_id: str) -> TenderAssessment:

@@ -2,12 +2,25 @@ from typing import get_args
 
 import streamlit as st
 
-from app.tenders.schemas import TenderStatus
+from app.tenders.schemas import Channel, ManualChannel, TenderStatus
 from app.tenders.scoring import SCORECARD
 from demo import api
-from demo.ui import day, number, pick, ratings, run, save_changes, score_text, selected_row, tags
+from demo.ui import (
+    day,
+    delete_button,
+    number,
+    pick,
+    ratings,
+    run,
+    save_changes,
+    save_new,
+    score_text,
+    selected_row,
+    tags,
+)
 
 STATUSES = list(get_args(TenderStatus))
+CHANNELS, MANUAL = list(get_args(Channel)), list(get_args(ManualChannel))
 CARD = {
     "criteria": [{"key": c.key, "label": c.label, "weight": c.weight} for c in SCORECARD.criteria],
     "minimum": SCORECARD.minimum,
@@ -15,16 +28,48 @@ CARD = {
 }
 
 
+def opportunity_form(before: dict, key: str) -> dict:
+    after = {"title": st.text_input("Title", before.get("title", ""), key=f"{key}-title")}
+    c = st.columns(3)
+    with c[0]:
+        after["channel"] = pick("Source", MANUAL, before.get("channel"), f"{key}-channel", optional=True)
+    after["platform"] = c[1].text_input("Portal, board or partner", before.get("platform", ""), key=f"{key}-platform")
+    after["buyer"] = c[2].text_input("Buyer", before.get("buyer", ""), key=f"{key}-buyer")
+    c = st.columns(3)
+    with c[0]:
+        deadline = day("Deadline", (before.get("deadline") or "")[:10] or None, f"{key}-deadline")
+        after["deadline"] = deadline or ""
+    with c[1]:
+        after["valueEur"] = number("Estimated value (EUR)", before.get("valueEur"), f"{key}-value", 10000.0)
+    after["url"] = c[2].text_input("Link", before.get("url") or "", key=f"{key}-url") or None
+    after["description"] = st.text_area("Description", before.get("description", ""), key=f"{key}-desc")
+    return after
+
+
 def page() -> None:
     st.title("Tenders")
-    c = st.columns([3, 2, 1, 1])
+    with st.expander("Add an opportunity from another source"):
+        st.caption("For supplier portals, project boards, partners or direct requests. TED notices come by import.")
+        key = f"new-opp-{st.session_state.get('v-new-opp', 0)}"
+        with st.form(key):
+            body = opportunity_form({}, key)
+            if st.form_submit_button("Add opportunity", type="primary"):
+                save_new("/tenders", body, "Opportunity added", "v-new-opp", {"title": "Title", "channel": "Source"})
+    c = st.columns([3, 2, 2, 1, 1])
     q = c[0].text_input("Search", placeholder="Title, buyer or description")
     status = c[1].selectbox("Status", [None, *STATUSES], format_func=lambda v: "All" if v is None else v)
-    open_only = c[2].toggle("Open only", True)
-    favourites = c[3].toggle("Favourites")
+    channel = c[2].selectbox("Source", [None, *CHANNELS], format_func=lambda v: "All" if v is None else v)
+    open_only = c[3].toggle("Open only", True)
+    favourites = c[4].toggle("Favourites")
     data = run(
         lambda: api.get(
-            "/tenders", limit=200, q=q, status=status, openOnly=open_only, favourite=True if favourites else None
+            "/tenders",
+            limit=200,
+            q=q,
+            status=status,
+            channel=channel,
+            openOnly=open_only,
+            favourite=True if favourites else None,
         )
     )
     if not data:
@@ -34,6 +79,7 @@ def page() -> None:
         {
             "Title": t["title"],
             "Buyer": t["buyer"],
+            "Source": t["channel"],
             "Deadline": t["deadline"].replace("T", " ") or "No date",
             "Decision": t["score"]["label"],
             "Points": score_text(t["score"]),
@@ -52,7 +98,7 @@ def page() -> None:
         column_config={
             "Title": st.column_config.TextColumn(width=340),
             "Buyer": st.column_config.TextColumn(width=200),
-            "Notice": st.column_config.LinkColumn(display_text="TED"),
+            "Notice": st.column_config.LinkColumn(display_text="Open"),
         },
     )
     st.caption(f"{len(items)} of {data['total']} tenders. Select a row to review it.")
@@ -66,7 +112,16 @@ def detail(t: dict) -> None:
     tid, a, score = t["id"], t["assessment"], t["score"]
     st.subheader(t["title"])
     deadline = t["deadline"].replace("T", " ") or "not set"
-    st.caption(f"{t['buyer']} · deadline {deadline} · {t['kind']} · [{tid}]({t['url']})")
+    link = f"[{tid}]({t['url']})" if t["url"] else tid
+    st.caption(f"{t['buyer']} · deadline {deadline} · {t['channel']} · {link}")
+    if t["channel"] != "TED":
+        with st.expander("Edit opportunity"):
+            key = f"opp-{tid}-{st.session_state.get(f'v-opp-{tid}', 0)}"
+            with st.form(key):
+                after = opportunity_form(t, key)
+                if st.form_submit_button("Save", type="primary"):
+                    save_changes(f"/tenders/{tid}", t, after, "Opportunity saved", f"v-opp-{tid}")
+            delete_button(f"/tenders/{tid}", "opportunity", f"del-opp-{tid}")
     left, right = st.columns([1, 2])
     left.metric(
         "Suggested decision", score["label"], f"{score_text(score)} points", delta_color="off", delta_arrow="off"
