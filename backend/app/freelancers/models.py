@@ -1,10 +1,11 @@
 from datetime import date
+from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import JSON, Boolean, Date, Float, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.database import Base, TimestampMixin
+from app.core.database import Base, MoneyColumn, TimestampMixin
 from app.core.personal import PersonalDataMixin
 
 
@@ -26,7 +27,7 @@ class Freelancer(PersonalDataMixin, TimestampMixin, Base):
     certifications: Mapped[list[str]] = mapped_column(JSON, default=list)
     location: Mapped[str] = mapped_column(String(200), default="")
     work_mode: Mapped[str | None] = mapped_column(String(20))
-    day_rate_eur: Mapped[float | None] = mapped_column(Float)
+    day_rate_eur: Mapped[Decimal | None] = mapped_column(MoneyColumn)
     contract_model: Mapped[str | None] = mapped_column(String(40))
     available_from: Mapped[date | None] = mapped_column(Date)
     availability_checked_on: Mapped[date | None] = mapped_column(Date)
@@ -60,8 +61,8 @@ class StaffingRequest(TimestampMixin, Base):
     location: Mapped[str] = mapped_column(String(200), default="")
     work_mode: Mapped[str | None] = mapped_column(String(20))
     language: Mapped[str] = mapped_column(String(100), default="")
-    client_day_rate_eur: Mapped[float | None] = mapped_column(Float)
-    max_day_rate_eur: Mapped[float | None] = mapped_column(Float)
+    client_day_rate_eur: Mapped[Decimal | None] = mapped_column(MoneyColumn)
+    max_day_rate_eur: Mapped[Decimal | None] = mapped_column(MoneyColumn)
     status: Mapped[str] = mapped_column(String(20), default="Open", index=True)
     owner: Mapped[str] = mapped_column(String(300), default="")
     next_action: Mapped[str] = mapped_column(Text, default="")
@@ -84,9 +85,9 @@ class Proposal(TimestampMixin, Base):
     status: Mapped[str] = mapped_column(String(20), default="Identified", index=True)
     mandatory_criteria_met: Mapped[bool | None] = mapped_column(Boolean)
     compliance: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
-    contractor_day_rate_eur: Mapped[float | None] = mapped_column(Float)
-    expenses_per_day_eur: Mapped[float | None] = mapped_column(Float)
-    intermediary_fee_per_day_eur: Mapped[float | None] = mapped_column(Float)
+    contractor_day_rate_eur: Mapped[Decimal | None] = mapped_column(MoneyColumn)
+    expenses_per_day_eur: Mapped[Decimal | None] = mapped_column(MoneyColumn)
+    intermediary_fee_per_day_eur: Mapped[Decimal | None] = mapped_column(MoneyColumn)
     billing_model: Mapped[str | None] = mapped_column(String(20))
     hours_per_day: Mapped[float | None] = mapped_column(Float)
     payment_terms_days: Mapped[int | None] = mapped_column(Integer)

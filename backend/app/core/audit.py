@@ -1,6 +1,7 @@
 """Change log: who changed what and when."""
 
 from datetime import date, datetime
+from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import JSON, DateTime, ForeignKey, Index, String
@@ -25,6 +26,8 @@ class AuditEntry(Base):
 def _plain(value: Any) -> Any:
     if isinstance(value, date | datetime):
         return value.isoformat()
+    if isinstance(value, Decimal):
+        return float(value)
     return value
 
 

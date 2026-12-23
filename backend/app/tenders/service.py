@@ -11,7 +11,7 @@ from app.core.audit import AuditEntry
 from app.core.crud import apply_changes, get_or_404, paginate
 from app.freelancers.models import StaffingRequest
 from app.tenders.models import Tender, TenderAssessment
-from app.tenders.schemas import AssessmentFields, AssessmentOut, ImportResult, TenderIn, TenderOut
+from app.tenders.schemas import NEXT_STATUSES, AssessmentFields, AssessmentOut, ImportResult, TenderIn, TenderOut
 from app.tenders.scoring import evaluate
 
 ENTITY = "tender"
@@ -78,6 +78,13 @@ def get_tender(db: Session, tender_id: str) -> TenderOut:
 
 def update_assessment(db: Session, tender_id: str, data: dict[str, Any], user: User) -> TenderOut:
     tender = get_or_404(db, Tender, tender_id, "Tender")
+    current = tender.assessment.status if tender.assessment else "Identified"
+    wanted = data.get("status", current)
+    if wanted != current and wanted not in NEXT_STATUSES[current]:
+        allowed = ", ".join(NEXT_STATUSES[current])
+        raise HTTPException(
+            status.HTTP_409_CONFLICT, f"A tender cannot move from {current} to {wanted}. Possible next: {allowed}."
+        )
     if tender.assessment is None:
         tender.assessment = TenderAssessment(tender_id=tender.id, scores={}, sap_modules=[])
     changed = apply_changes(tender.assessment, data)

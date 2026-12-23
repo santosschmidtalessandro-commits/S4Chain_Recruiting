@@ -85,7 +85,8 @@ Each area follows the same layout: `models.py` (tables), `schemas.py` (API forma
 Every endpoint except `/health` and the sign-in needs a token: `POST /api/v1/auth/token` with user name and
 password, then send `Authorization: Bearer <token>`. In the API documentation, use **Authorize**.
 
-JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `items` and `total`.
+JSON uses camelCase. Amounts in euros are numbers with at most two decimal places; the backend calculates them
+exactly (as decimals), so 1200.10 − 950.05 − 49.95 − 0.10 is exactly 200. Lists support `limit` (up to 200) and `offset` and return `items` and `total`.
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -134,7 +135,7 @@ JSON uses camelCase. Lists support `limit` (up to 200) and `offset` and return `
 | 403 | Administrator rights required |
 | 404 | Unknown record |
 | 502 | TED could not be reached or rejected the search |
-| 409 | A TED notice changed by hand, the same freelancer proposed twice for one request, or the same candidate twice for one job |
+| 409 | A status change out of order, a TED notice changed by hand, the same freelancer proposed twice for one request, or the same candidate twice for one job |
 | 422 | Invalid field or value; nothing is saved |
 
 ## Live TED import
@@ -168,12 +169,31 @@ Every tender shows its `channel`: `TED`, `Other public portal`, `Supplier portal
 | Field | Values |
 |---|---|
 | `scores` | `technicalFit`, `references`, `capacity`, `commercial`, `strategic`: 0 to 5, or `null` if not rated |
-| `status` | `Identified`, `Qualified`, `Bid/no-bid`, `Submitted`, `Negotiation`, `Won`, `Lost` |
+| `status` | `Identified`, `Qualified`, `Bid/no-bid`, `Submitted`, `Negotiation`, `Won`, `Lost`, `No bid`; only in the order below |
 | `blocker`, `owner`, `nextAction`, `lot`, `contact`, `eligibility` | Text |
 | `mandatoryCriteriaMet`, `favourite` | true or false |
 | `followUpOn` | Date |
 | `sapModules` | List of text |
 | `availableConsultants`, `revenuePotentialEur`, `marginPercent` | Numbers; margin from -100 to 100 |
+| `nextStatuses` | Read only: the statuses the tender may move to next, for building the status choice |
+
+### Status order
+
+A tender moves forward through the bid process. A status change out of this order answers 409 and saves nothing of
+that request.
+
+| From | May move to |
+|---|---|
+| `Identified` | `Qualified`, `No bid` |
+| `Qualified` | `Bid/no-bid`, `No bid`, back to `Identified` |
+| `Bid/no-bid` | `Submitted`, `No bid`, back to `Qualified` |
+| `Submitted` | `Negotiation`, `Won`, `Lost` |
+| `Negotiation` | `Won`, `Lost`, back to `Submitted` |
+| `Won`, `Lost` | Reopened to `Negotiation` only, to correct a result |
+| `No bid` | Reopened to `Identified` |
+
+`No bid` means the company decided not to bid; `Lost` means a submitted bid was not accepted. Only `Won` and
+`Lost` count towards the win rate.
 
 ## Freelancer fields
 
@@ -293,7 +313,7 @@ Targets are the illustrative monthly planning values from the concepts, not benc
 
 | Area | Indicators |
 |---|---|
-| Project acquisition | New opportunities by source; qualified, bids submitted, won and lost in the period (from the change log); win rate and open pipeline value |
+| Project acquisition | New opportunities by source; qualified, bids submitted, won, lost and no bid in the period (from the change log); win rate and open pipeline value |
 | Freelancer sourcing | New and open requests, proposals per open request, days to the first proposal, average margin, availability to check |
 | Recruiting | Identified, contacted, responses and response rate, initial and technical interviews, offers, hires, offer acceptance, time to hire |
 
@@ -316,4 +336,6 @@ The history holds no personal data and is deleted with the application.
 - The live TED import runs when started (command or endpoint); it is not scheduled by the application itself.
 - Deletion is triggered by an administrator or by running `purge-expired`, for example as a daily scheduled task.
   It does not run on its own yet.
+- SQLite has no exact decimal type: amounts are stored as floating point and read back rounded to whole cents,
+  which is exact for the allowed range. A PostgreSQL database stores them as exact `NUMERIC(12, 2)`.
 - Both roles have full access to all three areas, except deletion runs. Finer roles can be added later.

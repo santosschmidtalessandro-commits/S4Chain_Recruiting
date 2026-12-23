@@ -1,5 +1,7 @@
 """Freelancer assessment: six weighted criteria rated 1 to 5. Profiles from 80 points are prioritised."""
 
+from decimal import ROUND_HALF_UP, Decimal
+
 from app.core.schemas import ScoreOut
 from app.core.scoring import Criterion, Scorecard
 from app.freelancers.models import Proposal
@@ -54,8 +56,8 @@ def commercials(proposal: Proposal) -> Commercials:
     fee = proposal.intermediary_fee_per_day_eur
     contribution = margin = None
     if client and contractor is not None:
-        contribution = round(client - contractor - (expenses or 0) - (fee or 0), 2)
-        margin = round(contribution / client * 100, 1)
+        contribution = client - contractor - (expenses or 0) - (fee or 0)
+        margin = float((contribution * 100 / client).quantize(Decimal("0.1"), ROUND_HALF_UP))
     return Commercials(
         client_day_rate_eur=client,
         contractor_day_rate_eur=contractor,

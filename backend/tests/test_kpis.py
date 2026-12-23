@@ -50,15 +50,17 @@ def test_invalid_opportunities_are_refused(api: TestClient) -> None:
 
 def test_acquisition_kpis(tenders: TestClient) -> None:
     tenders.post("/api/v1/tenders", json=OPPORTUNITY)
-    ids = [t["id"] for t in tenders.get("/api/v1/tenders", params={"limit": 4}).json()["items"]]
-    for tid, status, revenue in zip(
-        ids, ["Qualified", "Submitted", "Won", "Lost"], [100000, 200000, 50000, 70000], strict=True
-    ):
-        tenders.patch(f"/api/v1/tenders/{tid}/assessment", json={"status": status, "revenuePotentialEur": revenue})
+    ids = [t["id"] for t in tenders.get("/api/v1/tenders", params={"limit": 5}).json()["items"]]
+    bid = ["Qualified", "Bid/no-bid", "Submitted"]
+    paths = [["Qualified"], bid, [*bid, "Won"], [*bid, "Lost"], ["No bid"]]
+    for tid, path, revenue in zip(ids, paths, [100000, 200000, 50000, 70000, 10000], strict=True):
+        for status in path:
+            body = {"status": status, "revenuePotentialEur": revenue}
+            assert tenders.patch(f"/api/v1/tenders/{tid}/assessment", json=body).status_code == 200
     data = tenders.get("/api/v1/kpis").json()
     a = data["acquisition"]
     assert a["newOpportunities"] == 21 and a["newByChannel"] == {"TED": 20, "Supplier portal": 1}
-    assert (a["qualified"], a["bidsSubmitted"], a["won"], a["lost"]) == (1, 1, 1, 1)
+    assert (a["qualified"], a["bidsSubmitted"], a["won"], a["lost"], a["noBid"]) == (4, 3, 1, 1, 1)
     assert a["winRatePercent"] == 50 and a["openPipelineValueEur"] == 300000
     assert data["days"] == 30 and a["targets"]["bidsSubmitted"] == "4 per month"
     assert tenders.get("/api/v1/kpis", params={"days": 0}).status_code == 422

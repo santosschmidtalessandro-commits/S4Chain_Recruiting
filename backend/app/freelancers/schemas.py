@@ -6,7 +6,7 @@ from pydantic import Field, computed_field
 from app.core import clock
 from app.core.config import get_settings
 from app.core.personal import PersonalDataFields
-from app.core.schemas import Email, LongText, Money, Name, Schema, ScoreOut, ShortText, Tags, Url, partial
+from app.core.schemas import Amount, Email, LongText, Money, Name, Schema, ScoreOut, ShortText, Tags, Url, partial
 from app.tenders.schemas import OpportunityId
 
 Rating = Annotated[int, Field(strict=True, ge=1, le=5)]
@@ -156,11 +156,11 @@ class ProposalUpdate(partial(ProposalFields, "ProposalPatch")):  # type: ignore[
 
 
 class Commercials(Schema):
-    client_day_rate_eur: float | None
-    contractor_day_rate_eur: float | None
-    expenses_per_day_eur: float | None
-    intermediary_fee_per_day_eur: float | None
-    contribution_per_day_eur: float | None = Field(
+    client_day_rate_eur: Amount | None
+    contractor_day_rate_eur: Amount | None
+    expenses_per_day_eur: Amount | None
+    intermediary_fee_per_day_eur: Amount | None
+    contribution_per_day_eur: Amount | None = Field(
         description="Client rate minus contractor rate, expenses and intermediary fee, per day"
     )
     margin_percent: float | None = Field(description="Contribution as a share of the client rate, before overheads")

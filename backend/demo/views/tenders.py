@@ -169,7 +169,7 @@ def detail(t: dict) -> None:
             )
         with register:
             st.markdown("**Opportunity register**")
-            after["status"] = pick("Status", STATUSES, a["status"], f"{key}-status")
+            after["status"] = pick("Status", [a["status"], *a["nextStatuses"]], a["status"], f"{key}-status")
             after["favourite"] = st.checkbox("Favourite", a["favourite"], key=f"{key}-fav")
             after["owner"] = st.text_input("Owner", a["owner"], key=f"{key}-owner")
             after["nextAction"] = st.text_input("Next action", a["nextAction"], key=f"{key}-next")

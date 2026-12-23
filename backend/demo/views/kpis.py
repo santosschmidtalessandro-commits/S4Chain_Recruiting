@@ -31,7 +31,7 @@ def page() -> None:
             ("New opportunities", a["newOpportunities"], t["newOpportunities"]),
             ("Qualified", a["qualified"], t["qualified"]),
             ("Bids submitted", a["bidsSubmitted"], t["bidsSubmitted"]),
-            ("Won / lost", f"{a['won']} / {a['lost']}", None),
+            ("Won / lost / no bid", f"{a['won']} / {a['lost']} / {a['noBid']}", None),
         ]
     )
     _row(

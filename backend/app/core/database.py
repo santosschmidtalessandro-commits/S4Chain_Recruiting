@@ -1,10 +1,12 @@
 """Database engine, session handling and shared column types."""
 
+import warnings
 from collections.abc import Iterator
 from datetime import UTC, datetime
 from functools import lru_cache
 
-from sqlalchemy import DateTime, Engine, create_engine, event
+from sqlalchemy import DateTime, Engine, Numeric, create_engine, event
+from sqlalchemy.exc import SAWarning
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 
 from app.core.config import get_settings
@@ -12,6 +14,12 @@ from app.core.config import get_settings
 
 def utcnow() -> datetime:
     return datetime.now(UTC)
+
+
+# Money columns: exact NUMERIC in databases that have it (PostgreSQL). SQLite keeps numbers as floating point;
+# amounts below 100 million with two decimals are read back exactly, so its warning about this is not needed.
+MoneyColumn = Numeric(12, 2)
+warnings.filterwarnings("ignore", message=r"Dialect sqlite\+pysqlite does \*not\* support Decimal", category=SAWarning)
 
 
 class Base(DeclarativeBase):

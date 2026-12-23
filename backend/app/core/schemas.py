@@ -1,9 +1,10 @@
 """Shared schema base, partial-update helper and paging."""
 
 import copy
+from decimal import Decimal
 from typing import Annotated, Generic, TypeVar
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, create_model
+from pydantic import BaseModel, ConfigDict, Field, PlainSerializer, StringConstraints, create_model
 from pydantic.alias_generators import to_camel
 
 T = TypeVar("T")
@@ -16,7 +17,11 @@ Url = Annotated[str, StringConstraints(strip_whitespace=True, max_length=2000, p
 Tags = Annotated[
     list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]], Field(max_length=50)
 ]
-Money = Annotated[float, Field(ge=0, le=100_000_000)]
+# Money is calculated exactly as Decimal with at most two decimal places (cents). In JSON it stays a number.
+AsJsonNumber = PlainSerializer(float, return_type=float, when_used="json")
+Money = Annotated[Decimal, Field(ge=0, le=100_000_000, max_digits=11, decimal_places=2), AsJsonNumber]
+Amount = Annotated[Decimal, AsJsonNumber]
+"""A calculated amount in euros, which may be negative (for example a contribution)."""
 
 
 class Schema(BaseModel):

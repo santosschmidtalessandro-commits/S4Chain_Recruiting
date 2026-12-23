@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from typing import Annotated, Literal
 
-from pydantic import Field, StringConstraints
+from pydantic import Field, StringConstraints, computed_field
 
 from app.core.schemas import LongText, Money, Schema, ScoreOut, ShortText, Tags, Url, partial
 
@@ -10,7 +10,19 @@ OPPORTUNITY_ID_PATTERN = r"^(\d{1,10}-\d{4}|OPP-\d{1,8})$"
 OpportunityId = Annotated[str, StringConstraints(pattern=OPPORTUNITY_ID_PATTERN)]
 Deadline = Annotated[str, StringConstraints(pattern=r"^(\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?)?$")]
 Rating = Annotated[int, Field(strict=True, ge=0, le=5)]
-TenderStatus = Literal["Identified", "Qualified", "Bid/no-bid", "Submitted", "Negotiation", "Won", "Lost"]
+TenderStatus = Literal["Identified", "Qualified", "Bid/no-bid", "Submitted", "Negotiation", "Won", "Lost", "No bid"]
+NEXT_STATUSES: dict[str, tuple[str, ...]] = {
+    "Identified": ("Qualified", "No bid"),
+    "Qualified": ("Identified", "Bid/no-bid", "No bid"),
+    "Bid/no-bid": ("Qualified", "Submitted", "No bid"),
+    "Submitted": ("Negotiation", "Won", "Lost"),
+    "Negotiation": ("Submitted", "Won", "Lost"),
+    "Won": ("Negotiation",),
+    "Lost": ("Negotiation",),
+    "No bid": ("Identified",),
+}
+"""Status changes a tender may make: forward through the bid process, one step back to correct a mistake,
+"No bid" until the bid is submitted, and a closed tender reopened only to the step before the result."""
 NoticeKind = Literal["planning", "competition", "result", "change"]
 ManualChannel = Literal["Other public portal", "Supplier portal", "Project board", "Partner network", "Direct contact"]
 Channel = Literal["TED", "Other public portal", "Supplier portal", "Project board", "Partner network", "Direct contact"]
@@ -78,6 +90,11 @@ class AssessmentUpdate(partial(AssessmentFields, "AssessmentPatch")):  # type: i
 
 class AssessmentOut(AssessmentFields):
     updated_at: datetime | None = None
+
+    @computed_field(description="Statuses this tender may move to next")  # type: ignore[prop-decorator]
+    @property
+    def next_statuses(self) -> list[TenderStatus]:
+        return list(NEXT_STATUSES[self.status])  # type: ignore[arg-type]
 
 
 class OpportunityFields(Schema):

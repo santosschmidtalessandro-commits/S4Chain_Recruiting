@@ -1,10 +1,11 @@
 from datetime import date, datetime
+from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import JSON, Boolean, Date, DateTime, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.database import Base, TimestampMixin
+from app.core.database import Base, MoneyColumn, TimestampMixin
 
 
 class Tender(TimestampMixin, Base):
@@ -23,7 +24,7 @@ class Tender(TimestampMixin, Base):
     deadline: Mapped[str] = mapped_column(String(16), default="")
     deadline_at: Mapped[datetime | None] = mapped_column(DateTime, index=True)
     deadline_moved_from: Mapped[str] = mapped_column(String(16), default="")
-    value_eur: Mapped[float | None] = mapped_column(Float)
+    value_eur: Mapped[Decimal | None] = mapped_column(MoneyColumn)
     sme_suitable: Mapped[bool | None] = mapped_column(Boolean)
     platform: Mapped[str] = mapped_column(String(300), default="")
     note: Mapped[str] = mapped_column(Text, default="")
@@ -56,7 +57,7 @@ class TenderAssessment(TimestampMixin, Base):
     contact: Mapped[str] = mapped_column(String(300), default="")
     eligibility: Mapped[str] = mapped_column(Text, default="")
     available_consultants: Mapped[int | None] = mapped_column(Integer)
-    revenue_potential_eur: Mapped[float | None] = mapped_column(Float)
+    revenue_potential_eur: Mapped[Decimal | None] = mapped_column(MoneyColumn)
     margin_percent: Mapped[float | None] = mapped_column(Float)
 
     tender: Mapped[Tender] = relationship(back_populates="assessment")

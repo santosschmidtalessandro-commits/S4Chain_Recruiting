@@ -96,10 +96,10 @@ def test_new_version_takes_over_assessment_request_and_history(tenders: TestClie
 def test_changes_are_logged_with_user(tenders: TestClient) -> None:
     tenders.patch(URL, json={"favourite": True, "status": "Qualified"})
     assert [t["id"] for t in all_tenders(tenders, favourite=True)] == [ID]
-    tenders.patch(URL, json={"status": "Won"})
-    tenders.patch(URL, json={"status": "Won"})  # no change, no entry
+    tenders.patch(URL, json={"status": "Bid/no-bid"})
+    tenders.patch(URL, json={"status": "Bid/no-bid"})  # no change, no entry
     log = tenders.get("/api/v1/audit", params={"entity": "tender", "entityId": ID}).json()["items"]
-    assert [e["changes"]["status"] for e in log] == ["Won", "Qualified"]
+    assert [e["changes"]["status"] for e in log] == ["Bid/no-bid", "Qualified"]
     assert {e["username"] for e in log} == {"admin.user"}
 
 

@@ -7,14 +7,16 @@ planning values from the concepts; they are guidance, not benchmarks.
 
 from collections import Counter, defaultdict
 from datetime import UTC, date, datetime, timedelta
+from decimal import Decimal
 from statistics import mean
 
+from pydantic import Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core import clock
 from app.core.audit import AuditEntry
-from app.core.schemas import Schema
+from app.core.schemas import Amount, Schema
 from app.freelancers import scoring as freelancer_scoring
 from app.freelancers.models import Freelancer, StaffingRequest
 from app.freelancers.service import stale_availability
@@ -22,6 +24,7 @@ from app.recruiting.models import Application, ApplicationStage
 from app.tenders.models import Tender, TenderAssessment
 
 OPEN_PIPELINE = ("Qualified", "Bid/no-bid", "Submitted", "Negotiation")
+CENT = Decimal("0.01")
 
 
 class AcquisitionKpis(Schema):
@@ -30,8 +33,9 @@ class AcquisitionKpis(Schema):
     bids_submitted: int
     won: int
     lost: int
+    no_bid: int = Field(description="Tenders dropped before a bid was submitted")
     win_rate_percent: float | None
-    open_pipeline_value_eur: float
+    open_pipeline_value_eur: Amount
     new_by_channel: dict[str, int]
     targets: dict[str, str]
 
@@ -103,8 +107,9 @@ def acquisition(db: Session, start: datetime) -> AcquisitionKpis:
         bids_submitted=len(reached["Submitted"]),
         won=len(reached["Won"]),
         lost=len(reached["Lost"]),
+        no_bid=len(reached["No bid"]),
         win_rate_percent=_percent(statuses["Won"], statuses["Won"] + statuses["Lost"]),
-        open_pipeline_value_eur=float(pipeline or 0),
+        open_pipeline_value_eur=Decimal(pipeline or 0).quantize(CENT),
         new_by_channel=by_channel,
         targets={"newOpportunities": "40 per month", "qualified": "12 per month", "bidsSubmitted": "4 per month"},
     )

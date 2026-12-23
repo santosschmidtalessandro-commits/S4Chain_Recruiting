@@ -8,6 +8,7 @@ when SAP appears in its title or procedure description; the rest is counted as s
 import re
 import time
 from collections.abc import Iterator
+from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
 import httpx
@@ -107,14 +108,14 @@ def _deadline(notice: dict[str, Any]) -> str:
     return ""
 
 
-def _value(notice: dict[str, Any]) -> float | None:
+def _value(notice: dict[str, Any]) -> Decimal | None:
     currency = _text(notice.get("estimated-value-cur-proc"))
     raw = notice.get("estimated-value-proc")
     if raw in (None, "") or (currency and currency != "EUR"):
         return None
     try:
-        return round(float(raw[0] if isinstance(raw, list) else raw), 2)
-    except (TypeError, ValueError):
+        return Decimal(str(raw[0] if isinstance(raw, list) else raw)).quantize(Decimal("0.01"), ROUND_HALF_UP)
+    except (TypeError, ValueError, ArithmeticError):
         return None
 
 
