@@ -38,6 +38,20 @@ def paginate(db: Session, stmt: Select, limit: int, offset: int) -> tuple[list[A
     return items, total
 
 
+STALE = "Someone else saved a change to this record after you loaded it. Reload it and make your change again."
+
+
+def check_version(obj: object | None, data: dict[str, Any]) -> None:
+    """Takes `version` out of the change and refuses the change if the record has moved on since that version.
+
+    Without `version` the change is applied as before (last save wins).
+    """
+    expected = data.pop("version", None)
+    current = getattr(obj, "version", 0) if obj is not None else 0
+    if expected is not None and expected != current:
+        raise HTTPException(status.HTTP_409_CONFLICT, f"{STALE} (Your version: {expected}, current: {current}.)")
+
+
 def create_entity(
     db: Session, model: type[M], data: dict[str, Any], *, user_id: int, entity: str, personal: bool = False
 ) -> M:
@@ -55,6 +69,7 @@ def create_entity(
 def update_entity(db: Session, obj: M, data: dict[str, Any], *, user_id: int, entity: str, personal: bool = False) -> M:
     from app.core import audit
 
+    check_version(obj, data)
     changed = apply_changes(obj, data)
     if changed:
         audit.record(

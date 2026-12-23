@@ -4,7 +4,7 @@ from typing import Annotated, Literal
 from pydantic import Field
 
 from app.core.personal import PersonalDataFields
-from app.core.schemas import Email, LongText, Name, Schema, ScoreOut, ShortText, Tags, Url, partial
+from app.core.schemas import Email, LongText, Name, Schema, ScoreOut, ShortText, Tags, Url, VersionCheck, partial
 from app.freelancers.schemas import WorkMode
 
 Rating = Annotated[int, Field(strict=True, ge=1, le=5)]
@@ -65,11 +65,13 @@ class JobFields(Schema):
     next_action: LongText = ""
 
 
-JobUpdate = partial(JobFields, "JobPatch")
+class JobUpdate(partial(JobFields, "JobPatch"), VersionCheck):  # type: ignore[misc]
+    pass
 
 
 class JobOut(JobFields):
     id: int
+    version: int
     application_count: int
     created_at: datetime
     updated_at: datetime
@@ -100,12 +102,13 @@ class CandidateFields(PersonalDataFields):
     notes: LongText = ""
 
 
-class CandidateUpdate(partial(CandidateFields, "CandidatePatch")):  # type: ignore[misc]
+class CandidateUpdate(partial(CandidateFields, "CandidatePatch"), VersionCheck):  # type: ignore[misc]
     retention_until: date = None  # type: ignore[assignment]
 
 
 class CandidateOut(CandidateFields):
     id: int
+    version: int
     retention_until: date
     created_at: datetime
     updated_at: datetime
@@ -135,7 +138,7 @@ class ApplicationCreate(ApplicationFields):
     candidate_id: int
 
 
-class ApplicationUpdate(partial(ApplicationFields, "ApplicationPatch")):  # type: ignore[misc]
+class ApplicationUpdate(partial(ApplicationFields, "ApplicationPatch"), VersionCheck):  # type: ignore[misc]
     scores: CandidateScores = None  # type: ignore[assignment]
 
 
@@ -152,6 +155,7 @@ class JobRef(Schema):
 
 class ApplicationOut(ApplicationFields):
     id: int
+    version: int
     candidate: CandidateRef
     job: JobRef
     score: ScoreOut

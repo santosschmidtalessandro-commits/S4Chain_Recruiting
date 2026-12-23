@@ -5,11 +5,11 @@ from typing import Any
 from sqlalchemy import JSON, Boolean, Date, Float, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.database import Base, MoneyColumn, TimestampMixin
+from app.core.database import Base, MoneyColumn, TimestampMixin, VersionMixin
 from app.core.personal import PersonalDataMixin
 
 
-class Freelancer(PersonalDataMixin, TimestampMixin, Base):
+class Freelancer(PersonalDataMixin, VersionMixin, TimestampMixin, Base):
     """An independent consultant in the contractor pool."""
 
     __tablename__ = "freelancers"
@@ -42,7 +42,7 @@ class Freelancer(PersonalDataMixin, TimestampMixin, Base):
     )
 
 
-class StaffingRequest(TimestampMixin, Base):
+class StaffingRequest(VersionMixin, TimestampMixin, Base):
     """A project role to fill, optionally for a tender."""
 
     __tablename__ = "staffing_requests"
@@ -72,7 +72,7 @@ class StaffingRequest(TimestampMixin, Base):
     )
 
 
-class Proposal(TimestampMixin, Base):
+class Proposal(VersionMixin, TimestampMixin, Base):
     """A freelancer considered for a staffing request, with ratings and approval gates."""
 
     __tablename__ = "proposals"

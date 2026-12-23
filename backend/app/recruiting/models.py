@@ -4,11 +4,11 @@ from typing import Any
 from sqlalchemy import JSON, Boolean, Date, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.database import Base, TimestampMixin, utcnow
+from app.core.database import Base, TimestampMixin, VersionMixin, utcnow
 from app.core.personal import PersonalDataMixin
 
 
-class Job(TimestampMixin, Base):
+class Job(VersionMixin, TimestampMixin, Base):
     """A permanent position to fill."""
 
     __tablename__ = "jobs"
@@ -31,7 +31,7 @@ class Job(TimestampMixin, Base):
     )
 
 
-class Candidate(PersonalDataMixin, TimestampMixin, Base):
+class Candidate(PersonalDataMixin, VersionMixin, TimestampMixin, Base):
     """A person considered for permanent employment, or kept in the talent pool."""
 
     __tablename__ = "candidates"
@@ -63,7 +63,7 @@ class Candidate(PersonalDataMixin, TimestampMixin, Base):
     )
 
 
-class Application(TimestampMixin, Base):
+class Application(VersionMixin, TimestampMixin, Base):
     """A candidate in the pipeline for one job, with ratings and stage."""
 
     __tablename__ = "applications"

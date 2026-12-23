@@ -119,6 +119,9 @@ user and role. All endpoints, fields and error codes are in [`backend/README.md`
 in the API documentation (button **Authorize**). The demo in `backend/demo/` shows each screen working against the
 API.
 
+When saving a change, send back the record's `version` as loaded. A 409 answer then means someone else changed the
+record in the meantime: reload it and apply the change again.
+
 ### Every day after that
 
 ```powershell

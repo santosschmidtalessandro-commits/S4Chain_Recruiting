@@ -6,7 +6,20 @@ from pydantic import Field, computed_field
 from app.core import clock
 from app.core.config import get_settings
 from app.core.personal import PersonalDataFields
-from app.core.schemas import Amount, Email, LongText, Money, Name, Schema, ScoreOut, ShortText, Tags, Url, partial
+from app.core.schemas import (
+    Amount,
+    Email,
+    LongText,
+    Money,
+    Name,
+    Schema,
+    ScoreOut,
+    ShortText,
+    Tags,
+    Url,
+    VersionCheck,
+    partial,
+)
 from app.tenders.schemas import OpportunityId
 
 Rating = Annotated[int, Field(strict=True, ge=1, le=5)]
@@ -51,12 +64,13 @@ class FreelancerFields(PersonalDataFields):
     notes: LongText = ""
 
 
-class FreelancerUpdate(partial(FreelancerFields, "FreelancerPatch")):  # type: ignore[misc]
+class FreelancerUpdate(partial(FreelancerFields, "FreelancerPatch"), VersionCheck):  # type: ignore[misc]
     retention_until: date = None  # type: ignore[assignment]
 
 
 class FreelancerOut(FreelancerFields):
     id: int
+    version: int
     retention_until: date
     created_at: datetime
     updated_at: datetime
@@ -95,11 +109,13 @@ class RequestFields(Schema):
     next_action: LongText = ""
 
 
-RequestUpdate = partial(RequestFields, "RequestPatch")
+class RequestUpdate(partial(RequestFields, "RequestPatch"), VersionCheck):  # type: ignore[misc]
+    pass
 
 
 class RequestOut(RequestFields):
     id: int
+    version: int
     proposal_count: int
     created_at: datetime
     updated_at: datetime
@@ -150,7 +166,7 @@ class ProposalCreate(ProposalFields):
     freelancer_id: int
 
 
-class ProposalUpdate(partial(ProposalFields, "ProposalPatch")):  # type: ignore[misc]
+class ProposalUpdate(partial(ProposalFields, "ProposalPatch"), VersionCheck):  # type: ignore[misc]
     scores: FreelancerScores = None  # type: ignore[assignment]
     compliance: ComplianceChecks = None  # type: ignore[assignment]
 
@@ -168,6 +184,7 @@ class Commercials(Schema):
 
 class ProposalOut(ProposalFields):
     id: int
+    version: int
     freelancer: FreelancerRef
     request: RequestRef
     score: ScoreOut

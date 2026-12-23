@@ -24,6 +24,7 @@ def application_out(a: Application) -> ApplicationOut:
             f: getattr(a, f)
             for f in (
                 "id",
+                "version",
                 "scores",
                 "stage",
                 "mandatory_requirements_met",

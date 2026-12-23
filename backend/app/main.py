@@ -5,10 +5,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm.exc import StaleDataError
 
 from app import __version__
 from app.auth.router import router as auth_router
 from app.core.config import get_settings
+from app.core.crud import STALE
 from app.core.deps import DB
 from app.core.router import router as overview_router
 from app.freelancers.router import router as freelancers_router
@@ -49,6 +51,10 @@ def create_app() -> FastAPI:
     @app.exception_handler(IntegrityError)
     async def _conflict(_request: Request, _exc: IntegrityError) -> JSONResponse:
         return JSONResponse({"detail": "The change conflicts with existing data"}, status.HTTP_409_CONFLICT)
+
+    @app.exception_handler(StaleDataError)
+    async def _stale(_request: Request, _exc: StaleDataError) -> JSONResponse:
+        return JSONResponse({"detail": STALE}, status.HTTP_409_CONFLICT)
 
     @app.get("/health", tags=["Overview"])
     def health(db: DB) -> dict[str, str]:

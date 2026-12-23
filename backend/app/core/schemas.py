@@ -32,6 +32,14 @@ class Schema(BaseModel):
     )
 
 
+class VersionCheck(Schema):
+    """Optional on every change: the `version` the client loaded. A record changed since then answers 409."""
+
+    version: (
+        Annotated[int, Field(ge=0, description="Version you loaded; leave out to save without the check")] | None
+    ) = None
+
+
 S = TypeVar("S", bound=BaseModel)
 
 

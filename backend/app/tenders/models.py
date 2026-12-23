@@ -5,10 +5,10 @@ from typing import Any
 from sqlalchemy import JSON, Boolean, Date, DateTime, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.core.database import Base, MoneyColumn, TimestampMixin
+from app.core.database import Base, MoneyColumn, TimestampMixin, VersionMixin
 
 
-class Tender(TimestampMixin, Base):
+class Tender(VersionMixin, TimestampMixin, Base):
     """An opportunity: a TED notice (key = notice number) or one entered by hand (key = OPP-<number>)."""
 
     __tablename__ = "tenders"
@@ -38,7 +38,7 @@ class Tender(TimestampMixin, Base):
     )
 
 
-class TenderAssessment(TimestampMixin, Base):
+class TenderAssessment(VersionMixin, TimestampMixin, Base):
     """The company's evaluation of a tender: ratings, status and opportunity register fields."""
 
     __tablename__ = "tender_assessments"

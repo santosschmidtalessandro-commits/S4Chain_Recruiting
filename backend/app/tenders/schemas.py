@@ -3,7 +3,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, StringConstraints, computed_field
 
-from app.core.schemas import LongText, Money, Schema, ScoreOut, ShortText, Tags, Url, partial
+from app.core.schemas import LongText, Money, Schema, ScoreOut, ShortText, Tags, Url, VersionCheck, partial
 
 NoticeId = Annotated[str, StringConstraints(pattern=r"^\d{1,10}-\d{4}$")]
 OPPORTUNITY_ID_PATTERN = r"^(\d{1,10}-\d{4}|OPP-\d{1,8})$"
@@ -82,13 +82,14 @@ class AssessmentFields(Schema):
     margin_percent: Annotated[float, Field(ge=-100, le=100)] | None = None
 
 
-class AssessmentUpdate(partial(AssessmentFields, "AssessmentPatch")):  # type: ignore[misc]
+class AssessmentUpdate(partial(AssessmentFields, "AssessmentPatch"), VersionCheck):  # type: ignore[misc]
     """Only the fields that are sent change. Ratings are merged one by one; null clears a rating."""
 
     scores: TenderScores = None  # type: ignore[assignment]
 
 
 class AssessmentOut(AssessmentFields):
+    version: int = Field(0, description="0 until the assessment is first saved")
     updated_at: datetime | None = None
 
     @computed_field(description="Statuses this tender may move to next")  # type: ignore[prop-decorator]
@@ -112,11 +113,13 @@ class OpportunityFields(Schema):
     note: LongText = ""
 
 
-OpportunityUpdate = partial(OpportunityFields, "OpportunityPatch")
+class OpportunityUpdate(partial(OpportunityFields, "OpportunityPatch"), VersionCheck):  # type: ignore[misc]
+    pass
 
 
 class TenderOut(TenderIn):
     id: OpportunityId
+    version: int = Field(description="Version of the notice or opportunity itself; the assessment has its own")
     channel: Channel
     url: str
     assessment: AssessmentOut

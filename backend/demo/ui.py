@@ -112,7 +112,7 @@ def save_changes(path: str, before: dict, after: dict, success: str, counter: st
     diff = changes(before, after)
     if not diff:
         st.info("Nothing was changed.")
-    elif run(lambda: api.patch(path, diff), success):
+    elif run(lambda: api.patch(path, {**diff, "version": before.get("version")}), success):
         bump(counter)
         st.rerun()
 

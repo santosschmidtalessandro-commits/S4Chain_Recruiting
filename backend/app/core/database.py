@@ -5,9 +5,9 @@ from collections.abc import Iterator
 from datetime import UTC, datetime
 from functools import lru_cache
 
-from sqlalchemy import DateTime, Engine, Numeric, create_engine, event
+from sqlalchemy import DateTime, Engine, Integer, Numeric, create_engine, event
 from sqlalchemy.exc import SAWarning
-from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, declared_attr, mapped_column, sessionmaker
 
 from app.core.config import get_settings
 
@@ -29,6 +29,21 @@ class Base(DeclarativeBase):
 class TimestampMixin:
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class VersionMixin:
+    """Edit protection. `version` goes up by one with every saved change of the row.
+
+    A client sends the version it loaded with its change; if the row changed in the meantime, the change is refused
+    (409) instead of overwriting the other person's work. The database update itself also checks the version, so two
+    saves at the same moment cannot both pass.
+    """
+
+    version: Mapped[int] = mapped_column(Integer, server_default="1")
+
+    @declared_attr.directive
+    def __mapper_args__(cls) -> dict[str, object]:  # noqa: N805 - SQLAlchemy passes the class
+        return {"version_id_col": cls.__table__.c.version}  # type: ignore[attr-defined]
 
 
 def make_engine(url: str, **kwargs: object) -> Engine:

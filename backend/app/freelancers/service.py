@@ -115,6 +115,7 @@ def proposal_out(p: Proposal) -> ProposalOut:
             f: getattr(p, f)
             for f in (
                 "id",
+                "version",
                 "scores",
                 "status",
                 "mandatory_criteria_met",

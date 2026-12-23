@@ -8,14 +8,14 @@ from sqlalchemy.orm import Session
 from app.auth.models import User
 from app.core import audit, clock
 from app.core.audit import AuditEntry
-from app.core.crud import apply_changes, get_or_404, paginate
+from app.core.crud import apply_changes, check_version, get_or_404, paginate
 from app.freelancers.models import StaffingRequest
 from app.tenders.models import Tender, TenderAssessment
 from app.tenders.schemas import NEXT_STATUSES, AssessmentFields, AssessmentOut, ImportResult, TenderIn, TenderOut
 from app.tenders.scoring import evaluate
 
 ENTITY = "tender"
-_TENDER_FIELDS = (*TenderIn.model_fields, "channel")
+_TENDER_FIELDS = (*TenderIn.model_fields, "channel", "version")
 _ASSESSMENT_FIELDS = tuple(AssessmentFields.model_fields)
 
 
@@ -78,6 +78,7 @@ def get_tender(db: Session, tender_id: str) -> TenderOut:
 
 def update_assessment(db: Session, tender_id: str, data: dict[str, Any], user: User) -> TenderOut:
     tender = get_or_404(db, Tender, tender_id, "Tender")
+    check_version(tender.assessment, data)
     current = tender.assessment.status if tender.assessment else "Identified"
     wanted = data.get("status", current)
     if wanted != current and wanted not in NEXT_STATUSES[current]:
@@ -136,6 +137,7 @@ def create_opportunity(db: Session, data: dict[str, Any], user: User | None) -> 
 
 def update_opportunity(db: Session, tender_id: str, data: dict[str, Any], user: User) -> TenderOut:
     tender = _manual(db, tender_id)
+    check_version(tender, data)
     changed = apply_changes(tender, _manual_values(data), merge=frozenset())
     if changed:
         audit.record(db, user_id=user.id, entity=ENTITY, entity_id=tender.id, action="update", changes=changed)

@@ -86,7 +86,14 @@ Every endpoint except `/health` and the sign-in needs a token: `POST /api/v1/aut
 password, then send `Authorization: Bearer <token>`. In the API documentation, use **Authorize**.
 
 JSON uses camelCase. Amounts in euros are numbers with at most two decimal places; the backend calculates them
-exactly (as decimals), so 1200.10 − 950.05 − 49.95 − 0.10 is exactly 200. Lists support `limit` (up to 200) and `offset` and return `items` and `total`.
+exactly (as decimals), so 1200.10 − 950.05 − 49.95 − 0.10 is exactly 200. Lists support `limit` (up to 200) and
+`offset` and return `items` and `total`.
+
+**Edit protection.** Every record that can be changed returns a `version`, which goes up by one with each saved
+change. Send the version you loaded with a PATCH (`{"owner": "Sales", "version": 3}`): if someone else saved a change
+in the meantime, the answer is 409 and nothing is saved, so no one overwrites another person's work unnoticed. Reload
+the record and apply the change again. Without `version` the last save wins. A tender's assessment has its own
+`version` (0 until it is first saved), separate from the notice's.
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -135,7 +142,7 @@ exactly (as decimals), so 1200.10 − 950.05 − 49.95 − 0.10 is exactly 200. 
 | 403 | Administrator rights required |
 | 404 | Unknown record |
 | 502 | TED could not be reached or rejected the search |
-| 409 | A status change out of order, a TED notice changed by hand, the same freelancer proposed twice for one request, or the same candidate twice for one job |
+| 409 | A record changed by someone else since you loaded it, a status change out of order, a TED notice changed by hand, the same freelancer proposed twice for one request, or the same candidate twice for one job |
 | 422 | Invalid field or value; nothing is saved |
 
 ## Live TED import
