@@ -1,16 +1,27 @@
-# React + Vite
+# S4Chain Tender Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web frontend (React, Vite) for the tender area of the backend in [`../backend`](../backend/).
 
-Currently, two official plugins are available:
+## Start
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Start the backend: in `backend`, run `.venv\Scripts\python run.py`. The first start asks for a user name and password.
+2. In this folder, run `npm install` (once) and `npm run dev`, then open http://localhost:5173 and sign in.
 
-## React Compiler
+Vite forwards `/api` to `http://127.0.0.1:8000` (see `vite.config.js`), so `APP_CORS_ORIGINS` is not needed.
+This applies to `npm run dev` and `npm run preview`; a hosted build needs the same forwarding from its web server.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The list refreshes every 30 seconds and when you return to the browser tab.
 
-## Expanding the ESLint configuration
+## Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Path | Purpose |
+|---|---|
+| `src/api.js` | All calls to the backend, sign-in token |
+| `src/labels.js` | German texts for API values, display helpers |
+| `src/Login.jsx` | Sign-in |
+| `src/Dashboard.jsx` | Key figures, filters and tender list |
+| `src/TenderDetail.jsx` | Rating, SAP modules, favourite and status of one tender |
+| `src/NextStepForm.jsx` | Person responsible and next step |
+| `dashboard.html` | Original design prototype with sample data, not connected |
+
+`npm run lint` checks the code, `npm run build` creates the production files in `dist/`.
