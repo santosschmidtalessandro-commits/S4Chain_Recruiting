@@ -8,4 +8,8 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server: {
+    // Forwards API calls to the backend, so the browser needs no CORS setting.
+    proxy: { '/api': 'http://127.0.0.1:8000' },
+  },
 })
